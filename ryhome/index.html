@@ -719,7 +719,7 @@ html.force-light #fontBtn{
 html.force-light .brand-logo{filter:drop-shadow(0 2px 6px rgba(15,23,42,.16))!important;}
 
 </style>
-<link rel="stylesheet" href="assets/ry-namu-controls.css?v=20260613e">
+<link rel="stylesheet" href="assets/ry-namu-controls.css?v=20261214a">
 <style>
 
 /* Home v3.10: one-click theme/font controls */
@@ -1697,7 +1697,7 @@ window.addEventListener('hashchange',function(){
   if(id) highlightJumpTarget(id);
 });
 </script>
-<script src="assets/site-meta.js"></script>
+<script src="assets/site-meta.js?v=20261214a"></script>
 
 <script>
 function toggleFontPopup(){const p=document.getElementById('fontPopup');const q=document.getElementById('settingsPopup');if(q)q.style.display='none';if(p)p.style.display=p.style.display==='block'?'none':'block';}
@@ -1707,7 +1707,7 @@ function setFontSize(scale){const next=normalizeFontScale(scale);document.docume
 function adjustFontSize(delta){const current=normalizeFontScale(localStorage.getItem('site-font-scale')||getComputedStyle(document.documentElement).getPropertyValue('--site-font-scale')||1);setFontSize(current+delta);}
 function changeFontSize(scale){setFontSize(scale);}document.addEventListener('DOMContentLoaded',()=>{setFontSize(localStorage.getItem('site-font-scale')||1);});
 </script>
-<script src="assets/ry-namu-controls.js?v=20260613e"></script>
+<script src="assets/ry-namu-controls.js?v=20261214a"></script>
 
 <script>
 /* Home v3.3: consistent popup toggling */
