@@ -1516,6 +1516,12 @@ function faviconUrl(url){
     if(host === 'naver.com' || host.endsWith('.naver.com')){
       return 'https://www.naver.com/favicon.ico';
     }
+    if(host === 'r-novel.pages.dev'){
+      return 'https://r-novel.pages.dev/assets/favicon.png';
+    }
+    if(host === 'sy-gallery.pages.dev'){
+      return 'https://sy-gallery.pages.dev/assets/favicon.png';
+    }
     return `https://www.google.com/s2/favicons?sz=64&domain_url=${encodeURIComponent(u.href)}`;
   }catch(e){
     return '';
