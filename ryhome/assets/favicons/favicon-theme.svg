@@ -1,9 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="92" fill="#ffffff"/>
-<g transform="translate(256 256) rotate(45) translate(-256 -256)">
-<rect x="83" y="83" width="346" height="346" rx="42" fill="#0ea5e9" stroke="#0b75a8" stroke-width="18"/>
-<rect x="111" y="111" width="290" height="290" rx="34" fill="#22c7f3" opacity=".75"/>
-<path d="M128 128h220c30 0 54 24 54 54v20L202 402h-20c-30 0-54-24-54-54z" fill="#a8f0ff" opacity=".45"/>
-<rect x="211" y="211" width="90" height="90" rx="16" fill="#ffffff" opacity=".92"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Home">
+  <title>Home</title>
+  <defs>
+    <!-- light: soft pastel spectrum -->
+    <linearGradient id="tile-tl-l" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7a99"/>
+      <stop offset="1" stop-color="#ff9580"/>
+    </linearGradient>
+    <linearGradient id="tile-tr-l" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffcc66"/>
+      <stop offset="1" stop-color="#ffb347"/>
+    </linearGradient>
+    <linearGradient id="tile-bl-l" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6ee7b7"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="tile-br-l" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5b4fc"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <!-- dark: lifted pastel spectrum -->
+    <linearGradient id="tile-tl-d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff85a1"/>
+      <stop offset="1" stop-color="#ff9e8a"/>
+    </linearGradient>
+    <linearGradient id="tile-tr-d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdd873"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="tile-bl-d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6ee7b7"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="tile-br-d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5b4fc"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+  <style type="text/css"><![CDATA[
+    .bg   { fill: #ffffff; }
+    .ring { fill: none; stroke: #e2e8f0; stroke-width: 12; }
+    .t1   { fill: url(#tile-tl-l); }
+    .t2   { fill: url(#tile-tr-l); }
+    .t3   { fill: url(#tile-bl-l); }
+    .t4   { fill: url(#tile-br-l); }
+    @media (prefers-color-scheme: dark) {
+      .bg   { fill: #1c1c22; }
+      .ring { stroke: #3a3a42; }
+      .t1   { fill: url(#tile-tl-d); }
+      .t2   { fill: url(#tile-tr-d); }
+      .t3   { fill: url(#tile-bl-d); }
+      .t4   { fill: url(#tile-br-d); }
+    }
+  ]]></style>
+  <rect class="bg" width="512" height="512" rx="123" ry="123"/>
+  <rect class="ring" x="6" y="6" width="500" height="500" rx="117" ry="117"/>
+  <g>
+    <rect class="t1" x="119" y="119" width="124" height="124" rx="34" ry="34"/>
+    <rect class="t2" x="269" y="119" width="124" height="124" rx="34" ry="34"/>
+    <rect class="t3" x="119" y="269" width="124" height="124" rx="34" ry="34"/>
+    <rect class="t4" x="269" y="269" width="124" height="124" rx="34" ry="34"/>
+  </g>
 </svg>
