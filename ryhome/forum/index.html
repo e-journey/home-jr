@@ -36,27 +36,27 @@ html.force-light,html.force-light body{background:#f4f6fa!important;color:#17203
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#bfdbfe" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/svg+xml" href="../assets/favicons/favicon-theme.svg?v=4">
-<link rel="icon" href="../assets/favicons/favicon.ico?v=4" sizes="any">
-<link rel="shortcut icon" href="../assets/favicons/favicon.ico?v=4">
-<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-16x16.png?v=4">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-32x32.png?v=4">
-<link rel="icon" type="image/png" sizes="48x48" href="../assets/favicons/favicon-48x48.png?v=4">
-<link rel="icon" type="image/png" sizes="96x96" href="../assets/favicons/favicon-96x96.png?v=4">
-<link rel="apple-touch-icon" href="../assets/favicons/apple-touch-icon.png?v=4">
-<link rel="apple-touch-icon-precomposed" href="../assets/favicons/apple-touch-icon-precomposed.png?v=4">
-<link rel="apple-touch-icon" sizes="120x120" href="../assets/favicons/apple-touch-icon-120x120.png?v=4">
-<link rel="apple-touch-icon" sizes="152x152" href="../assets/favicons/apple-touch-icon-152x152.png?v=4">
-<link rel="apple-touch-icon" sizes="167x167" href="../assets/favicons/apple-touch-icon-167x167.png?v=4">
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon-180x180.png?v=4">
-<link rel="manifest" href="../assets/favicons/site.webmanifest?v=4">
+<link rel="icon" type="image/svg+xml" href="../assets/favicons/favicon-theme.svg?v=5">
+<link rel="icon" href="../assets/favicons/favicon.ico?v=5" sizes="any">
+<link rel="shortcut icon" href="../assets/favicons/favicon.ico?v=5">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-16x16.png?v=5">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-32x32.png?v=5">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/favicons/favicon-48x48.png?v=5">
+<link rel="icon" type="image/png" sizes="96x96" href="../assets/favicons/favicon-96x96.png?v=5">
+<link rel="apple-touch-icon" href="../assets/favicons/apple-touch-icon.png?v=5">
+<link rel="apple-touch-icon-precomposed" href="../assets/favicons/apple-touch-icon-precomposed.png?v=5">
+<link rel="apple-touch-icon" sizes="120x120" href="../assets/favicons/apple-touch-icon-120x120.png?v=5">
+<link rel="apple-touch-icon" sizes="152x152" href="../assets/favicons/apple-touch-icon-152x152.png?v=5">
+<link rel="apple-touch-icon" sizes="167x167" href="../assets/favicons/apple-touch-icon-167x167.png?v=5">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon-180x180.png?v=5">
+<link rel="manifest" href="../assets/favicons/site.webmanifest?v=5">
 <!-- favicon: apply the saved theme mode before first paint of the icon -->
 <script>
 (function(){try{
   var m = document.documentElement.dataset.themeMode || 'auto';
   var f = m === 'dark' ? 'favicon-dark.svg' : (m === 'light' ? 'favicon-light.svg' : 'favicon-theme.svg');
   var l = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
-  if (l) l.setAttribute('href', '../assets/favicons/' + f + '?v=4');
+  if (l) l.setAttribute('href', '../assets/favicons/' + f + '?v=5');
 }catch(e){}})();
 </script>
 
@@ -1168,7 +1168,7 @@ function syncThemeFavicon(mode) {
   var link = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
   if (!link) return;
   var file = mode === 'dark' ? 'favicon-dark.svg' : (mode === 'light' ? 'favicon-light.svg' : 'favicon-theme.svg');
-  var href = '../assets/favicons/' + file + '?v=4';
+  var href = '../assets/favicons/' + file + '?v=5';
   if (link.getAttribute('href') !== href) link.setAttribute('href', href);
 }
 window.syncThemeFavicon = syncThemeFavicon;
