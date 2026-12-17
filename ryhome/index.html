@@ -1770,7 +1770,7 @@ function changeFontSize(scale){setFontSize(scale);}document.addEventListener('DO
   var sub = document.getElementById('billboardSub');
   var snsBox = document.getElementById('billboardSns');
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-  var EXCLUDE = /유튜브|넷플릭스|쿠팡플레이|스포티파이/;
+  var EXCLUDE = /유튜브|넷플릭스|쿠팡플레이|스포티파이|Spotify/i;
   var TREND = {'x.com':'https://x.com/explore/tabs/trending','threads.net':'https://www.threads.com/explore','instagram.com':'https://www.instagram.com/explore/','pinterest.com':'https://www.pinterest.com/ideas/'};
   var sns = [];
   try{
