@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>포럼 - Home</title>
+<title>포럼 - 홈777</title>
 <meta name="color-scheme" content="light dark">
 <!-- Home v3.9: prepaint theme guard -->
 <script>
@@ -29,8 +29,8 @@
 html.force-dark,html.force-dark body{background:#121212!important;color:#e0e0e0!important;}
 html.force-light,html.force-light body{background:#f4f6fa!important;color:#172033!important;}
 </style>
-<meta name="application-name" content="Home">
-<meta name="apple-mobile-web-app-title" content="Home">
+<meta name="application-name" content="홈777">
+<meta name="apple-mobile-web-app-title" content="홈777">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1102,12 +1102,52 @@ html.force-dark body.page-forum .toc-title.toc-toggle .toc-toggle-icon{
   }
 }
 
+
+/* ===== Home v3.23: 헤더 타이틀부 내비게이션 + 전광판(기존 목차 자리) ===== */
+.ry-titlebar .ry-top-nav{max-width:none!important;margin:0!important;padding:0!important;display:flex!important;gap:10px!important;flex-wrap:wrap!important;align-items:center!important;}
+.ry-titlebar .ry-top-nav a{padding:10px 15px!important;font-size:14px!important;}
+.ry-titlebar .ry-top-nav a.is-active{background:linear-gradient(135deg,#2563eb,#1e40af)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important;box-shadow:0 8px 22px rgba(0,0,0,.25)!important;}
+@media(max-width:760px){
+  .ry-titlebar{flex-wrap:wrap!important;row-gap:10px!important;}
+  .ry-titlebar .header-actions{order:1;margin-left:auto;}
+  .ry-titlebar .brand-block{order:2;width:100%;}
+  .ry-titlebar .ry-top-nav{width:100%;display:flex!important;flex-wrap:nowrap!important;gap:6px!important;padding:0!important;}
+  .ry-titlebar .ry-top-nav a{flex:1 1 0!important;min-width:0!important;padding:9px 4px!important;font-size:clamp(12px,3.4vw,14px)!important;white-space:nowrap!important;letter-spacing:-.03em!important;}
+}
+.billboard{margin:0 0 16px;padding:14px 16px 12px;border-radius:16px;border:1px solid rgba(120,170,255,.30);background:linear-gradient(135deg,#08182f 0%,#0d2a4d 55%,#123a63 100%);color:#eaf3ff;box-shadow:0 10px 28px rgba(6,26,52,.26), inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;}
+.billboard-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.billboard-title{font-weight:900;font-size:calc(15px * var(--site-font-scale,1));letter-spacing:-.02em;color:#ffffff;}
+.billboard-sub{font-size:calc(11px * var(--site-font-scale,1));font-weight:750;color:#9fc4f0;}
+.billboard-view{display:flex;align-items:center;gap:8px;min-height:30px;}
+.billboard-view.is-chips{flex-wrap:wrap;gap:8px;}
+.billboard-item{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;text-decoration:none;color:#f4f9ff;font-size:calc(15px * var(--site-font-scale,1));font-weight:850;line-height:1.35;}
+.billboard-item:hover{text-decoration:underline;color:#fff;}
+.billboard-item .bb-emoji{flex:0 0 auto;font-size:calc(17px * var(--site-font-scale,1));}
+.billboard-item .bb-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.billboard .billboard-arrow{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px!important;border:1px solid rgba(147,197,253,.32)!important;background:rgba(30,64,110,.55)!important;color:#dbeafe!important;font-size:15px!important;font-weight:900!important;padding:0!important;cursor:pointer;line-height:1!important;}
+.billboard .billboard-arrow:hover{background:rgba(49,90,140,.75)!important;}
+.billboard-dots{display:flex;gap:5px;justify-content:center;margin-top:8px;flex-wrap:wrap;}
+.billboard .billboard-dot{width:7px;height:7px;border-radius:50%;border:0!important;background:rgba(191,219,254,.32)!important;padding:0!important;cursor:pointer;}
+.billboard .billboard-dot.is-active{background:#93c5fd!important;}
+.billboard-sns{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(147,197,253,.25);}
+.billboard-sns .bb-sns-label{font-size:calc(11px * var(--site-font-scale,1));color:#9fc4f0;font-weight:800;align-self:center;margin-right:2px;}
+.billboard-sns a{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;border:1px solid rgba(147,197,253,.30);background:rgba(30,64,110,.5);color:#e0efff;text-decoration:none;font-size:calc(12px * var(--site-font-scale,1));font-weight:800;}
+.billboard-sns a:hover{background:rgba(49,90,140,.7);text-decoration:none;}
+.billboard-empty{color:#b9d3f2;font-size:calc(13px * var(--site-font-scale,1));font-weight:750;}
+.bb-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(147,197,253,.3);background:rgba(30,64,110,.5);color:#eaf3ff;text-decoration:none;font-size:calc(13px * var(--site-font-scale,1));font-weight:800;}
+.bb-chip:hover{background:rgba(49,90,140,.72);text-decoration:none;}
+.bb-chip small{font-weight:750;color:#9fc4f0;font-size:calc(11px * var(--site-font-scale,1));}
+@media(max-width:760px){.billboard{padding:12px 13px 10px;border-radius:14px;}.billboard-item{font-size:calc(14px * var(--site-font-scale,1));}}
 </style>
 </head>
 <body class="page-forum">
 <header>
   <div class="header-inner ry-titlebar">
-    <div class="brand-block"><h1>Home</h1></div>
+    <div class="brand-block"><nav class="ry-top-nav" aria-label="홈777 페이지 이동">
+      <a href="../index.html">즐겨찾기</a>
+      <a href="../news/index.html">뉴스</a>
+      <a class="is-active" aria-current="page" href="../forum/index.html">포럼</a>
+    </nav></div>
     <div class="header-actions">
       <button id="settingsBtn" onclick="toggleSettingsPopup()" aria-label="밝기설정: 시스템모드" title="밝기설정: 시스템모드">💻</button>
       <button id="fontBtn" onclick="toggleFontPopup()" aria-label="폰트크기설정: 100%" title="폰트크기설정: 100%">Aa 100%</button>
@@ -1124,15 +1164,12 @@ html.force-dark body.page-forum .toc-title.toc-toggle .toc-toggle-icon{
     </div>
   </div>
 </header>
-<nav class="ry-top-nav" aria-label="Home 페이지 이동">
-  <a href="../index.html">기본홈</a>
-  <a href="../news/index.html">뉴스</a>
-  <a class="is-active" aria-current="page" href="../forum/index.html">포럼</a>
-</nav><main>
+<main>
 <section class="search-card" style="display: none;">
 <div class="toolbar"><input id="q" placeholder="언론사/포럼웹 바로 검색: 예) 한겨레, 조선일보, 클리앙, BBC, 부동산"><button onclick="openAll()">전체 펼치기</button><button onclick="closeAll()">전체 접기</button></div></section>
-<section class="toc-grid">
-  <section class="toc forum-toc-card"><button type="button" class="toc-title toc-toggle" data-panel="forumToc" aria-expanded="false"><span>목차</span><span class="toc-toggle-icon">펼치기</span></button><div id="forumToc" class="toc-body is-collapsed"></div></section>
+<section id="billboard" class="billboard" aria-label="전광판">
+  <div class="billboard-head"><span class="billboard-title">📺 전광판</span><span class="billboard-sub" id="billboardSub">인기 게시판 랜덤</span></div>
+  <div class="billboard-view is-chips" id="billboardView" aria-live="off"></div>
 </section>
 <div class="section-divider news-divider" id="news-start"><span>📰 포털/속보</span></div>
 <section class="quick-row">
@@ -1145,7 +1182,7 @@ html.force-dark body.page-forum .toc-title.toc-toggle .toc-toggle-icon{
 <p class="site-meta" data-site-meta></p>
 
 </main>
-<script src="../assets/news-forum-data.js?v=20261214a"></script>
+<script src="../assets/news-forum-data.js?v=20261218a"></script>
 <script>
 // 화면 모드 전환 기능 구현 스크립트
 function toggleSettingsPopup() {
@@ -1474,7 +1511,7 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
-<script src="../assets/site-meta.js?v=20261217a"></script>
+<script src="../assets/site-meta.js?v=20261218a"></script>
 
 <script>
 function toggleFontPopup(){const p=document.getElementById('fontPopup');const q=document.getElementById('settingsPopup');if(q)q.style.display='none';if(p)p.style.display=p.style.display==='block'?'none':'block';}
@@ -1686,6 +1723,40 @@ function changeFontSize(scale){setFontSize(scale);}document.addEventListener('DO
     if(mq.addEventListener) mq.addEventListener('change', onSystemChange);
     else if(mq.addListener) mq.addListener(onSystemChange);
   }
+})();
+</script>
+
+
+<script>
+/* Home v3.23: 전광판 — 포럼 페이지의 인기 게시판 랜덤 추천 */
+(function(){
+  var view = document.getElementById('billboardView');
+  if(!view) return;
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  var pool = [];
+  try{
+    (window.RY_FORUM_DATA || []).forEach(function(d){
+      if(d && d.cat && Array.isArray(d.links)){
+        d.links.forEach(function(l){ if(l && l[0] && l[1]) pool.push({cat:d.cat, name:l[0], u:l[1]}); });
+      }
+    });
+  }catch(e){}
+  if(!pool.length){ view.innerHTML = '<span class="billboard-empty">표시할 포럼이 없습니다.</span>'; return; }
+  var emoji = window.RY_FORUM_EMOJI || {};
+  function pick(n){
+    var a = pool.slice();
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a.slice(0, Math.min(n, a.length));
+  }
+  function paint(){
+    view.innerHTML = pick(3).map(function(p){
+      var nm = p.name.split(' - ')[0];
+      var tg = p.name.indexOf(' - ') >= 0 ? p.name.split(' - ').slice(1).join(' - ') : '';
+      return '<a class="bb-chip" href="'+String(p.u).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer">'+(emoji[p.cat]||'💬')+' '+esc(nm)+(tg?' <small>'+esc(tg)+'</small>':'')+'</a>';
+    }).join('');
+  }
+  paint();
+  setInterval(paint, 4500);
 })();
 </script>
 

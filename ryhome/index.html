@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Home</title>
+<title>즐겨찾기 - 홈777</title>
 <meta name="color-scheme" content="light dark">
 <!-- Home v3.9: prepaint theme guard -->
 <script>
@@ -30,8 +30,8 @@
 html.force-dark,html.force-dark body{background:#121212!important;color:#e0e0e0!important;}
 html.force-light,html.force-light body{background:#f4f6fa!important;color:#172033!important;}
 </style>
-<meta name="application-name" content="Home">
-<meta name="apple-mobile-web-app-title" content="Home">
+<meta name="application-name" content="홈777">
+<meta name="apple-mobile-web-app-title" content="홈777">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1174,12 +1174,52 @@ html.force-dark .mid-toggle-icon{color:#e9eef7!important;}
   html:not(.force-light) .mid-divider-toggle > span,
   html:not(.force-light) .mid-toggle-icon{color:#e9eef7!important;}
 }
+
+/* ===== Home v3.23: 헤더 타이틀부 내비게이션 + 전광판(기존 목차 자리) ===== */
+.ry-titlebar .ry-top-nav{max-width:none!important;margin:0!important;padding:0!important;display:flex!important;gap:10px!important;flex-wrap:wrap!important;align-items:center!important;}
+.ry-titlebar .ry-top-nav a{padding:10px 15px!important;font-size:14px!important;}
+.ry-titlebar .ry-top-nav a.is-active{background:linear-gradient(135deg,#2563eb,#1e40af)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important;box-shadow:0 8px 22px rgba(0,0,0,.25)!important;}
+@media(max-width:760px){
+  .ry-titlebar{flex-wrap:wrap!important;row-gap:10px!important;}
+  .ry-titlebar .header-actions{order:1;margin-left:auto;}
+  .ry-titlebar .brand-block{order:2;width:100%;}
+  .ry-titlebar .ry-top-nav{width:100%;display:flex!important;flex-wrap:nowrap!important;gap:6px!important;padding:0!important;}
+  .ry-titlebar .ry-top-nav a{flex:1 1 0!important;min-width:0!important;padding:9px 4px!important;font-size:clamp(12px,3.4vw,14px)!important;white-space:nowrap!important;letter-spacing:-.03em!important;}
+}
+.billboard{margin:0 0 16px;padding:14px 16px 12px;border-radius:16px;border:1px solid rgba(120,170,255,.30);background:linear-gradient(135deg,#08182f 0%,#0d2a4d 55%,#123a63 100%);color:#eaf3ff;box-shadow:0 10px 28px rgba(6,26,52,.26), inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;}
+.billboard-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.billboard-title{font-weight:900;font-size:calc(15px * var(--site-font-scale,1));letter-spacing:-.02em;color:#ffffff;}
+.billboard-sub{font-size:calc(11px * var(--site-font-scale,1));font-weight:750;color:#9fc4f0;}
+.billboard-view{display:flex;align-items:center;gap:8px;min-height:30px;}
+.billboard-view.is-chips{flex-wrap:wrap;gap:8px;}
+.billboard-item{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;text-decoration:none;color:#f4f9ff;font-size:calc(15px * var(--site-font-scale,1));font-weight:850;line-height:1.35;}
+.billboard-item:hover{text-decoration:underline;color:#fff;}
+.billboard-item .bb-emoji{flex:0 0 auto;font-size:calc(17px * var(--site-font-scale,1));}
+.billboard-item .bb-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.billboard .billboard-arrow{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px!important;border:1px solid rgba(147,197,253,.32)!important;background:rgba(30,64,110,.55)!important;color:#dbeafe!important;font-size:15px!important;font-weight:900!important;padding:0!important;cursor:pointer;line-height:1!important;}
+.billboard .billboard-arrow:hover{background:rgba(49,90,140,.75)!important;}
+.billboard-dots{display:flex;gap:5px;justify-content:center;margin-top:8px;flex-wrap:wrap;}
+.billboard .billboard-dot{width:7px;height:7px;border-radius:50%;border:0!important;background:rgba(191,219,254,.32)!important;padding:0!important;cursor:pointer;}
+.billboard .billboard-dot.is-active{background:#93c5fd!important;}
+.billboard-sns{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(147,197,253,.25);}
+.billboard-sns .bb-sns-label{font-size:calc(11px * var(--site-font-scale,1));color:#9fc4f0;font-weight:800;align-self:center;margin-right:2px;}
+.billboard-sns a{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;border:1px solid rgba(147,197,253,.30);background:rgba(30,64,110,.5);color:#e0efff;text-decoration:none;font-size:calc(12px * var(--site-font-scale,1));font-weight:800;}
+.billboard-sns a:hover{background:rgba(49,90,140,.7);text-decoration:none;}
+.billboard-empty{color:#b9d3f2;font-size:calc(13px * var(--site-font-scale,1));font-weight:750;}
+.bb-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(147,197,253,.3);background:rgba(30,64,110,.5);color:#eaf3ff;text-decoration:none;font-size:calc(13px * var(--site-font-scale,1));font-weight:800;}
+.bb-chip:hover{background:rgba(49,90,140,.72);text-decoration:none;}
+.bb-chip small{font-weight:750;color:#9fc4f0;font-size:calc(11px * var(--site-font-scale,1));}
+@media(max-width:760px){.billboard{padding:12px 13px 10px;border-radius:14px;}.billboard-item{font-size:calc(14px * var(--site-font-scale,1));}}
 </style>
 </head>
 <body>
 <header>
   <div class="header-inner ry-titlebar">
-    <div class="brand-block"><h1>Home</h1></div>
+    <div class="brand-block"><nav class="ry-top-nav" aria-label="홈777 페이지 이동">
+      <a class="is-active" aria-current="page" href="index.html">즐겨찾기</a>
+      <a href="news/index.html">뉴스</a>
+      <a href="forum/index.html">포럼</a>
+    </nav></div>
     <div class="header-actions">
       <button id="settingsBtn" onclick="toggleSettingsPopup()" aria-label="밝기설정: 시스템모드" title="밝기설정: 시스템모드">💻</button>
       <button id="fontBtn" onclick="toggleFontPopup()" aria-label="폰트크기설정: 100%" title="폰트크기설정: 100%">Aa 100%</button>
@@ -1196,17 +1236,11 @@ html.force-dark .mid-toggle-icon{color:#e9eef7!important;}
     </div>
   </div>
 </header>
-<nav class="ry-top-nav" aria-label="Home 페이지 이동">
-  <a class="is-active" aria-current="page" href="index.html">기본홈</a>
-  <a href="news/index.html">뉴스</a>
-  <a href="forum/index.html">포럼</a>
-</nav>
 <main>
-  <section class="toc-grid">
-    <details class="toc toc-details">
-      <summary class="toc-title">목차</summary>
-      <div id="bookmarkToc" class="toc-content"></div>
-    </details>
+  <section id="billboard" class="billboard" aria-label="전광판">
+    <div class="billboard-head"><span class="billboard-title">📺 전광판</span><span class="billboard-sub" id="billboardSub">SNS 이슈</span></div>
+    <div class="billboard-view" id="billboardView" aria-live="off"></div>
+    <div class="billboard-sns" id="billboardSns" aria-label="SNS 바로가기"></div>
   </section>
 
   <section id="bookmarkTree" class="grid"></section>
@@ -1272,249 +1306,38 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 const bookmarkData = [
-  {"type":"divider","title":"Works Tools"},
-
- {"cat":"포털","links":[["Google","https://www.google.com/"],
-                       ["Baidu","https://www.baidu.com/"],
-                       ["YahooJapan","https://yahoo.co.jp/"],
-                       ["Yandex","https://yandex.com/"],
-                       ["Naver 🆔","https://www.naver.com"],
-                       ["Daum 🆔","https://www.daum.net/"],
-                       ["iCloud 🆔","https://www.icloud.com/"],
-                       ["GodPeople 🆔","https://cnts.godpeople.com/"],
-                       ["Notion 🥒🆔","https://www.notion.so"]
-                      ]},
-  /*
-  {"cat":"아이클라우드","links":[["홈","https://www.icloud.com/"]
-                           ,["미리알림","https://www.icloud.com/reminders/"]
-                           ,["메모·노트","https://www.icloud.com/notes/"]
-                           ,["드라이브","https://www.icloud.com/iclouddrive/"]
-                           ,["페이지스","https://www.icloud.com/pages/"]
-                           ,["넘버스","https://www.icloud.com/numbers/"]
-                           ,["키노트","https://www.icloud.com/keynote/"]
-                           ]},
-                           */
-
-  /*
-  {"cat":"네이버","links":[["메인","https://www.naver.com/"]
-    ,["메일","https://mail.naver.com/"]
-    ,["캘린더","https://calendar.naver.com/"]
-    ,["메모","https://memo.naver.com/"]
-    ,["마이박스","https://mybox.naver.com/"]
-    ,["블로그","https://blog.naver.com/"]
-    ,["킵","https://keep.naver.com/"]                        
-    ,["지도","https://map.naver.com/"]
-    ,["사전","https://dict.naver.com/"]                 
-    ]},
-  */
- 
-{"cat":"AI","links":[
-    ["ChatGPT 🆔","https://chatgpt.com"],
-    ["Claude 🆔","https://claude.ai"],    
-    ["Perplexity","https://www.perplexity.ai"],
-    ["Gemini","https://gemini.google.com"],
-    ["NotebookLM","https://notebook.google.com"],
-    ["Grok","https://grok.com"],
-    ["Meta AI","https://www.meta.ai/"],
-    ["Euria","https://euria.infomaniak.com/"],
-    ["Lumo","https://lumo.proton.me/"],
-  ]},
-
-{"cat":"파일/빌드","links":[
-    /* ["Ksuite","https://ksuite.infomaniak.com/"]
-    ,["Proton","https://proton.me/"] */
-    ["샌드애니웨어 🆔","https://send-anywhere.com/ko/"]
-    ,["Github(호스팅) 🥒🆔","https://github.com/"]
-    ,["Netlify(배포) 🆔","https://app.netlify.com/teams/jr827"]
-    ,["Cloudflare(배포)","https://dash.cloudflare.com/"]
-    ,["Porkbun(도메인)","https://porkbun.com/"]
-    ]},
-  
-  {"cat":"미디어","links":[
-    ["부산전자도서관 🆔","https://library.busan.go.kr/elib/index.do"],
-    ["Spotify 🆔","https://open.spotify.com/"],
-    ["넷플릭스 🙋‍♀️","https://www.netflix.com/"],
-    ["쿠팡플레이 🙋‍♀️","https://www.coupangplay.com/home"],
-    ["유튜브","https://www.youtube.com/"]
-    ]},
-
-  {"cat":"SNS","links":[
-    ["X","https://x.com/"],
-    ["쓰레드 🥒🆔","https://www.threads.net/"],
-    ["인스타","https://www.instagram.com/"],
-    ["페북","https://www.facebook.com/"],
-    ["레딧","https://www.reddit.com/"],
-    ["핀터레스트","https://www.pinterest.com/"],
-    ["샤오홍슈","https://www.xiaohongshu.com/"]
-    ]},
-
-
-
-  {"cat":"공공·행정(기장)","links":[
-     ["교리초등학교","https://school.busanedu.net/gyori-e/main.do"],
-     ["방과후돌봄","https://home.pen.go.kr/aftersc/main.do"],
-     ["교리도서관","https://library.gijang.go.kr/gyori/main.do"],
-     ["영어센터","http://www.kelc.kr/"],
-     ["도시관리공단(체육) 🥒🆔","https://www.gijangcmc.or.kr/"],
-     ["대형폐기물배출","https://www.smartclean-gijang.kr/"]
-]},
-  
-  {"cat":"공공·행정(전국)","links":[
-     ["국민비서","https://www.ips.go.kr/"],
-     ["전자가족관계등록시스템","https://efamily.scourt.go.kr/"],
-     ["복지로","https://www.bokjiro.go.kr/"],
-     ["홈택스","https://www.hometax.go.kr/"],
-     ["위택스","https://www.wetax.go.kr/main.do"],
-     ["국민건강보험공단","https://www.nhis.or.kr/"],
-     ["한국문화예술위원회","https://www.arko.or.kr/"],
-     ["스포츠강좌이용권","https://svoucher.kspo.or.kr/main.do"],
-     ["문화누리카드","https://www.mnuri.kr/main/mobileMain.do"],
-     ["교육급여","https://e-voucher.kosaf.go.kr/"],
-     ["한국장학재단","https://www.kosaf.go.kr/ko/main.do"]
-]},
-
-/********* 화면상 분기 지점***********/
-
-  
-{"type":"divider","title":"생활/회원가입"},
-    
-  {"cat":"금융·카드·보험","links":[
-     ["트래블월렛","https://www.travel-wallet.com/"],
-     ["KB증권","https://www.kbsec.com/"],
-     ["국민카드","https://card.kbcard.com/"],
-     ["현대카드","https://www.hyundaicard.com/"],
-     ["삼성화재","https://www.samsungfire.com/"],
-     ["한화손보(네X)","https://www.hwgeneralins.com/"],
-     ["DB손보(네X)","https://www.idbins.com/main.do?PCRe=Y"],
-     ["보험개발원","https://www.kidi.or.kr/"]
-]},
-  
-  {"cat":"통신","links":[
-     ["SKT: T우주 🆔","https://www.tworld.co.kr/"],
-     ["LG U+ 🙋‍♀️","https://www.lguplus.com/"],
-     ["KT","https://www.kt.com/"]
-]}, 
- {"cat":"도서·문화·교육","links":[
-     ["교보문고 🥒🆔","https://www.kyobobook.co.kr/"],
-     ["한국학술정보","https://kiss.kstudy.com/"],
-   /*  ["고려신학대학원","https://www.kts.ac.kr/"], */
-     ["인터넷증명발급","https://www.certpia.com/"],
-     ["롯데시네마 🆔","https://www.lottecinema.co.kr/"],
-     ["CGV 🥒🆔","https://cgv.co.kr/"],
-     ["컬쳐문화상품권","https://www.culturegift.co.kr/"],
-     ["온누리상품권","https://www.onnuri-mall.co.kr/custom/onnuriDigitalVC"],
-     ["동행복권 🥒🆔","https://www.dhlottery.co.kr/"],
-]},
-  
-  {"cat":"쇼핑·외식·포인트","links":[
-     ["쿠팡 🙋‍♀️","https://www.coupang.com/"],
-     ["신세계 🥒🆔","https://www.ssg.com/"],
-     ["롯데백화점","https://www.lotteshopping.com/"],
-     ["롯데ON 🆔","https://www.lotteon.com/"],
-     ["HPoint","https://www.h-point.co.kr/"],
-     ["L.POINT","https://www.lpoint.com/"]
-]},
-
-  {"cat":"여행종합/호텔","links":[
-     ["놀 🥒🍫","https://nol.yanolja.com/"],
-     ["아고다(일/동남/네X) 🥒🆔","https://www.agoda.com/ko-kr/"],
-     ["에어비앤비 🥒","https://www.airbnb.co.kr/"],
-     ["파라다이스부산(네X)","https://www.busanparadisehotel.co.kr/front?language=KO"],
-     ["신라호텔","https://www.shillahotels.com/"],
-     ["롯데호텔","https://www.lottehotel.com/"]
-]},
-
-  {"cat":"국내외교통","links":[
-     ["K패스","https://korea-pass.kr/"],
-     ["코레일 🥒🆔","https://www.letskorail.com/"],
-     ["대한항공 🥒🆔","https://www.koreanair.com/"],
-     ["진에어 🥒🆔","https://www.jinair.com/"],
-     ["에어부산 🥒🆔","https://www.airbusan.com/"],
-     ["인천국제공항","https://www.airport.kr/sites/ap_ko/index.do"],
-     ["고속도로통행료","https://www.hipass.co.kr/"],
-     ["교통민원24","https://www.efine.go.kr/"],
-]},
-
-
-  /********* 화면상 분기 지점***********/
-  
-   {"type":"divider","title":"검색-정보"},
-
-  
-  {"cat":"판매자","links":[["아마존(미)","https://www.amazon.com/"],
-                        ["이베이(미국)","https://www.ebay.com/"], 
-                        ["라쿠텐(일)","https://www.rakuten.co.jp/"], 
-                        ["티몰글로벌(중)","https://www.tmall.com/"],
-                       ["아마존독일(독)","https://www.amazon.de/"],
-                       ["쇼피(싱)","https://shopee.sg/"],
-                       ["쇼피(말)","https://shopee.com.my/"],
-                       ["쇼피(대)","https://shopee.tw/"],
-                       ["쇼피(베)","https://shopee.vn/"],
-                       ["쇼피(인니)","https://shopee.co.id/"],
-                       ["쇼피(태)","https://shopee.co.th/"],
-                       ["쇼피(필)","https://shopee.ph/"]                      
-                       ]},
-  
-  {"cat":"구매자","links":[["아마존미국(미)","https://amazon.com"],                       
-                        ["아마존재팬(일)","https://amazon.co.jp"],
-                       ["아마존독일(독)","https://www.amazon.de/"],
-                       ["알리익스프레스(중)","https://aliexpress.com"],
-                       ["테무(중)","https://temu.com"],
-                       ["라쿠텐(일)","https://rakuten.co.jp"],
-                       ["파페치(영)","https://farfetch.com"],
-                       ["아이허브(미/건강)","https://iherb.com"],
-                       ["센스(캐/명품)","https://ssense.com"],
-                       ]},
-  
-  {"cat":"일자리","links":[["잡코리아(종합)","https://jobkorea.co.kr"],
-                        ["사람인(종합)","https://saramin.co.kr"],
-                        ["고용24(공공)","https://work24.go.kr"],
-                        ["인크루트(종합)","https://incruit.com"],
-                        ["기장군일자리","https://busan.work.go.kr/gijangn/main.do"],
-                        ["알바몬(알바)","https://albamon.com"],
-                        ["알바천국(알바)","https://alba.co.kr"],
-                        ["당근알바(지역알바)","https://daangn.com"],
-                        ["잡플래닛(기업리뷰)","https://jobplanet.co.kr"],
-                        ["원티드(경력/IT)","https://wanted.co.kr"],
-                        ["리멤버(명함/스카웃)","https://rememberapp.co.kr"],
-                          ]},
-  
-{"cat":"윈도우앱","links":[["ONLYOFFICE","https://apps.microsoft.com/detail/XPDLH3XBZXQV23?hl=ko&gl=KR&ocid=pdpshare"],
-                       ["KoodoReader:epub","https://apps.microsoft.com/detail/9P5NS7R781P4?hl=neutral&gl=KR&ocid=pdpshare"],
-                       ["쓱싹에디터:HWP","https://apps.microsoft.com/detail/9P04L7KVGLKQ?hl=ko-kr&gl=KR&ocid=pdpshare"],
-                       ["iCloud","https://apps.microsoft.com/detail/9PKTQ5699M62?hl=ko&gl=KR&ocid=pdpshare"],
-                       ["반디집","https://apps.microsoft.com/detail/9P2W3W81SPPB?hl=ko-kr&gl=KR&ocid=pdpshare"],
-                       ["ChatGPT","https://apps.microsoft.com/detail/9PLM9XGG6VKS?hl=neutral&gl=KR&ocid=pdpshare"],
-                       ["Claude","https://apps.microsoft.com/detail/9P6K58THS811?hl=neutral&gl=KR&ocid=pdpshare"],
-                       ["Notion","https://apps.microsoft.com/detail/xpdbvss44r0l9h?hl=ko&gl=KR&ocid=pdpshare"],
-                       ["Namesmith","https://apps.microsoft.com/detail/9NL2PD4R4X2P?hl=ko&gl=KR&ocid=pdpshare"],
-                       ["Win테마:Street Views","https://apps.microsoft.com/detail/9P2LRN9FTR5N?hl=ko&gl=KR&ocid=pdpshare"],
-                       ["MS PC Manager","https://apps.microsoft.com/detail/9PM860492SZD?hl=ko&gl=KR&ocid=pdpshare"],
-                       ["MS PowerToys","https://apps.microsoft.com/detail/XP89DCGQ3K6VLD?hl=ko&gl=KR&ocid=pdpshare"],
-                       ["🎛️ MS HEVC Video Extensions","ms-windows-store://pdp/?ProductId=9n4wgh0z6vhq"]
-                        ]},
-
-  {"cat":"일본자료","links":[["어린이일본어","https://happylilac.net/"],
-                         ["도쿄지도","https://www.tokyopocketguide.com/tokyo/index.korean.html"]
-                        ]},
-
-  {"cat":"가족 홈피","links":[["Rakyong's Sanctum","https://r-sanctum.pages.dev/"],
-                           ["Soyoung Archive","https://soyoung-archive.pages.dev/"]
-                          ]},
-  
+  {"type": "divider", "title": "워크도구"},
+  {"cat": "가족 홈피", "links": [["Rakyong's Sanctum", "https://r-sanctum.pages.dev/"], ["Soyoung Archive", "https://soyoung-archive.pages.dev/"]]},
+  {"cat": "포털", "links": [["Naver 🆔🙋‍♀️", "https://www.naver.com"], ["Daum 🆔", "https://www.daum.net/"], ["iCloud 🆔🙋‍♀️", "https://www.icloud.com/"], ["GodPeople 🆔", "https://cnts.godpeople.com/"], ["Google 🙋‍♀️", "https://www.google.com/"], ["Baidu", "https://www.baidu.com/"], ["YahooJapan", "https://yahoo.co.jp/"], ["Yandex", "https://yandex.com/"]]},
+  {"cat": "Note&Ai", "links": [["Notion 🥒🆔", "https://www.notion.so"], ["ChatGPT 🆔🙋‍♀️", "https://chatgpt.com"], ["Claude 🆔", "https://claude.ai"], ["Gemini 🙋‍♀️", "https://gemini.google.com"], ["NotebookLM 🙋‍♀️", "https://notebook.google.com"], ["Grok", "https://grok.com"], ["Meta AI", "https://www.meta.ai/"], ["Lumo", "https://lumo.proton.me/"]]},
+  {"cat": "파일/빌드", "links": [["샌드애니웨어 🆔", "https://send-anywhere.com/ko/"], ["Github(호스팅) 🥒🆔", "https://github.com/"], ["Netlify(배포) 🆔", "https://app.netlify.com/teams/jr827"], ["Cloudflare(배포) 🆔", "https://dash.cloudflare.com/"], ["Porkbun(도메인)", "https://porkbun.com/"]]},
+  {"cat": "SNS/미디어", "links": [["X 🙋‍♀️", "https://x.com/"], ["쓰레드 🥒🆔", "https://www.threads.net/"], ["인스타", "https://www.instagram.com/"], ["핀터레스트 🙋‍♀️", "https://www.pinterest.com/"], ["유튜브 🙋‍♀️", "https://www.youtube.com/"], ["넷플릭스 🙋‍♀️", "https://www.netflix.com/"], ["쿠팡플레이 🙋‍♀️", "https://www.coupangplay.com/home"], ["Spotify 🆔", "https://open.spotify.com/"]]},
+  {"cat": "공공·행정(기장)", "links": [["교리초등학교", "https://school.busanedu.net/gyori-e/main.do"], ["방과후돌봄", "https://home.pen.go.kr/aftersc/main.do"], ["부산전자도서관 🆔🙋‍♀️", "https://library.busan.go.kr/elib/index.do"], ["교리도서관 🆔🙋‍♀️", "https://library.gijang.go.kr/gyori/main.do"], ["영어센터", "http://www.kelc.kr/"], ["도시관리공단(체육) 🥒🆔🙋‍♀️", "https://www.gijangcmc.or.kr/"], ["대형폐기물배출", "https://www.smartclean-gijang.kr/"]]},
+  {"cat": "공공·행정(전국)", "links": [["국민비서", "https://www.ips.go.kr/"], ["전자가족관계등록시스템", "https://efamily.scourt.go.kr/"], ["복지로", "https://www.bokjiro.go.kr/"], ["홈택스", "https://www.hometax.go.kr/"], ["위택스", "https://www.wetax.go.kr/main.do"], ["국민건강보험공단", "https://www.nhis.or.kr/"], ["한국문화예술위원회", "https://www.arko.or.kr/"], ["스포츠강좌이용권", "https://svoucher.kspo.or.kr/main.do"], ["문화누리카드", "https://www.mnuri.kr/main/mobileMain.do"], ["교육급여", "https://e-voucher.kosaf.go.kr/"], ["한국장학재단", "https://www.kosaf.go.kr/ko/main.do"]]},
+  {"type": "divider", "title": "생활/회원가입"},
+  {"cat": "금융·카드·보험", "links": [["트래블월렛", "https://www.travel-wallet.com/"], ["KB증권", "https://www.kbsec.com/"], ["국민카드", "https://card.kbcard.com/"], ["현대카드", "https://www.hyundaicard.com/"], ["삼성화재", "https://www.samsungfire.com/"], ["한화손보(네X)", "https://www.hwgeneralins.com/"], ["DB손보(네X)", "https://www.idbins.com/main.do?PCRe=Y"], ["보험개발원", "https://www.kidi.or.kr/"]]},
+  {"cat": "통신", "links": [["SKT: T우주 🆔", "https://www.tworld.co.kr/"], ["LG U+ 🙋‍♀️", "https://www.lguplus.com/"], ["KT", "https://www.kt.com/"]]},
+  {"cat": "도서·문화·교육", "links": [["교보문고 🥒🆔🙋‍♀️", "https://www.kyobobook.co.kr/"], ["한국학술정보", "https://kiss.kstudy.com/"], ["인터넷증명발급", "https://www.certpia.com/"], ["롯데시네마 🆔", "https://www.lottecinema.co.kr/"], ["CGV 🥒🆔", "https://cgv.co.kr/"], ["컬쳐문화상품권", "https://www.culturegift.co.kr/"], ["온누리상품권", "https://www.onnuri-mall.co.kr/custom/onnuriDigitalVC"], ["동행복권 🥒🆔🙋‍♀️", "https://www.dhlottery.co.kr/"]]},
+  {"cat": "쇼핑·외식·포인트", "links": [["쿠팡 🙋‍♀️", "https://www.coupang.com/"], ["신세계 🥒🆔", "https://www.ssg.com/"], ["롯데백화점", "https://www.lotteshopping.com/"], ["롯데ON 🆔", "https://www.lotteon.com/"], ["HPoint", "https://www.h-point.co.kr/"], ["L.POINT", "https://www.lpoint.com/"]]},
+  {"cat": "여행종합/호텔", "links": [["놀 🥒🍫", "https://nol.yanolja.com/"], ["아고다(일/동남/네X) 🥒🆔", "https://www.agoda.com/ko-kr/"], ["에어비앤비 🥒", "https://www.airbnb.co.kr/"], ["파라다이스부산(네X)", "https://www.busanparadisehotel.co.kr/front?language=KO"], ["신라호텔", "https://www.shillahotels.com/"], ["롯데호텔", "https://www.lottehotel.com/"]]},
+  {"cat": "국내외교통", "links": [["K패스 🆔🙋‍♀️", "https://korea-pass.kr/"], ["코레일 🥒🆔", "https://www.letskorail.com/"], ["대한항공 🥒🆔", "https://www.koreanair.com/"], ["진에어 🥒🆔", "https://www.jinair.com/"], ["에어부산 🥒🆔", "https://www.airbusan.com/"], ["인천국제공항", "https://www.airport.kr/sites/ap_ko/index.do"], ["고속도로통행료", "https://www.hipass.co.kr/"], ["교통민원24", "https://www.efine.go.kr/"]]},
+  {"type": "divider", "title": "검색-정보"},
+  {"cat": "판매자", "links": [["아마존(미)", "https://www.amazon.com/"], ["이베이(미국)", "https://www.ebay.com/"], ["라쿠텐(일)", "https://www.rakuten.co.jp/"], ["티몰글로벌(중)", "https://www.tmall.com/"], ["아마존독일(독)", "https://www.amazon.de/"], ["쇼피(싱)", "https://shopee.sg/"], ["쇼피(말)", "https://shopee.com.my/"], ["쇼피(대)", "https://shopee.tw/"], ["쇼피(베)", "https://shopee.vn/"], ["쇼피(인니)", "https://shopee.co.id/"], ["쇼피(태)", "https://shopee.co.th/"], ["쇼피(필)", "https://shopee.ph/"]]},
+  {"cat": "구매자", "links": [["아마존미국(미)", "https://amazon.com"], ["아마존재팬(일)", "https://amazon.co.jp"], ["아마존독일(독)", "https://www.amazon.de/"], ["알리익스프레스(중)", "https://aliexpress.com"], ["테무(중)", "https://temu.com"], ["라쿠텐(일)", "https://rakuten.co.jp"], ["파페치(영)", "https://farfetch.com"], ["아이허브(미/건강)", "https://iherb.com"], ["센스(캐/명품)", "https://ssense.com"]]},
+  {"cat": "일자리", "links": [["잡코리아(종합)", "https://jobkorea.co.kr"], ["사람인(종합)", "https://saramin.co.kr"], ["고용24(공공)", "https://work24.go.kr"], ["인크루트(종합)", "https://incruit.com"], ["기장군일자리", "https://busan.work.go.kr/gijangn/main.do"], ["알바몬(알바)", "https://albamon.com"], ["알바천국(알바)", "https://alba.co.kr"], ["당근알바(지역알바)", "https://daangn.com"], ["잡플래닛(기업리뷰)", "https://jobplanet.co.kr"], ["원티드(경력/IT)", "https://wanted.co.kr"], ["리멤버(명함/스카웃)", "https://rememberapp.co.kr"]]},
+  {"cat": "윈도우앱", "links": [["ONLYOFFICE", "https://apps.microsoft.com/detail/XPDLH3XBZXQV23?hl=ko&gl=KR&ocid=pdpshare"], ["KoodoReader:epub", "https://apps.microsoft.com/detail/9P5NS7R781P4?hl=neutral&gl=KR&ocid=pdpshare"], ["쓱싹에디터:HWP", "https://apps.microsoft.com/detail/9P04L7KVGLKQ?hl=ko-kr&gl=KR&ocid=pdpshare"], ["iCloud", "https://apps.microsoft.com/detail/9PKTQ5699M62?hl=ko&gl=KR&ocid=pdpshare"], ["반디집", "https://apps.microsoft.com/detail/9P2W3W81SPPB?hl=ko-kr&gl=KR&ocid=pdpshare"], ["ChatGPT", "https://apps.microsoft.com/detail/9PLM9XGG6VKS?hl=neutral&gl=KR&ocid=pdpshare"], ["Claude", "https://apps.microsoft.com/detail/9P6K58THS811?hl=neutral&gl=KR&ocid=pdpshare"], ["Notion", "https://apps.microsoft.com/detail/xpdbvss44r0l9h?hl=ko&gl=KR&ocid=pdpshare"], ["Namesmith", "https://apps.microsoft.com/detail/9NL2PD4R4X2P?hl=ko&gl=KR&ocid=pdpshare"], ["Win테마:Street Views", "https://apps.microsoft.com/detail/9P2LRN9FTR5N?hl=ko&gl=KR&ocid=pdpshare"], ["MS PC Manager", "https://apps.microsoft.com/detail/9PM860492SZD?hl=ko&gl=KR&ocid=pdpshare"], ["MS PowerToys", "https://apps.microsoft.com/detail/XP89DCGQ3K6VLD?hl=ko&gl=KR&ocid=pdpshare"], ["🎛️ MS HEVC Video Extensions", "ms-windows-store://pdp/?ProductId=9n4wgh0z6vhq"]]},
+  {"cat": "AI 에이전트", "links": [["피클 🆔🙋‍♀️", "https://pickle.com/ko"], ["버드(네이버) 🆔🙋‍♀️", "https://bird.naver.com"], ["뮤즈(메타)", "https://muse.ai"], ["듀엣(클로드)", "https://claude.com/product/claude-duet"], ["도트(오픈AI)", "https://chatgpt.com/ko-KR/dots/"], ["제미나이 에이전트(구글)", "https://gemini.google.com/"], ["카나나 스페이스(카카오)", "https://space.kakao.com/"], ["마누스", "https://manus.im/"]]},
+  {"cat": "일본자료", "links": [["어린이일본어", "https://happylilac.net/"], ["도쿄지도", "https://www.tokyopocketguide.com/tokyo/index.korean.html"]]},
 ];
 
 const bookmarkEmoji = {
-  "아이클라우드":"☁️", "포털·검색":"🌐","포털":"🌐", "SNS플랫폼":"🌐", "SNS":"💬", "매매":"🛒" ,"공개·배포":"💬",
-  "AI":"🤖",  "뉴스":"📰",
-  "음악":"🎵", "국내외교통":"🚆✈️","여행종합/호텔":"🧭",
-  "구글":"🌈","파일/빌드":"💾", "윈도우앱":"🖥️",
-  "통신":"📱", "공공·행정(전국)":"🏛️","공공·행정(기장)":"🏛️",
-  "금융·카드·보험":"💳", "네이버":"🍀", "일본자료":"🗾",
-  "가족 홈피":"🏠",
-  "쇼핑·외식·포인트":"🛍️", "여행·항공·숙박":"🏨", "도서·문화·교육":"📖",  
-  "미디어":"📺🎧", "기타":"🧷",
-  "판매자":"🛍️","구매자":"🛒","일자리":"⛑️","파일전송":"📮"
+  "가족 홈피":"🏠", "포털":"🌐", "Note&Ai":"🤖",
+  "파일/빌드":"💾", "SNS/미디어":"💬📺", "공공·행정(기장)":"🏛️",
+  "공공·행정(전국)":"🏛️", "금융·카드·보험":"💳", "통신":"📱",
+  "도서·문화·교육":"📖", "쇼핑·외식·포인트":"🛍️", "여행종합/호텔":"🧭",
+  "국내외교통":"🚆✈️", "판매자":"🛍️", "구매자":"🛒",
+  "일자리":"⛑️", "윈도우앱":"🖥️", "AI 에이전트":"🦾",
+  "일본자료":"🗾"
 };
 
 const bookmarkTree = document.getElementById('bookmarkTree');
@@ -1588,7 +1411,7 @@ function renderSection(items,prefix,map,container){
 }
 
 function render(){
-  bookmarkToc.innerHTML = tocHtml(bookmarkData, 'bookmark', bookmarkEmoji);
+  if(bookmarkToc) bookmarkToc.innerHTML = tocHtml(bookmarkData, 'bookmark', bookmarkEmoji);
   renderSection(bookmarkData, 'bookmark', bookmarkEmoji, bookmarkTree);
 }
 
@@ -1723,7 +1546,7 @@ window.addEventListener('hashchange',function(){
   if(id) highlightJumpTarget(id);
 });
 </script>
-<script src="assets/site-meta.js?v=20261217a"></script>
+<script src="assets/site-meta.js?v=20261218a"></script>
 
 <script>
 function toggleFontPopup(){const p=document.getElementById('fontPopup');const q=document.getElementById('settingsPopup');if(q)q.style.display='none';if(p)p.style.display=p.style.display==='block'?'none':'block';}
@@ -1935,6 +1758,72 @@ function changeFontSize(scale){setFontSize(scale);}document.addEventListener('DO
     if(mq.addEventListener) mq.addEventListener('change', onSystemChange);
     else if(mq.addListener) mq.addListener(onSystemChange);
   }
+})();
+</script>
+
+
+<script>
+/* Home v3.23: 전광판 — 즐겨찾기 페이지의 SNS 이슈(유튜브·넷플릭스·쿠플·스포티파이 제외) */
+(function(){
+  var view = document.getElementById('billboardView');
+  if(!view) return;
+  var sub = document.getElementById('billboardSub');
+  var snsBox = document.getElementById('billboardSns');
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  var EXCLUDE = /유튜브|넷플릭스|쿠팡플레이|스포티파이/;
+  var TREND = {'x.com':'https://x.com/explore/tabs/trending','threads.net':'https://www.threads.com/explore','instagram.com':'https://www.instagram.com/explore/','pinterest.com':'https://www.pinterest.com/ideas/'};
+  var sns = [];
+  try{
+    bookmarkData.forEach(function(d){
+      if(d && d.cat === 'SNS/미디어' && Array.isArray(d.links)){
+        d.links.forEach(function(l){
+          if(!l || !l[0] || !l[1] || EXCLUDE.test(l[0])) return;
+          var host = ''; try{ host = new URL(l[1]).hostname.replace(/^www\./,''); }catch(e){}
+          sns.push([l[0], TREND[host] || l[1]]);
+        });
+      }
+    });
+  }catch(e){}
+  if(snsBox && sns.length){
+    snsBox.innerHTML = '<span class="bb-sns-label">SNS 바로가기</span>' + sns.map(function(x){
+      return '<a href="'+String(x[1]).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer">'+esc(x[0])+'</a>';
+    }).join('');
+  }
+  var items = [], idx = 0, timer = null, dots = document.getElementById('billboardDots');
+  function paint(){
+    if(!items.length){ view.innerHTML = '<span class="billboard-empty">지금 뜨는 이슈를 불러오는 중…</span>'; return; }
+    idx = (idx % items.length + items.length) % items.length;
+    var it = items[idx];
+    view.innerHTML = '<a class="billboard-item" href="'+String(it.u).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer"><span class="bb-emoji">🔥</span><span class="bb-text">'+esc(it.t)+'</span></a>'
+      + '<button type="button" class="billboard-arrow" data-dir="-1" aria-label="이전 이슈">‹</button>'
+      + '<button type="button" class="billboard-arrow" data-dir="1" aria-label="다음 이슈">›</button>';
+    if(!dots){ dots = document.createElement('div'); dots.className='billboard-dots'; dots.id='billboardDots'; view.parentNode.insertBefore(dots, view.nextSibling); }
+    dots.innerHTML = items.map(function(_,i){ return '<button type="button" class="billboard-dot'+(i===idx?' is-active':'')+'" data-i="'+i+'" aria-label="'+(i+1)+'번 이슈"></button>'; }).join('');
+  }
+  function next(){ idx++; paint(); }
+  function start(){ paint(); if(timer) clearInterval(timer); timer = setInterval(next, 5000); }
+  view.addEventListener('click', function(e){
+    var a = e.target.closest('button[data-dir]');
+    if(a){ idx += Number(a.getAttribute('data-dir')); paint(); return; }
+  });
+  document.addEventListener('click', function(e){
+    var d = e.target.closest && e.target.closest('.billboard-dot');
+    if(d && d.closest('.billboard') && d.closest('.billboard').querySelector('#billboardView')){ idx = Number(d.getAttribute('data-i'))||0; paint(); }
+  });
+  view.addEventListener('mouseenter', function(){ if(timer) clearInterval(timer); });
+  view.addEventListener('mouseleave', function(){ if(timer) clearInterval(timer); timer = setInterval(next, 5000); });
+  fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://trends.google.com/trending/rss?geo=KR'))
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!j || j.status !== 'ok' || !j.items || !j.items.length) throw new Error('empty');
+      items = j.items.slice(0,12).map(function(it){ return {t: String(it.title||'').replace(/\s+-\s+[^-]+$/,''), u: it.link || ('https://www.google.com/search?q='+encodeURIComponent(it.title||''))}; });
+      if(sub) sub.textContent = '실시간 인기 검색어 · Google 트렌드';
+    })
+    .catch(function(){
+      items = sns.length ? sns.map(function(x){ return {t: x[0], u: x[1]}; }) : [{t:'X 트렌드',u:'https://x.com/explore/tabs/trending'},{t:'Threads',u:'https://www.threads.com/explore'},{t:'Instagram 탐색',u:'https://www.instagram.com/explore/'},{t:'Pinterest',u:'https://www.pinterest.com/ideas/'}];
+      if(sub) sub.textContent = 'SNS 이슈';
+    })
+    .then(start);
 })();
 </script>
 
