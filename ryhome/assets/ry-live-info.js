@@ -1,11 +1,15 @@
-/* Home v3.26: 상단 타이틀부 실시간 정보 — 오늘 날짜(양력·음력·공휴일·절기), 접속지역, 날씨·기온·일출/일몰 */
+/* Home v3.27: 상단 타이틀부 실시간 정보 —
+   1) 오늘 날짜(양력·음력·공휴일·절기) · 접속지역(위치 권한/GPS·IP·기본 부산 기장군) · 날씨·기온·풍속·미세먼지·일출/일몰
+   2) 주요 지수(S&P 500·나스닥·코스피·코스닥), 환율(달러·엔100·위안·유로), 국제 금값($/oz) */
 (function(){
   var dateEl = document.getElementById('ryLiveDate');
   var envEl = document.getElementById('ryLiveEnv');
-  if(!dateEl && !envEl) return;
+  var finEl = document.getElementById('ryLiveFinance');
+  if(!dateEl && !envEl && !finEl) return;
 
   var WEEK = ['일','월','화','수','목','금','토'];
   function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
   /* 한국 공휴일 (2026~2027, 대체공휴일·선거일 포함 / 2026년 개정 관공서 공휴일 규정) */
   var HOLIDAYS = {
@@ -85,56 +89,7 @@
     if(nowKey !== lastDateKey){ lastDateKey = nowKey; renderDate(); }
   }, 60000);
 
-  if(!envEl) return;
-
-  /* 2) 접속지역 + 3) 날씨·기온·일출/일몰 */
-  var DEFAULT_LOC = {name:'기장군', lat:35.2556, lon:129.2172};
-  var KR_REGION = {
-    'Seoul':'서울', 'Busan':'부산', 'Incheon':'인천', 'Daegu':'대구', 'Daejeon':'대전', 'Gwangju':'광주',
-    'Ulsan':'울산', 'Sejong':'세종', 'Gyeonggi-do':'경기도', 'Gangwon-do':'강원', 'Gangwon':'강원',
-    'Chungcheongbuk-do':'충북', 'Chungcheongnam-do':'충남', 'Jeollabuk-do':'전북', 'Jeollanam-do':'전남',
-    'Gyeongsangbuk-do':'경북', 'Gyeongsangnam-do':'경남', 'Jeju-do':'제주', 'Jeju':'제주'
-  };
-  var KR_CITY = {
-    'Seoul':'서울', 'Busan':'부산', 'Incheon':'인천', 'Daegu':'대구', 'Daejeon':'대전', 'Gwangju':'광주',
-    'Ulsan':'울산', 'Sejong':'세종', 'Suwon-si':'수원시', 'Goyang-si':'고양시', 'Yongin-si':'용인시',
-    'Seongnam-si':'성남시', 'Bucheon-si':'부천시', 'Ansan-si':'안산시', 'Anyang-si':'안양시',
-    'Changwon-si':'창원시', 'Gimhae-si':'김해시', 'Yangsan-si':'양산시', 'Ulsan-si':'울산',
-    'Gijang-gun':'기장군', 'Gijang':'기장군', 'Haeundae-gu':'해운대구', 'Suyeong-gu':'수영구',
-    'Nam-gu':'남구', 'Dongnae-gu':'동래구', 'Busanjin-gu':'부산진구', 'Sasang-gu':'사상구',
-    'Yeongdo-gu':'영도구', 'Buk-gu':'북구', 'Geumjeong-gu':'금정구', 'Gangseo-gu':'강서구'
-  };
-  function gname(city, region){
-    var out = [];
-    var r = KR_REGION[region] || region || '';
-    var c = KR_CITY[city] || city || '';
-    if(c && r && c !== r) out.push(r + ' ' + c);
-    else if(c || r) out.push(c || r);
-    return out[0] || '';
-  }
-  function formatRegion(j){
-    if(!j) return '';
-    if((j.country_code || '').toUpperCase() === 'KR'){
-      return gname(j.city || '', j.region || '') || '대한민국';
-    }
-    var city = j.city || '', region = j.region || '', country = j.country || '';
-    if(city && country) return city + ', ' + country;
-    return city || region || country || '';
-  }
-
-  var WMO = {
-    0:['☀️','맑음'], 1:['🌤️','대체로 맑음'], 2:['⛅','구름 조금'], 3:['☁️','흐림'],
-    45:['🌫️','안개'], 48:['🌫️','짙은 안개'],
-    51:['🌦️','약한 이슬비'], 53:['🌦️','이슬비'], 55:['🌧️','짙은 이슬비'],
-    56:['🌧️','어는 이슬비'], 57:['🌧️','어는 이슬비'],
-    61:['🌦️','약한 비'], 63:['🌧️','비'], 65:['🌧️','강한 비'], 66:['🌧️','어는 비'], 67:['🌧️','어는 비'],
-    71:['🌨️','약한 눈'], 73:['🌨️','눈'], 75:['❄️','강한 눈'], 77:['🌨️','눈발'],
-    80:['🌦️','약한 소나기'], 81:['🌧️','소나기'], 82:['⛈️','강한 소나기'],
-    85:['🌨️','눈 소나기'], 86:['❄️','강한 눈 소나기'],
-    95:['⛈️','천둥번개'], 96:['⛈️','우박 동반 뇌우'], 99:['⛈️','강한 우박 뇌우']
-  };
-
-  function fetchJson(url, ms){
+  function fetchJson(url, ms, init){
     return new Promise(function(resolve, reject){
       var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       var done = false;
@@ -143,7 +98,12 @@
         if(ctl) try{ ctl.abort(); }catch(e){}
         reject(new Error('timeout'));
       }, ms || 6000);
-      fetch(url, ctl ? {signal: ctl.signal} : {}).then(function(r){
+      var opts = {};
+      if(init){
+        for(var k in init){ if(Object.prototype.hasOwnProperty.call(init, k)) opts[k] = init[k]; }
+      }
+      if(ctl) opts.signal = ctl.signal;
+      fetch(url, opts).then(function(r){
         if(!r.ok) throw new Error('http ' + r.status);
         return r.json();
       }).then(function(j){
@@ -154,62 +114,427 @@
     });
   }
 
-  function loadRegion(){
-    return fetchJson('https://ipwho.is/', 5000).then(function(j){
-      if(j && j.success !== false && j.latitude != null && j.longitude != null){
-        return {name: formatRegion(j) || DEFAULT_LOC.name, lat: Number(j.latitude), lon: Number(j.longitude)};
+  /* =========================================================
+     1번째 줄: 접속지역 · 날씨 · 기온 · 풍속 · 미세먼지 · 일출/일몰
+     ========================================================= */
+  if(envEl){
+    var DEFAULT_LOC = {name:'기장군', lat:35.2556, lon:129.2172};
+    var GEO_CACHE_KEY = 'ry-live-geo-v1';
+
+    var KR_REGION = {
+      'Seoul':'서울', 'Busan':'부산', 'Incheon':'인천', 'Daegu':'대구', 'Daejeon':'대전', 'Gwangju':'광주',
+      'Ulsan':'울산', 'Sejong':'세종', 'Gyeonggi-do':'경기도', 'Gangwon-do':'강원', 'Gangwon':'강원',
+      'Chungcheongbuk-do':'충북', 'Chungcheongnam-do':'충남', 'Jeollabuk-do':'전북', 'Jeollanam-do':'전남',
+      'Gyeongsangbuk-do':'경북', 'Gyeongsangnam-do':'경남', 'Jeju-do':'제주', 'Jeju':'제주'
+    };
+    var KR_CITY = {
+      'Seoul':'서울', 'Busan':'부산', 'Incheon':'인천', 'Daegu':'대구', 'Daejeon':'대전', 'Gwangju':'광주',
+      'Ulsan':'울산', 'Sejong':'세종', 'Suwon-si':'수원시', 'Goyang-si':'고양시', 'Yongin-si':'용인시',
+      'Seongnam-si':'성남시', 'Bucheon-si':'부천시', 'Ansan-si':'안산시', 'Anyang-si':'안양시',
+      'Changwon-si':'창원시', 'Gimhae-si':'김해시', 'Yangsan-si':'양산시', 'Ulsan-si':'울산',
+      'Gijang-gun':'기장군', 'Gijang':'기장군', 'Haeundae-gu':'해운대구', 'Suyeong-gu':'수영구',
+      'Nam-gu':'남구', 'Dongnae-gu':'동래구', 'Busanjin-gu':'부산진구', 'Sasang-gu':'사상구',
+      'Yeongdo-gu':'영도구', 'Buk-gu':'북구', 'Geumjeong-gu':'금정구', 'Gangseo-gu':'강서구'
+    };
+    function gname(city, region){
+      var r = KR_REGION[region] || region || '';
+      var c = KR_CITY[city] || city || '';
+      if(c && r && c !== r) return r + ' ' + c;
+      return c || r || '';
+    }
+    function formatRegion(j){
+      if(!j) return '';
+      if((j.country_code || '').toUpperCase() === 'KR'){
+        return gname(j.city || '', j.region || '') || '대한민국';
       }
-      throw new Error('ipwho');
-    }).catch(function(){
-      return fetchJson('https://get.geojs.io/v1/ip/geo.json', 5000).then(function(j){
-        if(j && j.latitude != null && j.longitude != null){
-          return {name: formatRegion(j) || DEFAULT_LOC.name, lat: Number(j.latitude), lon: Number(j.longitude)};
+      var city = j.city || '', region = j.region || '', country = j.country || '';
+      if(city && country) return city + ', ' + country;
+      return city || region || country || '';
+    }
+
+    /* BigDataCloud 역지오코딩(한국어) → 시군구(행정레벨 6) 이름 */
+    function reverseKrName(lat, lon){
+      var url = 'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + encodeURIComponent(lat) +
+        '&longitude=' + encodeURIComponent(lon) + '&localityLanguage=ko';
+      return fetchJson(url, 5000).then(function(j){
+        if(!j || (j.countryCode || '').toUpperCase() !== 'KR') return '';
+        var admin = (j.localityInfo && j.localityInfo.administrative) || [];
+        var lv6 = '';
+        for(var i = 0; i < admin.length; i++){
+          if(admin[i] && admin[i].adminLevel === 6 && admin[i].name){ lv6 = admin[i].name; break; }
         }
-        throw new Error('geojs');
-      });
-    }).catch(function(){ return DEFAULT_LOC; });
-  }
+        if(lv6) return lv6;
+        if(j.locality) return j.locality;
+        if(j.city) return String(j.city).replace(/(특별시|광역시|특별자치시|특별자치도)$/, '');
+        return '';
+      }).catch(function(){ return ''; });
+    }
 
-  function loadWeather(loc){
-    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(loc.lat.toFixed(4)) +
-      '&longitude=' + encodeURIComponent(loc.lon.toFixed(4)) +
-      '&current=temperature_2m,weather_code&daily=sunrise,sunset&timezone=auto&forecast_days=1';
-    return fetchJson(url, 7000);
-  }
+    var WMO = {
+      0:['☀️','맑음'], 1:['🌤️','대체로 맑음'], 2:['⛅','구름 조금'], 3:['☁️','흐림'],
+      45:['🌫️','안개'], 48:['🌫️','짙은 안개'],
+      51:['🌦️','약한 이슬비'], 53:['🌦️','이슬비'], 55:['🌧️','짙은 이슬비'],
+      56:['🌧️','어는 이슬비'], 57:['🌧️','어는 이슬비'],
+      61:['🌦️','약한 비'], 63:['🌧️','비'], 65:['🌧️','강한 비'], 66:['🌧️','어는 비'], 67:['🌧️','어는 비'],
+      71:['🌨️','약한 눈'], 73:['🌨️','눈'], 75:['❄️','강한 눈'], 77:['🌨️','눈발'],
+      80:['🌦️','약한 소나기'], 81:['🌧️','소나기'], 82:['⛈️','강한 소나기'],
+      85:['🌨️','눈 소나기'], 86:['❄️','강한 눈 소나기'],
+      95:['⛈️','천둥번개'], 96:['⛈️','우박 동반 뇌우'], 99:['⛈️','강한 우박 뇌우']
+    };
 
-  var state = {region: '', weather: '', sun: '', failed: false};
-  function paintEnv(){
-    var parts = [];
-    parts.push('📍 ' + (state.region || '위치 확인 중…'));
-    if(state.weather) parts.push(state.weather);
-    if(state.sun) parts.push(state.sun);
-    if(state.failed && !state.weather) parts.push('날씨 정보 없음');
-    envEl.textContent = parts.join(' · ');
-  }
-  paintEnv();
+    /* 한국 환경부 미세먼지 등급 기준 (PM10·PM2.5 중 나쁜 쪽) */
+    function dustGrade(pm10, pm25){
+      function g10(v){ if(v == null || !isFinite(v)) return -1; if(v <= 30) return 0; if(v <= 80) return 1; if(v <= 150) return 2; return 3; }
+      function g25(v){ if(v == null || !isFinite(v)) return -1; if(v <= 15) return 0; if(v <= 35) return 1; if(v <= 75) return 2; return 3; }
+      var g = Math.max(g10(pm10), g25(pm25));
+      return ['좋음','보통','나쁨','매우나쁨'][g] || '';
+    }
 
-  loadRegion().then(function(loc){
-    state.region = loc.name;
+    var state = {region:'', weather:'', wind:'', dust:'', sun:'', failed:false, pm10:null, pm25:null, loc:null};
+    var envSeq = 0;
+
+    function paintEnv(){
+      var html = '<span class="ry-live-region" id="ryLiveRegion" role="button" tabindex="0" title="눌러서 현재 위치(GPS) 사용">📍 ' +
+        esc(state.region || '위치 확인 중…') + '</span>';
+      var wp = [];
+      if(state.weather) wp.push(esc(state.weather));
+      if(state.wind) wp.push(esc(state.wind));
+      if(state.dust) wp.push(esc(state.dust));
+      if(wp.length) html += ' · ' + wp.join(' · ');
+      if(state.sun) html += ' · ' + esc(state.sun);
+      if(state.failed && !wp.length) html += ' · 날씨 정보 없음';
+      envEl.innerHTML = html;
+
+      var tips = [];
+      if(state.pm10 != null) tips.push('PM10 ' + Math.round(state.pm10) + '㎍/㎥');
+      if(state.pm25 != null) tips.push('PM2.5 ' + Math.round(state.pm25) + '㎍/㎥');
+      if(tips.length) envEl.title = '미세먼지 ' + tips.join(' · ');
+      else envEl.removeAttribute('title');
+    }
     paintEnv();
-    return loadWeather(loc).then(function(w){
+
+    function loadWeather(loc){
+      var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(loc.lat.toFixed(4)) +
+        '&longitude=' + encodeURIComponent(loc.lon.toFixed(4)) +
+        '&current=temperature_2m,weather_code,wind_speed_10m&wind_speed_unit=ms' +
+        '&daily=sunrise,sunset&timezone=auto&forecast_days=1';
+      return fetchJson(url, 7000);
+    }
+
+    function loadAir(loc){
+      var url = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + encodeURIComponent(loc.lat.toFixed(4)) +
+        '&longitude=' + encodeURIComponent(loc.lon.toFixed(4)) +
+        '&current=pm10,pm2_5&timezone=auto';
+      return fetchJson(url, 7000);
+    }
+
+    function updateEnvData(loc){
+      var seq = ++envSeq;
+      state.failed = false;
+
+      loadWeather(loc).then(function(w){
+        if(seq !== envSeq) return;
+        try{
+          if(w && w.current){
+            if(w.current.temperature_2m != null){
+              var code = Number(w.current.weather_code);
+              var wm = WMO[code] || ['🌡️','날씨'];
+              var t = (Math.round(Number(w.current.temperature_2m) * 10) / 10).toFixed(1);
+              state.weather = wm[0] + ' ' + wm[1] + ' ' + t + '℃';
+            }
+            if(w.current.wind_speed_10m != null && isFinite(Number(w.current.wind_speed_10m))){
+              state.wind = '💨 ' + (Math.round(Number(w.current.wind_speed_10m) * 10) / 10).toFixed(1) + 'm/s';
+            }
+          }
+          if(w && w.daily && w.daily.sunrise && w.daily.sunrise[0] && w.daily.sunset && w.daily.sunset[0]){
+            var sr = String(w.daily.sunrise[0]).slice(11, 16);
+            var ss = String(w.daily.sunset[0]).slice(11, 16);
+            if(sr && ss) state.sun = '🌅 ' + sr + ' 🌇 ' + ss;
+          }
+        }catch(e){}
+        if(!state.weather) state.failed = true;
+        paintEnv();
+      }).catch(function(){
+        if(seq !== envSeq) return;
+        state.failed = true;
+        state.weather = ''; state.wind = '';
+        paintEnv();
+      });
+
+      loadAir(loc).then(function(a){
+        if(seq !== envSeq) return;
+        try{
+          var c = (a && a.current) || {};
+          var pm10 = (c.pm10 != null) ? Number(c.pm10) : null;
+          var pm25 = (c.pm2_5 != null) ? Number(c.pm2_5) : null;
+          state.pm10 = pm10; state.pm25 = pm25;
+          var grade = dustGrade(pm10, pm25);
+          state.dust = grade ? ('😷 미세먼지 ' + grade) : '';
+        }catch(e){ state.dust = ''; }
+        paintEnv();
+      }).catch(function(){
+        if(seq !== envSeq) return;
+        state.dust = ''; state.pm10 = null; state.pm25 = null;
+        paintEnv();
+      });
+    }
+
+    function readGeoCache(){
       try{
-        if(w && w.current && w.current.temperature_2m != null){
-          var code = Number(w.current.weather_code);
-          var wm = WMO[code] || ['🌡️','날씨'];
-          var t = Math.round(Number(w.current.temperature_2m) * 10) / 10;
-          state.weather = wm[0] + ' ' + wm[1] + ' ' + t + '℃';
+        var raw = localStorage.getItem(GEO_CACHE_KEY);
+        if(!raw) return null;
+        var g = JSON.parse(raw);
+        if(!g || typeof g.lat !== 'number' || typeof g.lon !== 'number') return null;
+        if(!isFinite(g.lat) || !isFinite(g.lon)) return null;
+        if(g.ts && (Date.now() - g.ts) > 12 * 3600 * 1000) return null;
+        return {name: g.name || '현재 위치', lat: g.lat, lon: g.lon};
+      }catch(e){ return null; }
+    }
+    function saveGeoCache(loc){
+      try{ localStorage.setItem(GEO_CACHE_KEY, JSON.stringify({lat:loc.lat, lon:loc.lon, name:loc.name, ts:Date.now()})); }catch(e){}
+    }
+    function geoPermission(){
+      return new Promise(function(resolve){
+        try{
+          if(!navigator.permissions || !navigator.permissions.query){ resolve('unknown'); return; }
+          navigator.permissions.query({name:'geolocation'}).then(function(p){ resolve(p.state); }).catch(function(){ resolve('unknown'); });
+        }catch(e){ resolve('unknown'); }
+      });
+    }
+    function getGeoPosition(ms){
+      return new Promise(function(resolve, reject){
+        if(!navigator.geolocation){ reject(new Error('no geolocation')); return; }
+        navigator.geolocation.getCurrentPosition(function(pos){
+          resolve({lat: pos.coords.latitude, lon: pos.coords.longitude});
+        }, function(err){ reject(err || new Error('geo error')); }, {enableHighAccuracy:false, timeout: ms || 8000, maximumAge: 600000});
+      });
+    }
+    function loadIpLoc(){
+      return fetchJson('https://ipwho.is/', 5000).then(function(j){
+        if(j && j.success !== false && j.latitude != null && j.longitude != null){
+          var lat = Number(j.latitude), lon = Number(j.longitude);
+          if((j.country_code || '').toUpperCase() === 'KR'){
+            return reverseKrName(lat, lon).then(function(n){
+              return {name: n || formatRegion(j) || DEFAULT_LOC.name, lat: lat, lon: lon};
+            });
+          }
+          return {name: formatRegion(j) || DEFAULT_LOC.name, lat: lat, lon: lon};
         }
-        if(w && w.daily && w.daily.sunrise && w.daily.sunrise[0] && w.daily.sunset && w.daily.sunset[0]){
-          var sr = String(w.daily.sunrise[0]).slice(11, 16);
-          var ss = String(w.daily.sunset[0]).slice(11, 16);
-          if(sr && ss) state.sun = '🌅 ' + sr + ' 🌇 ' + ss;
-        }
-      }catch(e){}
-      if(!state.weather) state.failed = true;
+        throw new Error('ipwho');
+      }).catch(function(){
+        return fetchJson('https://get.geojs.io/v1/ip/geo.json', 5000).then(function(j){
+          if(j && j.latitude != null && j.longitude != null){
+            var lat = Number(j.latitude), lon = Number(j.longitude);
+            if((j.country_code || '').toUpperCase() === 'KR'){
+              return reverseKrName(lat, lon).then(function(n){
+                return {name: n || formatRegion(j) || DEFAULT_LOC.name, lat: lat, lon: lon};
+              });
+            }
+            return {name: formatRegion(j) || DEFAULT_LOC.name, lat: lat, lon: lon};
+          }
+          throw new Error('geojs');
+        });
+      }).catch(function(){ return null; });
+    }
+
+    function setLocation(loc){
+      state.loc = loc;
+      state.region = loc.name;
       paintEnv();
-    }).catch(function(){
-      state.failed = true;
-      paintEnv();
+      updateEnvData(loc);
+    }
+
+    var geoBusy = false;
+    function askGeo(){
+      if(geoBusy) return;
+      geoBusy = true;
+      getGeoPosition(9000).then(function(p){
+        return reverseKrName(p.lat, p.lon).then(function(n){
+          var loc = {name: n || '현재 위치', lat: p.lat, lon: p.lon};
+          var changed = !state.loc || Math.abs(state.loc.lat - loc.lat) > 0.01 || Math.abs(state.loc.lon - loc.lon) > 0.01 || state.loc.name !== loc.name;
+          saveGeoCache(loc);
+          state.loc = loc; state.region = loc.name; paintEnv();
+          if(changed) updateEnvData(loc);
+        });
+      }).catch(function(){
+        /* 권한 거부·실패 시 현재 IP/기본 위치를 유지 */
+      }).then(function(){ geoBusy = false; });
+    }
+
+    envEl.addEventListener('click', function(e){
+      if(e.target && e.target.closest && e.target.closest('#ryLiveRegion')) askGeo();
     });
-  });
+    envEl.addEventListener('keydown', function(e){
+      if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest && e.target.closest('#ryLiveRegion')){
+        e.preventDefault(); askGeo();
+      }
+    });
+
+    var cachedGeo = readGeoCache();
+    var ipLocPromise = loadIpLoc();
+
+    geoPermission().then(function(perm){
+      if(perm === 'granted'){
+        if(cachedGeo){
+          setLocation(cachedGeo);
+          askGeo();
+        }else{
+          getGeoPosition(8000).then(function(p){
+            return reverseKrName(p.lat, p.lon).then(function(n){
+              var loc = {name: n || '현재 위치', lat: p.lat, lon: p.lon};
+              saveGeoCache(loc);
+              setLocation(loc);
+            });
+          }).catch(function(){
+            return ipLocPromise.then(function(ip){ setLocation(ip || DEFAULT_LOC); });
+          });
+        }
+      }else{
+        /* prompt 상태에서는 페이지 열자마자 권한 팝업을 띄우지 않는다. 위치(📍)를 누르면 GPS 권한을 요청. */
+        if(cachedGeo) setLocation(cachedGeo);
+        else ipLocPromise.then(function(ip){ setLocation(ip || DEFAULT_LOC); });
+      }
+    });
+
+    /* 날씨·미세먼지 10분마다 갱신 */
+    setInterval(function(){ if(state.loc) updateEnvData(state.loc); }, 10 * 60 * 1000);
+  }
+
+  /* =========================================================
+     2번째 줄: 주요 지수 · 환율 · 금값
+     ========================================================= */
+  if(finEl){
+    var FIN = {};
+    var FIN_ROWS = [
+      {key:'spx', name:'S&P 500', digits:2, chg:true, title:'미국 S&P 500 지수'},
+      {key:'ixic', name:'나스닥', digits:2, chg:true, title:'미국 나스닥 종합지수'},
+      {key:'kospi', name:'코스피', digits:2, chg:true, title:'한국 코스피 지수'},
+      {key:'kosdaq', name:'코스닥', digits:2, chg:true, title:'한국 코스닥 지수'},
+      {key:'usd', name:'달러', digits:2, unit:'원', title:'달러(USD) 원화 환율'},
+      {key:'jpy100', name:'엔100', digits:2, unit:'원', title:'엔(JPY 100엔) 원화 환율'},
+      {key:'cny', name:'위안', digits:2, unit:'원', title:'위안(CNY) 원화 환율'},
+      {key:'eur', name:'유로', digits:2, unit:'원', title:'유로(EUR) 원화 환율'},
+      {key:'gold', name:'금', digits:2, prefix:'$', suffix:'/oz', chg:true, title:'국제 금 시세(달러/트로이온스)'}
+    ];
+
+    function fmtNum(n, digits){
+      if(n == null || !isFinite(Number(n))) return '—';
+      try{
+        return Number(n).toLocaleString('ko-KR', {minimumFractionDigits: digits, maximumFractionDigits: digits});
+      }catch(e){
+        return Number(n).toFixed(digits);
+      }
+    }
+
+    function chgHtml(chg){
+      if(chg == null || !isFinite(Number(chg))) return '';
+      var v = Number(chg);
+      var cls = v > 0 ? 'up' : (v < 0 ? 'down' : 'flat');
+      var arrow = v > 0 ? '▲' : (v < 0 ? '▼' : '–');
+      return ' <span class="fin-chg ' + cls + '">' + arrow + Math.abs(v).toFixed(2) + '%</span>';
+    }
+
+    function renderFinance(){
+      var html = '';
+      for(var i = 0; i < FIN_ROWS.length; i++){
+        var row = FIN_ROWS[i];
+        var item = FIN[row.key];
+        var title = esc(row.title || row.name);
+        if(!item || item.v == null){
+          html += '<span class="fin-chip" title="' + title + '"><span class="fin-name">' + esc(row.name) + '</span> <span class="fin-val">—</span></span>';
+        }else{
+          var val = (row.prefix || '') + fmtNum(item.v, row.digits) + (row.suffix || '') + (row.unit || '');
+          html += '<span class="fin-chip" title="' + title + '"><span class="fin-name">' + esc(row.name) + '</span> <span class="fin-val">' + esc(val) + '</span>' + (row.chg ? chgHtml(item.chg) : '') + '</span>';
+        }
+      }
+      finEl.innerHTML = html;
+    }
+    renderFinance();
+
+    function loadTvQuotes(retry){
+      var body = JSON.stringify({
+        symbols:{tickers:['SP:SPX','NASDAQ:IXIC','KRX:KOSPI','KRX:KOSDAQ','TVC:GOLD'], query:{types:[]}},
+        columns:['close','change']
+      });
+      return fetchJson('https://scanner.tradingview.com/global/scan', 8000, {
+        method:'POST',
+        headers:{'Content-Type':'text/plain'},
+        body: body
+      }).then(function(j){
+        if(!j || !Array.isArray(j.data)) throw new Error('tv format');
+        var map = {};
+        j.data.forEach(function(r){
+          if(!r || !r.s || !Array.isArray(r.d)) return;
+          map[r.s] = {v: Number(r.d[0]), chg: (r.d[1] == null ? null : Number(r.d[1]))};
+        });
+        return map;
+      }).catch(function(e){
+        if(retry !== false){
+          return new Promise(function(resolve){ setTimeout(resolve, 1800); }).then(function(){ return loadTvQuotes(false); });
+        }
+        throw e;
+      });
+    }
+
+    function loadGold(){
+      return fetchJson('https://api.gold-api.com/price/XAU', 6000).then(function(j){
+        var p = Number(j && j.price);
+        if(!isFinite(p) || p <= 0) throw new Error('gold');
+        return {v: p, chg: null};
+      });
+    }
+
+    function loadFx(){
+      return fetchJson('https://open.er-api.com/v6/latest/USD', 7000).then(function(j){
+        if(!j || j.result !== 'success' || !j.rates) throw new Error('er-api');
+        return j.rates;
+      }).catch(function(){
+        return fetchJson('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json', 7000).then(function(j){
+          if(!j || !j.usd) throw new Error('currency-api');
+          return j.usd;
+        });
+      });
+    }
+
+    function rateOf(rates, code){
+      var v = rates[code];
+      if(v == null) v = rates[code.toLowerCase()];
+      return Number(v);
+    }
+
+    var tvGold = null;
+
+    function refreshFinance(){
+      loadFx().then(function(rates){
+        var krw = rateOf(rates, 'KRW'), jpy = rateOf(rates, 'JPY'), cny = rateOf(rates, 'CNY'), eur = rateOf(rates, 'EUR');
+        if(krw && isFinite(krw)) FIN.usd = {v: krw};
+        if(krw && jpy && isFinite(krw) && isFinite(jpy)) FIN.jpy100 = {v: krw / jpy * 100};
+        if(krw && cny && isFinite(krw) && isFinite(cny)) FIN.cny = {v: krw / cny};
+        if(krw && eur && isFinite(krw) && isFinite(eur)) FIN.eur = {v: krw / eur};
+        renderFinance();
+      }).catch(function(){});
+
+      loadTvQuotes(true).then(function(map){
+        if(map['SP:SPX'] && isFinite(map['SP:SPX'].v)) FIN.spx = map['SP:SPX'];
+        if(map['NASDAQ:IXIC'] && isFinite(map['NASDAQ:IXIC'].v)) FIN.ixic = map['NASDAQ:IXIC'];
+        if(map['KRX:KOSPI'] && isFinite(map['KRX:KOSPI'].v)) FIN.kospi = map['KRX:KOSPI'];
+        if(map['KRX:KOSDAQ'] && isFinite(map['KRX:KOSDAQ'].v)) FIN.kosdaq = map['KRX:KOSDAQ'];
+        if(map['TVC:GOLD'] && isFinite(map['TVC:GOLD'].v)){
+          tvGold = map['TVC:GOLD'];
+          if(!FIN.gold) FIN.gold = {v: tvGold.v, chg: tvGold.chg};
+          else if(FIN.gold.chg == null) FIN.gold.chg = tvGold.chg;
+        }
+        renderFinance();
+      }).catch(function(){});
+
+      loadGold().then(function(g){
+        FIN.gold = {v: g.v, chg: tvGold ? tvGold.chg : null};
+        renderFinance();
+      }).catch(function(){});
+    }
+    refreshFinance();
+
+    /* 지수·환율·금값 5분마다 갱신 */
+    setInterval(refreshFinance, 5 * 60 * 1000);
+  }
 })();
