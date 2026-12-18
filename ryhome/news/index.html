@@ -419,7 +419,7 @@ html.force-light .ry-titlebar{color:#0f172a!important;}
 html.force-light .brand-logo{filter:drop-shadow(0 2px 6px rgba(15,23,42,.16))!important;}
 
 </style>
-<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261218p">
+<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261218q">
 <style>
 @media(max-width:420px){
 }
@@ -639,40 +639,41 @@ html.force-light body.page-forum .toc-title.toc-toggle .toc-toggle-icon{
 .billboard-view.is-group .bb-chip-tag{flex:0 0 auto;color:#9fc4f0;font-size:11px;font-weight:800;}
 .billboard-view.is-group .bb-chip-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .billboard-item .bb-tag{flex:0 0 auto;padding:2px 8px;border-radius:999px;border:1px solid rgba(147,197,253,.3);background:rgba(30,64,110,.5);color:#9fc4f0;font-size:11px;font-weight:800;white-space:nowrap;}
-.ry-titlebar .ry-live-info{flex:1 1 320px;min-width:0;margin:0 8px;padding:7px 14px;border-radius:14px;border:1px solid rgba(147,197,253,.22);background:rgba(255,255,255,.09);color:#eaf3ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:750;line-height:1.4;letter-spacing:-.01em;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
-.ry-titlebar .ry-live-row{max-width:100%;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;}
-.ry-titlebar .ry-live-date{color:#ffffff;font-size:13px;font-weight:900;letter-spacing:-.02em;}
-.ry-titlebar .ry-live-env{color:#cfe2fb;}
+/* v3.36: 상단 날짜·위치·날씨 한 줄 통합 + 전광판 아래 독립 경제지표 박스 */
+.ry-titlebar .ry-live-info{flex:1 1 320px;min-width:0;margin:0 8px;padding:6px 14px;border-radius:14px;border:1px solid rgba(147,197,253,.22);background:rgba(255,255,255,.09);color:#eaf3ff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:750;line-height:1.45;letter-spacing:-.01em;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+.ry-titlebar .ry-live-row{max-width:100%;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 9px;}
+.ry-titlebar .ry-live-date{color:#ffffff;font-size:13px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;}
+.ry-titlebar .ry-live-region{color:#cfe2fb;font-weight:800;white-space:nowrap;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;}
+.ry-titlebar .ry-live-env{color:#cfe2fb;min-width:0;flex:0 0 auto;white-space:nowrap;}
+.ry-titlebar .ry-live-sep{color:rgba(147,197,253,.45);font-size:11px;font-weight:500;user-select:none;-webkit-user-select:none;}
 html.force-light .ry-titlebar .ry-live-info{background:rgba(255,255,255,.62);border-color:rgba(15,23,42,.12);color:#0f172a;}
 html.force-light .ry-titlebar .ry-live-date{color:#0f172a;}
+html.force-light .ry-titlebar .ry-live-region{color:#334155;}
 html.force-light .ry-titlebar .ry-live-env{color:#334155;}
-.ry-titlebar .ry-live-region{cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;}
-.ry-titlebar .ry-live-date #ryLiveRegion{color:#cfe2fb;font-weight:800;}
-html.force-light .ry-titlebar .ry-live-date #ryLiveRegion{color:#334155;}
-@media(max-width:760px){.ry-titlebar .ry-live-info{order:3;flex:1 1 100%;width:100%;margin:0;padding:6px 10px;font-size:11px;}.ry-titlebar .ry-live-date{font-size:12px;}}
-.ry-titlebar .ry-live-finance{width:100%;max-width:100%;padding-top:3px;margin-top:1px;border-top:1px solid rgba(15,23,42,.10);gap:3px 6px;font-size:11px;font-weight:800;color:#334155;}
-.ry-titlebar .fin-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;border:1px solid rgba(15,23,42,.10);background:rgba(255,255,255,.72);white-space:nowrap;line-height:1.3;}
-.ry-titlebar .fin-chip .fin-name{font-weight:850;color:#475569;}
-.ry-titlebar .fin-chip .fin-val{font-weight:900;color:#0f172a;font-variant-numeric:tabular-nums;}
-.ry-titlebar .fin-chip .fin-val.up{color:#dc2626;}
-.ry-titlebar .fin-chip .fin-val.down{color:#2563eb;}
-.ry-titlebar .fin-chip .fin-chg{font-size:10px;font-weight:850;font-variant-numeric:tabular-nums;}
-.ry-titlebar .fin-chip .fin-chg.up{color:#dc2626;}
-.ry-titlebar .fin-chip .fin-chg.down{color:#2563eb;}
-.ry-titlebar .fin-chip .fin-chg.flat{color:#64748b;}
-/* v3.33: 지수·환율·금 칩을 네이버 금융 링크로 — 밑줄 없이, 호버·포커스 시 배경·테두리만 살짝 강조 */
-.ry-titlebar a.fin-chip{text-decoration:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:rgba(37,99,235,.15);transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease;}
-.ry-titlebar a.fin-chip:hover,.ry-titlebar a.fin-chip:focus-visible{background:rgba(37,99,235,.10);border-color:rgba(37,99,235,.40);box-shadow:0 0 0 2px rgba(37,99,235,.10);}
-.ry-titlebar a.fin-chip:hover .fin-name,.ry-titlebar a.fin-chip:focus-visible .fin-name{color:#1e3a8a;}
-.ry-titlebar a.fin-chip:active{background:rgba(37,99,235,.16);border-color:rgba(37,99,235,.52);}
-.ry-titlebar .ry-live-finance.is-clickable{cursor:pointer;}
-.ry-titlebar .ry-live-finance .fin-msg{font-weight:750;color:#64748b;}
-/* v3.34: 날짜→month2k 만년달력, 날씨→네이버 날씨 새 탭 링크 (밑줄 없이, 글자색은 기존 유지) */
-.ry-titlebar a.ry-live-link{color:inherit;text-decoration:none;cursor:pointer;border-radius:6px;-webkit-tap-highlight-color:rgba(37,99,235,.15);transition:background-color .15s ease,box-shadow .15s ease;}
-.ry-titlebar .ry-live-date a.ry-live-link:hover,.ry-titlebar .ry-live-date a.ry-live-link:focus-visible{background:rgba(147,197,253,.20);box-shadow:0 0 0 2px rgba(147,197,253,.20);}
-.ry-titlebar .ry-live-env a.ry-live-link:hover,.ry-titlebar .ry-live-env a.ry-live-link:focus-visible{text-decoration:underline;text-underline-offset:2px;}
-html.force-light .ry-titlebar .ry-live-date a.ry-live-link:hover,html.force-light .ry-titlebar .ry-live-date a.ry-live-link:focus-visible{background:rgba(37,99,235,.10);box-shadow:0 0 0 2px rgba(37,99,235,.10);}
-@media(max-width:760px){.ry-titlebar .ry-live-finance{gap:3px 4px;}.ry-titlebar .fin-chip{padding:2px 6px;}}
+html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
+@media(max-width:760px){.ry-titlebar .ry-live-info{order:3;flex:1 1 100%;width:100%;margin:0;padding:6px 10px;font-size:11px;}.ry-titlebar .ry-live-date{font-size:12px;}.ry-titlebar .ry-live-row{gap:1px 8px;}.ry-titlebar .ry-live-sep{display:none;}.ry-titlebar .ry-live-env{flex:1 1 100%;white-space:normal;}}
+/* v3.36: 전광판 아래 독립 경제지표 박스 (11개 칩) */
+.ry-finance-box{margin:0 0 16px;padding:12px 16px 13px;border-radius:16px;border:1px solid var(--line,#e5e7eb);background:rgba(255,255,255,.92);box-shadow:0 2px 12px rgba(16,24,40,.06);}
+.ry-finance-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+.ry-finance-title{font-weight:900;font-size:14px;letter-spacing:-.02em;color:#111827;}
+.ry-finance-sub{font-size:11px;font-weight:750;color:#667085;}
+.ry-finance-list{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#334155;}
+.ry-finance-box .fin-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;border:1px solid rgba(15,23,42,.10);background:#fff;white-space:nowrap;line-height:1.35;font-size:12px;font-weight:800;box-shadow:0 1px 2px rgba(15,23,42,.04);}
+.ry-finance-box .fin-chip .fin-name{font-weight:850;color:#475569;}
+.ry-finance-box .fin-chip .fin-val{font-weight:900;color:#0f172a;font-variant-numeric:tabular-nums;}
+.ry-finance-box .fin-chip .fin-val.up{color:#dc2626;}
+.ry-finance-box .fin-chip .fin-val.down{color:#2563eb;}
+.ry-finance-box .fin-chip .fin-chg{font-size:11px;font-weight:850;font-variant-numeric:tabular-nums;}
+.ry-finance-box .fin-chip .fin-chg.up{color:#dc2626;}
+.ry-finance-box .fin-chip .fin-chg.down{color:#2563eb;}
+.ry-finance-box .fin-chip .fin-chg.flat{color:#64748b;}
+/* v3.33 유지: 칩을 네이버 금융 링크로 — 밑줄 없이, 호버·포커스 시 배경·테두리만 살짝 강조 */
+.ry-finance-box a.fin-chip{text-decoration:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:rgba(37,99,235,.15);transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease;}
+.ry-finance-box a.fin-chip:hover,.ry-finance-box a.fin-chip:focus-visible{background:rgba(37,99,235,.08);border-color:rgba(37,99,235,.40);box-shadow:0 0 0 2px rgba(37,99,235,.10);}
+.ry-finance-box a.fin-chip:hover .fin-name,.ry-finance-box a.fin-chip:focus-visible .fin-name{color:#1e3a8a;}
+.ry-finance-box a.fin-chip:active{background:rgba(37,99,235,.14);border-color:rgba(37,99,235,.52);}
+.ry-finance-box .ry-live-finance .fin-msg{font-weight:750;color:#64748b;}
+@media(max-width:760px){.ry-finance-box{padding:11px 13px 12px;border-radius:14px;}.ry-finance-list{gap:5px;}.ry-finance-box .fin-chip{padding:3px 7px;font-size:11px;}.ry-finance-box .fin-chip .fin-chg{font-size:10px;}}
 </style>
 </head>
 <body class="page-news">
@@ -683,10 +684,14 @@ html.force-light .ry-titlebar .ry-live-date a.ry-live-link:hover,html.force-ligh
       <a class="is-active" aria-current="page" href="../news/index.html">뉴스</a>
       <a href="../forum/index.html">포럼</a>
     </nav></div>
-    <div class="ry-live-info" id="ryLiveInfo" aria-label="오늘 날짜·접속지역·날씨·미세먼지·주요 지수·환율·금값">
-      <div class="ry-live-row ry-live-date"><span id="ryLiveDate">📅 날짜 확인 중…</span> <span class="ry-live-region" id="ryLiveRegion" role="button" tabindex="0" title="눌러서 현재 위치(GPS) 사용">📍 위치 확인 중…</span></div>
-      <div class="ry-live-row ry-live-env" id="ryLiveEnv">⛅ 날씨 확인 중…</div>
-      <div class="ry-live-row ry-live-finance" id="ryLiveFinance" aria-label="주요 지수·환율·금값">📈 지수·환율 확인 중…</div>
+    <div class="ry-live-info" id="ryLiveInfo" aria-label="오늘 날짜·접속지역·날씨·미세먼지">
+      <div class="ry-live-row" id="ryLiveRow">
+        <span class="ry-live-date" id="ryLiveDate">📅 날짜 확인 중…</span>
+        <span class="ry-live-sep" aria-hidden="true">|</span>
+        <span class="ry-live-region" id="ryLiveRegion" role="button" tabindex="0" title="눌러서 현재 위치(GPS) 사용">📍 위치 확인 중…</span>
+        <span class="ry-live-sep" aria-hidden="true">|</span>
+        <span class="ry-live-env" id="ryLiveEnv">⛅ 날씨 확인 중…</span>
+      </div>
     </div>
   </div>
 </header>
@@ -697,13 +702,17 @@ html.force-light .ry-titlebar .ry-live-date a.ry-live-link:hover,html.force-ligh
   <div class="billboard-head"><span class="billboard-title">📺 전광판</span><span class="billboard-sub" id="billboardSub">주요 뉴스</span></div>
   <div class="billboard-view" id="billboardView" aria-live="off"></div>
 </section>
+<section id="ryLiveFinanceBox" class="ry-finance-box" aria-label="경제지표">
+  <div class="ry-finance-head"><span class="ry-finance-title">📈 경제지표</span><span class="ry-finance-sub">지수·환율·금·유가 · 클릭하면 네이버 금융 상세</span></div>
+  <div class="ry-finance-list ry-live-finance" id="ryLiveFinance" aria-label="주요 지수·환율·금값">📈 지수·환율 확인 중…</div>
+</section>
 <section id="newsTree" class="grid"></section>
 
 <section id="forumTree" class="grid"></section>
 <p class="site-meta" data-site-meta></p>
 
 </main>
-<script src="../assets/news-forum-data.js?v=20261218p"></script>
+<script src="../assets/news-forum-data.js?v=20261218q"></script>
 <script>
 const newsData = (window.RY_NEWS_DATA || []).slice();
 const forumData = (window.RY_FORUM_DATA || []).slice();
@@ -982,8 +991,8 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
-<script src="../assets/site-meta.js?v=20261218p"></script>
-<script src="../assets/ry-live-info.js?v=20261218p"></script>
+<script src="../assets/site-meta.js?v=20261218q"></script>
+<script src="../assets/ry-live-info.js?v=20261218q"></script>
 
 <script src="../assets/ry-namu-controls.js?v=20261214a"></script>
 
