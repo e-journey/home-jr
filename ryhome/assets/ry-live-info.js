@@ -1,7 +1,7 @@
-/* Home v3.29: 상단 타이틀부 실시간 정보 (3줄) —
+/* Home v3.30: 상단 타이틀부 실시간 정보 (3줄) —
    1) 오늘 날짜(양력·음력·공휴일·절기) · 접속지역(위치 권한/GPS·IP·기본 부산 기장군)
    2) 날씨·기온(🌡️)·풍속·미세먼지·일출/일몰
-   3) 주요 지수(S&P 500·나스닥·코스피·코스닥), 환율(🇺🇸·🇯🇵·🇨🇳·🇪🇺 국기 + 통화기호 + ₩), 금 1돈(3.75g) 원화 환산 */
+   3) 주요 지수(S&P 500·나스닥·코스피·코스닥, 정수), 환율(🇺🇸·🇯🇵·🇨🇳·🇪🇺 국기 + 소수 1자리 + 원), 금 1돈(3.75g) 원화 환산(정수) */
 (function(){
   var dateEl = document.getElementById('ryLiveDate');
   var locEl = document.getElementById('ryLiveRegion');
@@ -410,15 +410,15 @@
   if(finEl){
     var FIN = {};
     var FIN_ROWS = [
-      {key:'spx', name:'S&P 500', digits:1, chg:true, title:'미국 S&P 500 지수'},
-      {key:'ixic', name:'나스닥', digits:1, chg:true, title:'미국 나스닥 종합지수'},
-      {key:'kospi', name:'코스피', digits:1, chg:true, title:'한국 코스피 지수'},
-      {key:'kosdaq', name:'코스닥', digits:1, chg:true, title:'한국 코스닥 지수'},
-      {key:'usd', name:'🇺🇸', digits:1, prefix:'$ ₩', title:'달러(USD) 원화 환율 — 1달러당 원화'},
-      {key:'jpy100', name:'🇯🇵', digits:1, prefix:'¥100 ₩', title:'엔(JPY) 원화 환율 — 100엔당 원화'},
-      {key:'cny', name:'🇨🇳', digits:1, prefix:'¥ ₩', title:'위안(CNY) 원화 환율 — 1위안당 원화'},
-      {key:'eur', name:'🇪🇺', digits:1, prefix:'€ ₩', title:'유로(EUR) 원화 환율 — 1유로당 원화'},
-      {key:'gold', name:'🪙 1돈', digits:1, prefix:'₩', chg:true, title:'국제 금 시세 기반 1돈(3.75g) 원화 환산'}
+      {key:'spx', name:'S&P 500', digits:0, chg:true, title:'미국 S&P 500 지수'},
+      {key:'ixic', name:'나스닥', digits:0, chg:true, title:'미국 나스닥 종합지수'},
+      {key:'kospi', name:'코스피', digits:0, chg:true, title:'한국 코스피 지수'},
+      {key:'kosdaq', name:'코스닥', digits:0, chg:true, title:'한국 코스닥 지수'},
+      {key:'usd', name:'🇺🇸', digits:1, suffix:'원', title:'달러(USD) 원화 환율 — 1달러당 원화'},
+      {key:'jpy100', name:'🇯🇵', digits:1, suffix:'원', title:'엔(JPY) 원화 환율 — 100엔당 원화'},
+      {key:'cny', name:'🇨🇳', digits:1, suffix:'원', title:'위안(CNY) 원화 환율 — 1위안당 원화'},
+      {key:'eur', name:'🇪🇺', digits:1, suffix:'원', title:'유로(EUR) 원화 환율 — 1유로당 원화'},
+      {key:'gold', name:'🪙 1돈', digits:0, suffix:'원', chg:true, title:'국제 금 시세 기반 1돈(3.75g) 원화 환산'}
     ];
 
     /* 금 1돈 환산: (국제시세 USD/트로이온스 ÷ 31.1034768g) × 3.75g × USD/KRW */
