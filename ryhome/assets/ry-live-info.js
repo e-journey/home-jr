@@ -437,9 +437,12 @@
     function chgHtml(chg){
       if(chg == null || !isFinite(Number(chg))) return '';
       var v = Number(chg);
-      var cls = v > 0 ? 'up' : (v < 0 ? 'down' : 'flat');
-      var arrow = v > 0 ? '▲' : (v < 0 ? '▼' : '–');
-      return ' <span class="fin-chg ' + cls + '">' + arrow + Math.abs(v).toFixed(1) + '%</span>';
+      var abs = Math.abs(v);
+      var rounded = Number(abs.toFixed(1));
+      var flat = rounded === 0;
+      var cls = flat ? 'flat' : (v > 0 ? 'up' : 'down');
+      var arrow = flat ? '–' : (v > 0 ? '▲' : '▼');
+      return ' <span class="fin-chg ' + cls + '">' + arrow + rounded.toFixed(1) + '%</span>';
     }
 
     function renderFinance(){
