@@ -494,6 +494,8 @@
         }
       }
       finEl.innerHTML = html;
+      /* v3.40: 환율 국기 이모지(🇺🇸🇯🇵🇨🇳🇪🇺)도 SVG로 렌더링(Windows 2글자 코드 깨짐 방지) */
+      if(window.RY_FLAG_SWAP) window.RY_FLAG_SWAP(finEl);
     }
     renderFinance();
 
