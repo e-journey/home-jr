@@ -152,3 +152,5 @@
 /* Home v3.40: 국기 이모지 → SVG(ry-flags.js) 렌더링 스타일 */
 .ry-flag{display:inline-block;width:1.08em;height:0.81em;vertical-align:-0.12em;margin:0 .16em 0 0;border-radius:1px;box-shadow:0 0 0 1px rgba(15,23,42,.14);background:#e5e7eb;overflow:hidden;flex:0 0 auto;}
 .ry-flag use{pointer-events:none;}
+/* 섹션 제목(summary)의 국기 여러 개가 한 줄에 들어가도록 살짝 작게 */
+details.category > summary .ry-flag{width:1.02em;height:.765em;margin-right:.08em;}
