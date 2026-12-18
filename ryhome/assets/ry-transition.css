@@ -1,7 +1,6 @@
-/* Home v3.37: 좌우 스와이프 교차 문서 전환 — 흰 화면 없이 이전/다음 페이지가 실제로 이어서 미끄러짐 */
+/* Home v3.37: 좌우 스와이프 교차 문서 전환 — 흰 화면 없이 이전/다음 페이지가 실제로 이어서 미끄러짐
+   (교차 문서 전환 opt-in @view-transition은 각 페이지 <head>의 #ry-vt-optin 인라인 스타일에 둔다) */
 @media (prefers-reduced-motion: no-preference){
-  @view-transition { navigation: auto; }
-
   ::view-transition-old(root),
   ::view-transition-new(root){
     animation-duration: .32s;
