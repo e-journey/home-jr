@@ -694,11 +694,11 @@
       if(slideDir === 'next' || slideDir === 'prev'){
         var startX = (slideDir === 'next' ? 1 : -1) * Math.round(viewportW() * 0.35);
         setX(startX, 'none', 0.85);
+        /* 시작 위치를 먼저 확정(강제 리플로우)한 뒤 슬라이드 인 */
+        try{ if(targets[0]) void targets[0].offsetWidth; }catch(e){}
         var kick = function(){
           requestAnimationFrame(function(){
-            requestAnimationFrame(function(){
-              setX(0, 'transform .25s ' + EASE_OUT + ', opacity .25s ease-out', 1);
-            });
+            setX(0, 'transform .25s ' + EASE_OUT + ', opacity .25s ease-out', 1);
           });
         };
         if(document.readyState === 'complete') kick();
