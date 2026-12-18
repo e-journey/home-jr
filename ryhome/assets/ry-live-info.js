@@ -1,7 +1,8 @@
-/* Home v3.32: 상단 타이틀부 실시간 정보 (3줄) —
+/* Home v3.33: 상단 타이틀부 실시간 정보 (3줄) —
    1) 오늘 날짜(양력·음력·공휴일·절기) · 접속지역(위치 권한/GPS·IP·기본 부산 기장군)
    2) 날씨·기온(🌡️)·풍속·미세먼지·일출/일몰
-   3) 주요 지수(S&P 500·나스닥·코스피·코스닥, 정수 + 상승 빨강·하락 파랑), 환율(🇺🇸·🇯🇵·🇨🇳·🇪🇺 국기 + 정수 + 원), 금 1돈(3.75g) 원화 환산(정수) */
+   3) 주요 지수(S&P 500·나스닥·코스피·코스닥, 정수 + 상승 빨강·하락 파랑), 환율(🇺🇸·🇯🇵·🇨🇳·🇪🇺 국기 + 정수 + 원), 금 1돈(3.75g) 원화 환산(정수)
+      — v3.33: 각 칩을 네이버 금융 해당 상세 페이지 링크(새 탭)로 렌더링 */
 (function(){
   var dateEl = document.getElementById('ryLiveDate');
   var locEl = document.getElementById('ryLiveRegion');
@@ -409,16 +410,18 @@
      ========================================================= */
   if(finEl){
     var FIN = {};
+    /* v3.33: 각 칩 클릭 시 네이버 금융 해당 상세 페이지(새 탭)로 이동 */
+    var NAVER_FIN = 'https://finance.naver.com';
     var FIN_ROWS = [
-      {key:'spx', name:'S&P 500', digits:0, chg:true, valChg:true, title:'미국 S&P 500 지수'},
-      {key:'ixic', name:'나스닥', digits:0, chg:true, valChg:true, title:'미국 나스닥 종합지수'},
-      {key:'kospi', name:'코스피', digits:0, chg:true, valChg:true, title:'한국 코스피 지수'},
-      {key:'kosdaq', name:'코스닥', digits:0, chg:true, valChg:true, title:'한국 코스닥 지수'},
-      {key:'usd', name:'🇺🇸', digits:0, suffix:'원', title:'달러(USD) 원화 환율 — 1달러당 원화'},
-      {key:'jpy100', name:'🇯🇵', digits:0, suffix:'원', title:'엔(JPY) 원화 환율 — 100엔당 원화'},
-      {key:'cny', name:'🇨🇳', digits:0, suffix:'원', title:'위안(CNY) 원화 환율 — 1위안당 원화'},
-      {key:'eur', name:'🇪🇺', digits:0, suffix:'원', title:'유로(EUR) 원화 환율 — 1유로당 원화'},
-      {key:'gold', name:'🪙 1돈', digits:0, suffix:'원', chg:true, title:'국제 금 시세 기반 1돈(3.75g) 원화 환산'}
+      {key:'spx', name:'S&P 500', digits:0, chg:true, valChg:true, title:'미국 S&P 500 지수', url:NAVER_FIN + '/world/sise.naver?symbol=SPI@SPX'},
+      {key:'ixic', name:'나스닥', digits:0, chg:true, valChg:true, title:'미국 나스닥 종합지수', url:NAVER_FIN + '/world/sise.naver?symbol=NAS@IXIC'},
+      {key:'kospi', name:'코스피', digits:0, chg:true, valChg:true, title:'한국 코스피 지수', url:NAVER_FIN + '/sise/sise_index.naver?code=KOSPI'},
+      {key:'kosdaq', name:'코스닥', digits:0, chg:true, valChg:true, title:'한국 코스닥 지수', url:NAVER_FIN + '/sise/sise_index.naver?code=KOSDAQ'},
+      {key:'usd', name:'🇺🇸', digits:0, suffix:'원', title:'달러(USD) 원화 환율 — 1달러당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_USDKRW'},
+      {key:'jpy100', name:'🇯🇵', digits:0, suffix:'원', title:'엔(JPY) 원화 환율 — 100엔당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_JPYKRW'},
+      {key:'cny', name:'🇨🇳', digits:0, suffix:'원', title:'위안(CNY) 원화 환율 — 1위안당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_CNYKRW'},
+      {key:'eur', name:'🇪🇺', digits:0, suffix:'원', title:'유로(EUR) 원화 환율 — 1유로당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_EURKRW'},
+      {key:'gold', name:'🪙 1돈', digits:0, suffix:'원', chg:true, title:'국제 금 시세 기반 1돈(3.75g) 원화 환산', url:NAVER_FIN + '/marketindex/goldDetail.naver'}
     ];
 
     /* 금 1돈 환산: (국제시세 USD/트로이온스 ÷ 31.1034768g) × 3.75g × USD/KRW */
@@ -458,8 +461,13 @@
         var row = FIN_ROWS[i];
         var item = FIN[row.key];
         var title = esc(item && item.title ? item.title : (row.title || row.name));
+        /* v3.33: url이 있으면 <a target="_blank"> 새 탭 링크, 없으면 기존 span */
+        var open = row.url
+          ? '<a class="fin-chip" href="' + esc(row.url) + '" target="_blank" rel="noopener noreferrer" title="' + title + ' · 클릭하면 네이버 금융 상세 열기">'
+          : '<span class="fin-chip" title="' + title + '">';
+        var close = row.url ? '</a>' : '</span>';
         if(!item || item.v == null){
-          html += '<span class="fin-chip" title="' + title + '"><span class="fin-name">' + esc(row.name) + '</span> <span class="fin-val">—</span></span>';
+          html += open + '<span class="fin-name">' + esc(row.name) + '</span> <span class="fin-val">—</span>' + close;
         }else{
           var val = (row.prefix || '') + fmtNum(item.v, row.digits) + (row.suffix || '') + (row.unit || '');
           /* v3.31: 지수값도 등락 방향 색상(상승 빨강·하락 파랑, 보합은 기본색) */
@@ -468,7 +476,7 @@
             var d = dirClass(item.chg);
             if(d === 'up' || d === 'down') vcls = ' ' + d;
           }
-          html += '<span class="fin-chip" title="' + title + '"><span class="fin-name">' + esc(row.name) + '</span> <span class="fin-val' + vcls + '">' + esc(val) + '</span>' + (row.chg ? chgHtml(item.chg) : '') + '</span>';
+          html += open + '<span class="fin-name">' + esc(row.name) + '</span> <span class="fin-val' + vcls + '">' + esc(val) + '</span>' + (row.chg ? chgHtml(item.chg) : '') + close;
         }
       }
       finEl.innerHTML = html;
