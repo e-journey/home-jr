@@ -437,7 +437,7 @@ html.force-light .ry-titlebar{color:#0f172a!important;}
 html.force-light .brand-logo{filter:drop-shadow(0 2px 6px rgba(15,23,42,.16))!important;}
 
 </style>
-<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261219a">
+<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261219b">
 <style>
 @media(max-width:420px){
 }
@@ -698,8 +698,8 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 .ry-titlebar .ry-top-nav a{padding:6px 14px!important;font-size:13px!important;line-height:1.45!important;}
 @media(max-width:760px){.ry-titlebar .ry-top-nav a{padding:6px 4px!important;font-size:13px!important;line-height:1.45!important;}}
 </style>
-<link rel="stylesheet" href="../assets/ry-news-ticker.css?v=20261219a">
-<link rel="stylesheet" href="../assets/ry-transition.css?v=20261219a">
+<link rel="stylesheet" href="../assets/ry-news-ticker.css?v=20261219b">
+<link rel="stylesheet" href="../assets/ry-transition.css?v=20261219b">
 </head>
 <body class="page-news">
 <header>
@@ -737,8 +737,8 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 <p class="site-meta" data-site-meta></p>
 
 </main>
-<script src="../assets/news-forum-data.js?v=20261219a"></script>
-<script src="../assets/ry-flags.js?v=20261219a"></script>
+<script src="../assets/news-forum-data.js?v=20261219b"></script>
+<script src="../assets/ry-flags.js?v=20261219b"></script>
 <script>
 const newsData = (window.RY_NEWS_DATA || []).slice();
 const forumData = (window.RY_FORUM_DATA || []).slice();
@@ -761,7 +761,8 @@ const forumToc = document.getElementById('forumToc');
 const portalLinks = document.getElementById('portalLinks');
 const breakingLinks = document.getElementById('breakingLinks');
 function slug(prefix,s){return prefix+'-'+s.replace(/[^가-힣a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'')}
-function label(cat,map){return `${map[cat] || '🔹'} ${tocDisplayName(cat)}`}
+function catLabelText(cat,map){const emoji=map[cat];const name=tocDisplayName(cat);if(!emoji)return '🔹 '+name;return name.indexOf(emoji)===0 ? name : emoji+' '+name;}
+function label(cat,map){return catLabelText(cat,map)}
 function cleanName(name){return String(name).replace(/[📈💹🪙]$/,'').split(' - ')[0].trim()}
 function safeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function nameParts(name){
@@ -790,7 +791,7 @@ function linkHtml(item,cat){
   const dataText=safeAttr((name+' '+url+' '+cat).toLowerCase());
   const purple=t.feature ? '<span class="ry-tag ry-tag-purple">' + safeHtml(t.feature) + '</span>' : '';
   const pTag=pUrl ? '<a class="ry-tag ry-tag-brown ry-tag-p" href="' + safeAttr(pUrl) + '" target="_blank" rel="noopener noreferrer" title="PressReader에서 보기">P</a>' : '';
-  const mTag=mUrl ? '<a class="ry-tag ry-tag-brown ry-tag-m" href="' + safeAttr(mUrl) + '" target="_blank" rel="noopener noreferrer" title="모아진에서 보기">M</a>' : '';
+  const mTag=mUrl ? '<a class="ry-tag ry-tag-pink ry-tag-m" href="' + safeAttr(mUrl) + '" target="_blank" rel="noopener noreferrer" title="모아진에서 보기">M</a>' : '';
   if(pUrl||mUrl){
     return '<span class="site-link site-link-split" data-text="' + dataText + '"><strong><a class="site-main" data-text="' + dataText + '" href="' + safeAttr(url) + '" target="_blank" rel="noopener noreferrer">' + safeHtml(t.name) + '</a></strong>' + purple + pTag + mTag + '<span class="url">' + url + '</span></span>';
   }
@@ -809,8 +810,7 @@ function tocDisplayName(text){
     .replace(/^\s+|\s+$/g,'') || original;
 }
 function tocLabel(cat,map){
-  const emoji = map[cat] || '🔹';
-  return `${emoji} ${tocDisplayName(cat)}`;
+  return catLabelText(cat,map);
 }
 function tocHtml(items,prefix,map){
   return items.map((d)=>{
@@ -1037,18 +1037,18 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
-<script src="../assets/site-meta.js?v=20261219a"></script>
-<script src="../assets/ry-live-info.js?v=20261219a"></script>
+<script src="../assets/site-meta.js?v=20261219b"></script>
+<script src="../assets/ry-live-info.js?v=20261219b"></script>
 
-<script src="../assets/ry-namu-controls.js?v=20261219a"></script>
-
-
+<script src="../assets/ry-namu-controls.js?v=20261219b"></script>
 
 
 
 
 
-<script src="../assets/ry-news-ticker.js?v=20261219a"></script>
+
+
+<script src="../assets/ry-news-ticker.js?v=20261219b"></script>
 
 </body>
 </html>

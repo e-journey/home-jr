@@ -155,17 +155,32 @@
 /* 섹션 제목(summary)의 국기 여러 개가 한 줄에 들어가도록 살짝 작게 */
 details.category > summary .ry-flag{width:1.02em;height:.765em;margin-right:.08em;}
 
-/* Home v3.41: 링크 태그 색상 체계 — 보라(특징) · 초록(네X) · 파랑(AI 제공사) · 갈색(PressReader P / 모아진 M) */
+/* Home v3.41/v3.42: 링크 태그 색상 체계 — 파스텔 톤 통일(보라 특징 · 초록 네X · 파랑 AI 제공사 · 연갈색 PressReader P · 연핑크 모아진 M) */
 .ry-tag{display:inline-block;font-size:11px;line-height:1.35;color:#7c3aed;background:#f3e8ff;border-radius:999px;padding:2px 6px;margin-left:4px;font-weight:750;white-space:nowrap;text-decoration:none!important;vertical-align:baseline;}
 .ry-tag-purple{color:#7c3aed;background:#f3e8ff;}
 .ry-tag-green{color:#15803d;background:#dcfce7;}
 .ry-tag-blue{color:#1d4ed8;background:#dbeafe;}
-.ry-tag-brown{color:#fff;background:#8b5e34;font-weight:800;cursor:pointer;}
-a.ry-tag-brown:hover,a.ry-tag-brown:focus-visible{background:#6f4826;color:#fff;text-decoration:none!important;}
+/* Home v3.42: P(PressReader) 연갈색 바탕 + 진갈색 글자, M(모아진) 연핑크 바탕 + 진핑크 글자 (파스텔 통일, 다크모드 대응) */
+.ry-tag-brown{color:#78350f;background:#f3e8dd;border:1px solid #e2cbb4;font-weight:800;cursor:pointer;}
+a.ry-tag-brown:hover,a.ry-tag-brown:focus-visible{background:#ead7c2;color:#5c2a0b;border-color:#d3b08d;text-decoration:none!important;}
+.ry-tag-pink{color:#be185d;background:#fce7f3;border:1px solid #fbcfe8;font-weight:800;cursor:pointer;}
+a.ry-tag-pink:hover,a.ry-tag-pink:focus-visible{background:#fbcfe8;color:#9d174d;border-color:#f9a8d4;text-decoration:none!important;}
 html.force-light .ry-tag-purple{color:#7c3aed!important;background:#f3e8ff!important;}
 html.force-light .ry-tag-green{color:#15803d!important;background:#dcfce7!important;}
 html.force-light .ry-tag-blue{color:#1d4ed8!important;background:#dbeafe!important;}
-html.force-light .ry-tag-brown{color:#fff!important;background:#8b5e34!important;}
+html.force-light .ry-tag-brown{color:#78350f!important;background:#f3e8dd!important;border-color:#e2cbb4!important;}
+html.force-light a.ry-tag-brown:hover,html.force-light a.ry-tag-brown:focus-visible{background:#ead7c2!important;color:#5c2a0b!important;border-color:#d3b08d!important;}
+html.force-light .ry-tag-pink{color:#be185d!important;background:#fce7f3!important;border-color:#fbcfe8!important;}
+html.force-light a.ry-tag-pink:hover,html.force-light a.ry-tag-pink:focus-visible{background:#fbcfe8!important;color:#9d174d!important;border-color:#f9a8d4!important;}
+/* 다크모드 대응: 어두운 바탕에서도 글자가 묻히지 않게 짙은 파스텔 바탕 + 밝은 글자 */
+@media (prefers-color-scheme: dark){
+  html:not(.force-light) .ry-tag-brown,html:not(.force-light) .ry-tag-pink{border-width:1px;border-style:solid;}
+  html:not(.force-light) .ry-tag-brown{color:#fcd9b6;background:#4a3220;border-color:#7c5230;}
+  html:not(.force-light) .ry-tag-pink{color:#fbcfe8;background:#5b1a3a;border-color:#9d174d;}
+}
+html.force-dark .ry-tag-brown,html.force-dark .ry-tag-pink{border-width:1px;border-style:solid;}
+html.force-dark .ry-tag-brown{color:#fcd9b6!important;background:#4a3220!important;border-color:#7c5230!important;}
+html.force-dark .ry-tag-pink{color:#fbcfe8!important;background:#5b1a3a!important;border-color:#9d174d!important;}
 /* 매체명과 태그가 따로 링크인 행(P/M 태그 행) */
 .site-link-split{display:block;}
 .site-link-split .site-main{color:#0f4aa2;font-weight:850;text-decoration:none;}
