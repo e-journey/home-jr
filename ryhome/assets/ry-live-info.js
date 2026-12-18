@@ -1,8 +1,10 @@
-/* Home v3.28: 상단 타이틀부 실시간 정보 —
-   1) 오늘 날짜(양력·음력·공휴일·절기) · 접속지역(위치 권한/GPS·IP·기본 부산 기장군) · 날씨·기온(🌡️)·풍속·미세먼지·일출/일몰
-   2) 주요 지수(S&P 500·나스닥·코스피·코스닥), 환율(달러·엔100·위안·유로 — 통화기호 + ₩), 금 1돈(3.75g) 원화 환산 */
+/* Home v3.28: 상단 타이틀부 실시간 정보 (3줄) —
+   1) 오늘 날짜(양력·음력·공휴일·절기) · 접속지역(위치 권한/GPS·IP·기본 부산 기장군)
+   2) 날씨·기온(🌡️)·풍속·미세먼지·일출/일몰
+   3) 주요 지수(S&P 500·나스닥·코스피·코스닥), 환율(달러·엔100·위안·유로 — 통화기호 + ₩), 금 1돈(3.75g) 원화 환산 */
 (function(){
   var dateEl = document.getElementById('ryLiveDate');
+  var locEl = document.getElementById('ryLiveRegion');
   var envEl = document.getElementById('ryLiveEnv');
   var finEl = document.getElementById('ryLiveFinance');
   if(!dateEl && !envEl && !finEl) return;
@@ -190,20 +192,23 @@
       return ['좋음','보통','나쁨','매우나쁨'][g] || '';
     }
 
-    var state = {region:'', weather:'', wind:'', dust:'', sun:'', failed:false, pm10:null, pm25:null, loc:null};
+    var state = {region:'', weather:'', temp:'', wind:'', dust:'', sun:'', failed:false, pm10:null, pm25:null, loc:null};
     var envSeq = 0;
 
+    function paintLoc(){
+      if(locEl) locEl.innerHTML = '📍 ' + esc(state.region || '위치 확인 중…');
+    }
+
     function paintEnv(){
-      var html = '<span class="ry-live-region" id="ryLiveRegion" role="button" tabindex="0" title="눌러서 현재 위치(GPS) 사용">📍 ' +
-        esc(state.region || '위치 확인 중…') + '</span>';
+      paintLoc();
       var wp = [];
       if(state.weather) wp.push(esc(state.weather));
+      if(state.temp) wp.push(esc(state.temp));
       if(state.wind) wp.push(esc(state.wind));
       if(state.dust) wp.push(esc(state.dust));
-      if(wp.length) html += ' · ' + wp.join(' · ');
-      if(state.sun) html += ' · ' + esc(state.sun);
-      if(state.failed && !wp.length) html += ' · 날씨 정보 없음';
-      envEl.innerHTML = html;
+      if(state.sun) wp.push(esc(state.sun));
+      if(wp.length) envEl.innerHTML = wp.join(' · ');
+      else envEl.innerHTML = state.failed ? '날씨 정보 없음' : '⛅ 날씨 확인 중…';
 
       var tips = [];
       if(state.pm10 != null) tips.push('PM10 ' + Math.round(state.pm10) + '㎍/㎥');
@@ -240,7 +245,8 @@
               var code = Number(w.current.weather_code);
               var wm = WMO[code] || ['🌡️','날씨'];
               var t = (Math.round(Number(w.current.temperature_2m) * 10) / 10).toFixed(1);
-              state.weather = wm[0] + ' ' + wm[1] + ' 🌡️ ' + t + '℃';
+              state.weather = wm[0] + ' ' + wm[1];
+              state.temp = '🌡️ ' + t + '℃';
             }
             if(w.current.wind_speed_10m != null && isFinite(Number(w.current.wind_speed_10m))){
               state.wind = '💨 ' + (Math.round(Number(w.current.wind_speed_10m) * 10) / 10).toFixed(1) + 'm/s';
@@ -257,7 +263,7 @@
       }).catch(function(){
         if(seq !== envSeq) return;
         state.failed = true;
-        state.weather = ''; state.wind = '';
+        state.weather = ''; state.temp = ''; state.wind = '';
         paintEnv();
       });
 
@@ -361,14 +367,12 @@
       }).then(function(){ geoBusy = false; });
     }
 
-    envEl.addEventListener('click', function(e){
-      if(e.target && e.target.closest && e.target.closest('#ryLiveRegion')) askGeo();
-    });
-    envEl.addEventListener('keydown', function(e){
-      if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest && e.target.closest('#ryLiveRegion')){
-        e.preventDefault(); askGeo();
-      }
-    });
+    if(locEl){
+      locEl.addEventListener('click', function(){ askGeo(); });
+      locEl.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); askGeo(); }
+      });
+    }
 
     var cachedGeo = readGeoCache();
     var ipLocPromise = loadIpLoc();
