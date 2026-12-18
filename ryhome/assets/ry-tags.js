@@ -1,5 +1,5 @@
 /* ============================================================================
-   Home v3.42 — 링크 이름 태그 렌더러 (홈 공통)
+   Home v3.44 — 링크 이름 태그 렌더러 (홈 공통)
    ----------------------------------------------------------------------------
    데이터 표기 규칙
    - 보라 태그(ry-tag-purple): 이름 뒤 " - 특징"
@@ -32,12 +32,18 @@
 
   function tag(cls, text){ return '<span class="ry-tag ' + cls + '">' + esc(text) + '</span>'; }
 
+  function featureTags(feature){
+    return String(feature||'').split(/\s+·\s+/).filter(Boolean).map(function(x){
+      var cls = /^(진보|중도|보수)$/.test(x) ? 'ry-tag-ideology' : 'ry-tag-purple';
+      return tag(cls, x);
+    }).join('');
+  }
   function html(name){
     var t = parts(name);
     var out = esc(t.main);
     t.blue.forEach(function(x){ out += tag('ry-tag-blue', x); });
     t.green.forEach(function(x){ out += tag('ry-tag-green', x); });
-    if(t.feature) out += tag('ry-tag-purple', t.feature);
+    if(t.feature) out += featureTags(t.feature);
     if(t.icons) out += ' ' + esc(t.icons);
     return out;
   }

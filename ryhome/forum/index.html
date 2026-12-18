@@ -437,7 +437,7 @@ html.force-light .ry-titlebar{color:#0f172a!important;}
 html.force-light .brand-logo{filter:drop-shadow(0 2px 6px rgba(15,23,42,.16))!important;}
 
 </style>
-<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261219c">
+<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261219d">
 <style>
 @media(max-width:420px){
 }
@@ -698,8 +698,8 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 .ry-titlebar .ry-top-nav a{padding:6px 14px!important;font-size:13px!important;line-height:1.45!important;}
 @media(max-width:760px){.ry-titlebar .ry-top-nav a{padding:6px 4px!important;font-size:13px!important;line-height:1.45!important;}}
 </style>
-<link rel="stylesheet" href="../assets/ry-news-ticker.css?v=20261219c">
-<link rel="stylesheet" href="../assets/ry-transition.css?v=20261219c">
+<link rel="stylesheet" href="../assets/ry-news-ticker.css?v=20261219d">
+<link rel="stylesheet" href="../assets/ry-transition.css?v=20261219d">
 </head>
 <body class="page-forum">
 <header>
@@ -742,8 +742,8 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 <p class="site-meta" data-site-meta></p>
 
 </main>
-<script src="../assets/news-forum-data.js?v=20261219c"></script>
-<script src="../assets/ry-flags.js?v=20261219c"></script>
+<script src="../assets/news-forum-data.js?v=20261219d"></script>
+<script src="../assets/ry-flags.js?v=20261219d"></script>
 <script>
 const newsData = (window.RY_NEWS_DATA || []).slice();
 const forumData = (window.RY_FORUM_DATA || []).slice();
@@ -768,9 +768,16 @@ function nameParts(name){
   if(!m) return {name:raw, feature:''};
   return {name:m[1].trim(), feature:m[2].trim()};
 }
+function featureTags(feature){
+  if(!feature) return '';
+  return feature.split(/\s+·\s+/).filter(Boolean).map(function(x){
+    var cls=/^(진보|중도|보수)$/.test(x) ? 'ry-tag-ideology' : 'ry-tag-purple';
+    return '<span class="ry-tag ' + cls + '">' + safeHtml(x) + '</span>';
+  }).join('');
+}
 function displayName(name){
   const t=nameParts(name);
-  return safeHtml(t.name) + (t.feature ? '<span class="ry-tag ry-tag-purple">' + safeHtml(t.feature) + '</span>' : '');
+  return safeHtml(t.name) + (t.feature ? featureTags(t.feature) : '');
 }
 function safeAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 function summaryText(name,url,cat){
@@ -786,7 +793,7 @@ function linkHtml(item,cat){
   const name=item[0], url=item[1], pUrl=item[2]||'', mUrl=item[3]||'';
   const t=nameParts(name);
   const dataText=safeAttr((name+' '+url+' '+cat).toLowerCase());
-  const purple=t.feature ? '<span class="ry-tag ry-tag-purple">' + safeHtml(t.feature) + '</span>' : '';
+  const purple=featureTags(t.feature);
   const pTag=pUrl ? '<a class="ry-tag ry-tag-brown ry-tag-p" href="' + safeAttr(pUrl) + '" target="_blank" rel="noopener noreferrer" title="PressReader에서 보기">P</a>' : '';
   const mTag=mUrl ? '<a class="ry-tag ry-tag-pink ry-tag-m" href="' + safeAttr(mUrl) + '" target="_blank" rel="noopener noreferrer" title="모아진에서 보기">M</a>' : '';
   if(pUrl||mUrl){
@@ -1038,18 +1045,18 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
-<script src="../assets/site-meta.js?v=20261219c"></script>
-<script src="../assets/ry-live-info.js?v=20261219c"></script>
+<script src="../assets/site-meta.js?v=20261219d"></script>
+<script src="../assets/ry-live-info.js?v=20261219d"></script>
 
-<script src="../assets/ry-namu-controls.js?v=20261219c"></script>
-
-
+<script src="../assets/ry-namu-controls.js?v=20261219d"></script>
 
 
 
 
 
-<script src="../assets/ry-news-ticker.js?v=20261219c"></script>
+
+
+<script src="../assets/ry-news-ticker.js?v=20261219d"></script>
 
 </body>
 </html>

@@ -160,6 +160,8 @@ details.category > summary .ry-flag{width:1.02em;height:.765em;margin-right:.08e
 .ry-tag-purple{color:#7c3aed;background:#f3e8ff;}
 .ry-tag-green{color:#15803d;background:#dcfce7;}
 .ry-tag-blue{color:#1d4ed8;background:#dbeafe;}
+/* Home v3.44: 정치성향(진보·중도·보수) 전용 파스텔 슬레이트 — 보라·초록·파랑·연갈색·연핑크와 구별되는 색 */
+.ry-tag-ideology{color:#334155;background:#f1f5f9;border:1px solid #cbd5e1;font-weight:800;}
 /* Home v3.42: P(PressReader) 연갈색 바탕 + 진갈색 글자, M(모아진) 연핑크 바탕 + 진핑크 글자 (파스텔 통일, 다크모드 대응) */
 .ry-tag-brown{color:#78350f;background:#f3e8dd;border:1px solid #e2cbb4;font-weight:800;cursor:pointer;}
 a.ry-tag-brown:hover,a.ry-tag-brown:focus-visible{background:#ead7c2;color:#5c2a0b;border-color:#d3b08d;text-decoration:none!important;}
@@ -168,6 +170,7 @@ a.ry-tag-pink:hover,a.ry-tag-pink:focus-visible{background:#fbcfe8;color:#9d174d
 html.force-light .ry-tag-purple{color:#7c3aed!important;background:#f3e8ff!important;}
 html.force-light .ry-tag-green{color:#15803d!important;background:#dcfce7!important;}
 html.force-light .ry-tag-blue{color:#1d4ed8!important;background:#dbeafe!important;}
+html.force-light .ry-tag-ideology{color:#334155!important;background:#f1f5f9!important;border-color:#cbd5e1!important;}
 html.force-light .ry-tag-brown{color:#78350f!important;background:#f3e8dd!important;border-color:#e2cbb4!important;}
 html.force-light a.ry-tag-brown:hover,html.force-light a.ry-tag-brown:focus-visible{background:#ead7c2!important;color:#5c2a0b!important;border-color:#d3b08d!important;}
 html.force-light .ry-tag-pink{color:#be185d!important;background:#fce7f3!important;border-color:#fbcfe8!important;}
@@ -175,10 +178,12 @@ html.force-light a.ry-tag-pink:hover,html.force-light a.ry-tag-pink:focus-visibl
 /* 다크모드 대응: 어두운 바탕에서도 글자가 묻히지 않게 짙은 파스텔 바탕 + 밝은 글자 */
 @media (prefers-color-scheme: dark){
   html:not(.force-light) .ry-tag-brown,html:not(.force-light) .ry-tag-pink{border-width:1px;border-style:solid;}
+  html:not(.force-light) .ry-tag-ideology{border-width:1px;border-style:solid;color:#e2e8f0;background:#334155;border-color:#64748b;}
   html:not(.force-light) .ry-tag-brown{color:#fcd9b6;background:#4a3220;border-color:#7c5230;}
   html:not(.force-light) .ry-tag-pink{color:#fbcfe8;background:#5b1a3a;border-color:#9d174d;}
 }
 html.force-dark .ry-tag-brown,html.force-dark .ry-tag-pink{border-width:1px;border-style:solid;}
+html.force-dark .ry-tag-ideology{color:#e2e8f0!important;background:#334155!important;border-color:#64748b!important;border-width:1px!important;border-style:solid!important;}
 html.force-dark .ry-tag-brown{color:#fcd9b6!important;background:#4a3220!important;border-color:#7c5230!important;}
 html.force-dark .ry-tag-pink{color:#fbcfe8!important;background:#5b1a3a!important;border-color:#9d174d!important;}
 /* 매체명과 태그가 따로 링크인 행(P/M 태그 행) */
