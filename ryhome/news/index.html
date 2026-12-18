@@ -1177,7 +1177,7 @@ html.force-dark body.page-forum .toc-title.toc-toggle .toc-toggle-icon{
 <p class="site-meta" data-site-meta></p>
 
 </main>
-<script src="../assets/news-forum-data.js?v=20261218b"></script>
+<script src="../assets/news-forum-data.js?v=20261218c"></script>
 <script>
 // 화면 모드 전환 기능 구현 스크립트
 function toggleSettingsPopup() {
@@ -1506,7 +1506,7 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
-<script src="../assets/site-meta.js?v=20261218b"></script>
+<script src="../assets/site-meta.js?v=20261218c"></script>
 
 <script>
 function toggleFontPopup(){const p=document.getElementById('fontPopup');const q=document.getElementById('settingsPopup');if(q)q.style.display='none';if(p)p.style.display=p.style.display==='block'?'none':'block';}
@@ -1729,6 +1729,13 @@ function changeFontSize(scale){setFontSize(scale);}document.addEventListener('DO
   if(!view) return;
   var sub = document.getElementById('billboardSub');
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  /* v3.24: RSS·XML 주소가 클릭 링크로 새어나가지 않도록 차단 — 그럴 땐 키워드 Google 검색으로 연다 */
+  var XML_LINK = /trends\.google\.com\/trending\/rss|[?&]rss(_url)?=|\.(xml|rss)(\?|#|$)|\.rss$/i;
+  function openUrl(u, q){
+    var s2 = String(u || '');
+    if(!s2 || XML_LINK.test(s2)) return 'https://www.google.com/search?q=' + encodeURIComponent(String(q || ''));
+    return s2;
+  }
   var items = [], idx = 0, timer = null, dots = null;
   function paint(){
     if(!items.length){ view.innerHTML = '<span class="billboard-empty">주요 뉴스를 불러오는 중…</span>'; return; }
@@ -1756,7 +1763,10 @@ function changeFontSize(scale){setFontSize(scale);}document.addEventListener('DO
     .then(function(r){ return r.json(); })
     .then(function(j){
       if(!j || j.status !== 'ok' || !j.items || !j.items.length) throw new Error('empty');
-      items = j.items.slice(0,15).map(function(it){ return {t: String(it.title||'').replace(/\s+-\s+[^-]+$/,''), u: it.link || '#'}; });
+      items = j.items.slice(0,15).map(function(it){
+        var t = String(it.title||'').replace(/\s+-\s+[^-]+$/,'');
+        return {t: t, u: openUrl(it.link, t)};
+      });
       if(sub) sub.textContent = '주요 뉴스 · Google 뉴스';
     })
     .catch(function(){

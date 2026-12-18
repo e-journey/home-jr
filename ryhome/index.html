@@ -1546,7 +1546,7 @@ window.addEventListener('hashchange',function(){
   if(id) highlightJumpTarget(id);
 });
 </script>
-<script src="assets/site-meta.js?v=20261218b"></script>
+<script src="assets/site-meta.js?v=20261218c"></script>
 
 <script>
 function toggleFontPopup(){const p=document.getElementById('fontPopup');const q=document.getElementById('settingsPopup');if(q)q.style.display='none';if(p)p.style.display=p.style.display==='block'?'none':'block';}
@@ -1771,6 +1771,13 @@ function changeFontSize(scale){setFontSize(scale);}document.addEventListener('DO
   var snsBox = document.getElementById('billboardSns');
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   var EXCLUDE = /유튜브|넷플릭스|쿠팡플레이|스포티파이|Spotify/i;
+  /* v3.24: RSS·XML 주소가 클릭 링크로 새어나가지 않도록 차단 — 그럴 땐 키워드 Google 검색으로 연다 */
+  var XML_LINK = /trends\.google\.com\/trending\/rss|[?&]rss(_url)?=|\.(xml|rss)(\?|#|$)|\.rss$/i;
+  function openUrl(u, q){
+    var s2 = String(u || '');
+    if(!s2 || XML_LINK.test(s2)) return 'https://www.google.com/search?q=' + encodeURIComponent(String(q || ''));
+    return s2;
+  }
   var TREND = {'x.com':'https://x.com/explore/tabs/trending','threads.net':'https://www.threads.com/explore','instagram.com':'https://www.instagram.com/explore/','pinterest.com':'https://www.pinterest.com/ideas/'};
   var sns = [];
   try{
@@ -1816,7 +1823,10 @@ function changeFontSize(scale){setFontSize(scale);}document.addEventListener('DO
     .then(function(r){ return r.json(); })
     .then(function(j){
       if(!j || j.status !== 'ok' || !j.items || !j.items.length) throw new Error('empty');
-      items = j.items.slice(0,12).map(function(it){ return {t: String(it.title||'').replace(/\s+-\s+[^-]+$/,''), u: it.link || ('https://www.google.com/search?q='+encodeURIComponent(it.title||''))}; });
+      items = j.items.slice(0,12).map(function(it){
+        var t = String(it.title||'').replace(/\s+-\s+[^-]+$/,'');
+        return {t: t, u: openUrl(it.link, t)};
+      });
       if(sub) sub.textContent = '실시간 인기 검색어 · Google 트렌드';
     })
     .catch(function(){
