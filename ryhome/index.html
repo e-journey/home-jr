@@ -408,7 +408,7 @@ html.force-light .ry-titlebar{color:#0f172a!important;}
 html.force-light .brand-logo{filter:drop-shadow(0 2px 6px rgba(15,23,42,.16))!important;}
 
 </style>
-<link rel="stylesheet" href="assets/ry-namu-controls.css?v=20261218t">
+<link rel="stylesheet" href="assets/ry-namu-controls.css?v=20261218u">
 <style>
 @media(max-width:420px){
 }
@@ -734,8 +734,8 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 .ry-titlebar .ry-top-nav a{padding:6px 14px!important;font-size:13px!important;line-height:1.45!important;}
 @media(max-width:760px){.ry-titlebar .ry-top-nav a{padding:6px 4px!important;font-size:13px!important;line-height:1.45!important;}}
 </style>
-<link rel="stylesheet" href="assets/ry-news-ticker.css?v=20261218t">
-<link rel="stylesheet" href="assets/ry-transition.css?v=20261218t">
+<link rel="stylesheet" href="assets/ry-news-ticker.css?v=20261218u">
+<link rel="stylesheet" href="assets/ry-transition.css?v=20261218u">
 </head>
 <body>
 <header>
@@ -774,7 +774,7 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 <script>
 const bookmarkData = [
   {"type": "divider", "title": "워크도구"},
-  {"cat": "가족 홈피", "links": [["Rakyong's Sanctum", "https://r-sanctum.pages.dev/"], ["Soyoung Archive", "https://soyoung-archive.pages.dev/"], ["교리초등학교", "https://school.busanedu.net/gyori-e/main.do"], ["방과후돌봄", "https://home.pen.go.kr/aftersc/main.do"]]},
+  {"cat": "가족 홈피", "links": [["Rakyong's Sanctum", "https://r-sanctum.pages.dev/"], ["Soyoung Archive", "https://soyoung-archive.pages.dev/"], ["교리초등학교", "https://school.busanedu.net/gyori-e/main.do"], ["방과후돌봄", "https://home.pen.go.kr/aftersc/main.do"], ["R-Hub", "https://r-hub.pages.dev/"]]},
   {"cat": "포털", "links": [["Naver 🆔🙋‍♀️", "https://www.naver.com"], ["Daum 🆔", "https://www.daum.net/"], ["iCloud 🆔🙋‍♀️", "https://www.icloud.com/"], ["GodPeople 🆔", "https://cnts.godpeople.com/"], ["Google 🙋‍♀️", "https://www.google.com/"], ["Baidu", "https://www.baidu.com/"], ["YahooJapan", "https://yahoo.co.jp/"], ["Yandex", "https://yandex.com/"]]},
   {"cat": "Note&Ai", "links": [["Notion 🥒🆔", "https://www.notion.so"], ["ChatGPT 🆔🙋‍♀️", "https://chatgpt.com"], ["Claude 🆔", "https://claude.ai"], ["Gemini 🙋‍♀️", "https://gemini.google.com"], ["NotebookLM 🙋‍♀️", "https://notebook.google.com"], ["Grok", "https://grok.com"], ["Meta AI", "https://www.meta.ai/"], ["Lumo", "https://lumo.proton.me/"]]},
   {"cat": "파일/빌드", "links": [["샌드애니웨어 🆔", "https://send-anywhere.com/ko/"], ["Github(호스팅) 🥒🆔", "https://github.com/"], ["Netlify(배포) 🆔", "https://app.netlify.com/teams/jr827"], ["Cloudflare(배포) 🆔", "https://dash.cloudflare.com/"], ["Porkbun(도메인)", "https://porkbun.com/"]]},
@@ -828,6 +828,9 @@ function faviconUrl(url){
     }
     if(host === 'soyoung-archive.pages.dev'){
       return 'https://soyoung-archive.pages.dev/assets/favicon.png';
+    }
+    if(host === 'r-hub.pages.dev'){
+      return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23fff'%3Er%3C/text%3E%3C/svg%3E";
     }
     return `https://www.google.com/s2/favicons?sz=64&domain_url=${encodeURIComponent(u.href)}`;
   }catch(e){
@@ -996,8 +999,8 @@ window.addEventListener('hashchange',function(){
   if(id) highlightJumpTarget(id);
 });
 </script>
-<script src="assets/site-meta.js?v=20261218t"></script>
-<script src="assets/ry-live-info.js?v=20261218t"></script>
+<script src="assets/site-meta.js?v=20261218u"></script>
+<script src="assets/ry-live-info.js?v=20261218u"></script>
 
 <script src="assets/ry-namu-controls.js?v=20261214a"></script>
 
@@ -1007,7 +1010,7 @@ window.addEventListener('hashchange',function(){
 
 
 
-<script src="assets/ry-news-ticker.js?v=20261218t"></script>
+<script src="assets/ry-news-ticker.js?v=20261218u"></script>
 
 </body>
 </html>
