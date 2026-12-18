@@ -309,29 +309,29 @@
         }, function(err){ reject(err || new Error('geo error')); }, {enableHighAccuracy:false, timeout: ms || 8000, maximumAge: 600000});
       });
     }
+    /* IP 기반 위치: 해외 접속은 해당 지역을 쓰고, 국내(KR) IP는 통신사 라우팅으로 서울 등에
+       잘못 잡히는 일이 있어 공시 기본값인 부산 기장군(35.2556, 129.2172)으로 둔다.
+       실제 현재 위치는 GPS 권한(이미 허용된 경우 자동, 📍 클릭 시 권한 요청)으로 갱신한다. */
+    function locFromIp(j){
+      if(!j || j.latitude == null || j.longitude == null) return null;
+      var lat = Number(j.latitude), lon = Number(j.longitude);
+      if(!isFinite(lat) || !isFinite(lon)) return null;
+      if((j.country_code || '').toUpperCase() === 'KR'){
+        return {name: DEFAULT_LOC.name, lat: DEFAULT_LOC.lat, lon: DEFAULT_LOC.lon, ipKr: true};
+      }
+      return {name: formatRegion(j) || DEFAULT_LOC.name, lat: lat, lon: lon};
+    }
     function loadIpLoc(){
       return fetchJson('https://ipwho.is/', 5000).then(function(j){
-        if(j && j.success !== false && j.latitude != null && j.longitude != null){
-          var lat = Number(j.latitude), lon = Number(j.longitude);
-          if((j.country_code || '').toUpperCase() === 'KR'){
-            return reverseKrName(lat, lon).then(function(n){
-              return {name: n || formatRegion(j) || DEFAULT_LOC.name, lat: lat, lon: lon};
-            });
-          }
-          return {name: formatRegion(j) || DEFAULT_LOC.name, lat: lat, lon: lon};
+        if(j && j.success !== false){
+          var loc = locFromIp(j);
+          if(loc) return loc;
         }
         throw new Error('ipwho');
       }).catch(function(){
         return fetchJson('https://get.geojs.io/v1/ip/geo.json', 5000).then(function(j){
-          if(j && j.latitude != null && j.longitude != null){
-            var lat = Number(j.latitude), lon = Number(j.longitude);
-            if((j.country_code || '').toUpperCase() === 'KR'){
-              return reverseKrName(lat, lon).then(function(n){
-                return {name: n || formatRegion(j) || DEFAULT_LOC.name, lat: lat, lon: lon};
-              });
-            }
-            return {name: formatRegion(j) || DEFAULT_LOC.name, lat: lat, lon: lon};
-          }
+          var loc = locFromIp(j);
+          if(loc) return loc;
           throw new Error('geojs');
         });
       }).catch(function(){ return null; });
