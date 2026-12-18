@@ -1,10 +1,13 @@
-/* Home v3.34: 상단 타이틀부 실시간 정보 (3줄) —
+/* Home v3.35: 상단 타이틀부 실시간 정보 (3줄) —
    1) 오늘 날짜(양력·음력·공휴일·절기) · 접속지역(위치 권한/GPS·IP·기본 부산 기장군)
-   2) 날씨·기온(🌡️)·풍속·미세먼지·일출/일몰
-   3) 주요 지수(S&P 500·나스닥·코스피·코스닥, 정수 + 상승 빨강·하락 파랑), 환율(🇺🇸·🇯🇵·🇨🇳·🇪🇺 국기 + 정수 + 원), 금 1돈(3.75g) 원화 환산(정수), 필라델피아 반도체지수(SOX)
+   2) 날씨·기온(🌡️)·풍속·미세먼지
+   3) 주요 지수(S&P 500·나스닥·코스피·코스닥, 정수 + 상승 빨강·하락 파랑), 환율(🇺🇸·🇯🇵·🇨🇳·🇪🇺 국기 + 정수 + 원 + 등락률·색상),
+      금 1돈(3.75g) 원화 환산(정수), 필라델피아 반도체지수(SOX), WTI 원유
       — v3.33: 각 칩을 네이버 금융 해당 상세 페이지 링크(새 탭)로 렌더링
       — v3.34: 금 이모지 🪙→🟨, 금 옆에 반도체(SOX) 지표 추가, 날짜 클릭→month2k.com, 날씨 클릭→weather.naver.com,
-              화면 좌우 스와이프로 허브→뉴스→포럼→허브 순환 */
+              화면 좌우 스와이프로 허브→뉴스→포럼→허브 순환
+      — v3.35: 일출·일몰 표시 제거, 환율 4종 전일 대비 등락률 + 값 색상, 금 🟨→'금 1돈', 반도체 옆 WTI 원유 칩 추가,
+              좌우 스와이프를 손가락 따라가기 → 슬라이드 아웃 → 다음 페이지 슬라이드 인(부드러운 전환)으로 개선 */
 (function(){
   /* v3.34: 3개 페이지 공통 좌우 스와이프 내비게이션 (DOM 준비와 무관하게 먼저 등록) */
   initSwipeNav();
@@ -124,7 +127,7 @@
   }
 
   /* =========================================================
-     1번째 줄: 접속지역 · 날씨 · 기온 · 풍속 · 미세먼지 · 일출/일몰
+     1번째 줄: 접속지역 · 날씨 · 기온 · 풍속 · 미세먼지  (v3.35: 일출·일몰 제외)
      ========================================================= */
   if(envEl){
     var DEFAULT_LOC = {name:'기장군', lat:35.2556, lon:129.2172};
@@ -199,7 +202,7 @@
       return ['좋음','보통','나쁨','매우나쁨'][g] || '';
     }
 
-    var state = {region:'', weather:'', temp:'', wind:'', dust:'', sun:'', failed:false, pm10:null, pm25:null, loc:null};
+    var state = {region:'', weather:'', temp:'', wind:'', dust:'', failed:false, pm10:null, pm25:null, loc:null};
     var envSeq = 0;
 
     function paintLoc(){
@@ -213,7 +216,6 @@
       if(state.temp) wp.push(esc(state.temp));
       if(state.wind) wp.push(esc(state.wind));
       if(state.dust) wp.push(esc(state.dust));
-      if(state.sun) wp.push(esc(state.sun));
       /* v3.34: 날씨 부분 클릭 → 네이버 날씨(새 탭) */
       var wtext = wp.length ? wp.join(' · ') : (state.failed ? '날씨 정보 없음' : '⛅ 날씨 확인 중…');
       envEl.innerHTML = '<a class="ry-live-link ry-live-weather" href="https://weather.naver.com/" target="_blank" rel="noopener noreferrer" title="눌러서 네이버 날씨 열기">' + wtext + '</a>';
@@ -230,7 +232,7 @@
       var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(loc.lat.toFixed(4)) +
         '&longitude=' + encodeURIComponent(loc.lon.toFixed(4)) +
         '&current=temperature_2m,weather_code,wind_speed_10m&wind_speed_unit=ms' +
-        '&daily=sunrise,sunset&timezone=auto&forecast_days=1';
+        '&timezone=auto';
       return fetchJson(url, 7000);
     }
 
@@ -259,11 +261,6 @@
             if(w.current.wind_speed_10m != null && isFinite(Number(w.current.wind_speed_10m))){
               state.wind = '💨 ' + (Math.round(Number(w.current.wind_speed_10m) * 10) / 10).toFixed(1) + 'm/s';
             }
-          }
-          if(w && w.daily && w.daily.sunrise && w.daily.sunrise[0] && w.daily.sunset && w.daily.sunset[0]){
-            var sr = String(w.daily.sunrise[0]).slice(11, 16);
-            var ss = String(w.daily.sunset[0]).slice(11, 16);
-            if(sr && ss) state.sun = '🌅 ' + sr + ' 🌇 ' + ss;
           }
         }catch(e){}
         if(!state.weather) state.failed = true;
@@ -424,13 +421,16 @@
       {key:'ixic', name:'나스닥', digits:0, chg:true, valChg:true, title:'미국 나스닥 종합지수', url:NAVER_FIN + '/world/sise.naver?symbol=NAS@IXIC'},
       {key:'kospi', name:'코스피', digits:0, chg:true, valChg:true, title:'한국 코스피 지수', url:NAVER_FIN + '/sise/sise_index.naver?code=KOSPI'},
       {key:'kosdaq', name:'코스닥', digits:0, chg:true, valChg:true, title:'한국 코스닥 지수', url:NAVER_FIN + '/sise/sise_index.naver?code=KOSDAQ'},
-      {key:'usd', name:'🇺🇸', digits:0, suffix:'원', title:'달러(USD) 원화 환율 — 1달러당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_USDKRW'},
-      {key:'jpy100', name:'🇯🇵', digits:0, suffix:'원', title:'엔(JPY) 원화 환율 — 100엔당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_JPYKRW'},
-      {key:'cny', name:'🇨🇳', digits:0, suffix:'원', title:'위안(CNY) 원화 환율 — 1위안당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_CNYKRW'},
-      {key:'eur', name:'🇪🇺', digits:0, suffix:'원', title:'유로(EUR) 원화 환율 — 1유로당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_EURKRW'},
-      {key:'gold', name:'🟨 1돈', digits:0, suffix:'원', chg:true, title:'국제 금 시세 기반 1돈(3.75g) 원화 환산', url:NAVER_FIN + '/marketindex/goldDetail.naver'},
+      {key:'usd', name:'🇺🇸', digits:0, suffix:'원', chg:true, valChg:true, title:'달러(USD) 원화 환율 — 1달러당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_USDKRW'},
+      {key:'jpy100', name:'🇯🇵', digits:0, suffix:'원', chg:true, valChg:true, title:'엔(JPY) 원화 환율 — 100엔당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_JPYKRW'},
+      {key:'cny', name:'🇨🇳', digits:0, suffix:'원', chg:true, valChg:true, title:'위안(CNY) 원화 환율 — 1위안당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_CNYKRW'},
+      {key:'eur', name:'🇪🇺', digits:0, suffix:'원', chg:true, valChg:true, title:'유로(EUR) 원화 환율 — 1유로당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_EURKRW'},
+      /* v3.35: 금 이모지 제거 → '금 1돈', 값·등락률 색상 동기화 */
+      {key:'gold', name:'금 1돈', digits:0, suffix:'원', chg:true, valChg:true, title:'국제 금 시세 기반 1돈(3.75g) 원화 환산', url:NAVER_FIN + '/marketindex/goldDetail.naver'},
       /* v3.34: 금 옆에 반도체 지표 — 미국 필라델피아 반도체지수(SOX) */
-      {key:'sox', name:'반도체', digits:0, chg:true, valChg:true, title:'미국 필라델피아 반도체지수(SOX)', url:NAVER_FIN + '/world/sise.naver?symbol=NAS@SOX'}
+      {key:'sox', name:'반도체', digits:0, chg:true, valChg:true, title:'미국 필라델피아 반도체지수(SOX)', url:NAVER_FIN + '/world/sise.naver?symbol=NAS@SOX'},
+      /* v3.35: 반도체 옆에 WTI 원유 — TradingView TVC:USOIL, 클릭 시 네이버 금융 WTI 원유 상세 */
+      {key:'wti', name:'WTI', digits:1, prefix:'$', chg:true, valChg:true, title:'WTI 원유(서부 텍사스 중질유) 선물 가격', url:NAVER_FIN + '/marketindex/worldOilDetail.naver?marketindexCd=OIL_CL'}
     ];
 
     /* 금 1돈 환산: (국제시세 USD/트로이온스 ÷ 31.1034768g) × 3.75g × USD/KRW */
@@ -494,7 +494,8 @@
 
     function loadTvQuotes(retry){
       var body = JSON.stringify({
-        symbols:{tickers:['SP:SPX','NASDAQ:IXIC','KRX:KOSPI','KRX:KOSDAQ','TVC:GOLD','NASDAQ:SOX'], query:{types:[]}},
+        symbols:{tickers:['SP:SPX','NASDAQ:IXIC','KRX:KOSPI','KRX:KOSDAQ','TVC:GOLD','NASDAQ:SOX',
+          'FX_IDC:USDKRW','FX_IDC:JPYKRW','FX_IDC:CNYKRW','FX_IDC:EURKRW','TVC:USOIL'], query:{types:[]}},
         columns:['close','change']
       });
       return fetchJson('https://scanner.tradingview.com/global/scan', 8000, {
@@ -544,6 +545,15 @@
     }
 
     var tvGold = null;
+    /* v3.35: TradingView에서 받은 환율값·등락률(우선 사용). 없으면 er-api 폴백(값만, 등락률 없음) */
+    var tvFx = {};
+
+    function applyFx(key, v, chg){
+      if(v == null || !isFinite(Number(v)) || Number(v) <= 0) return;
+      var prev = FIN[key] || {};
+      var c = (chg != null && isFinite(Number(chg))) ? Number(chg) : (prev.chg != null ? prev.chg : null);
+      FIN[key] = {v: Number(v), chg: c};
+    }
 
     function updateGold(){
       if(!goldUsd || !fxKrw) return;
@@ -559,10 +569,14 @@
     function refreshFinance(){
       loadFx().then(function(rates){
         var krw = rateOf(rates, 'KRW'), jpy = rateOf(rates, 'JPY'), cny = rateOf(rates, 'CNY'), eur = rateOf(rates, 'EUR');
-        if(krw && isFinite(krw)){ FIN.usd = {v: krw}; fxKrw = krw; updateGold(); }
-        if(krw && jpy && isFinite(krw) && isFinite(jpy)) FIN.jpy100 = {v: krw / jpy * 100};
-        if(krw && cny && isFinite(krw) && isFinite(cny)) FIN.cny = {v: krw / cny};
-        if(krw && eur && isFinite(krw) && isFinite(eur)) FIN.eur = {v: krw / eur};
+        if(krw && isFinite(krw)){
+          if(!tvFx.usd) applyFx('usd', krw, null);
+          if(fxKrw == null) fxKrw = krw;
+          updateGold();
+        }
+        if(!tvFx.jpy100 && krw && jpy && isFinite(krw) && isFinite(jpy)) applyFx('jpy100', krw / jpy * 100, null);
+        if(!tvFx.cny && krw && cny && isFinite(krw) && isFinite(cny)) applyFx('cny', krw / cny, null);
+        if(!tvFx.eur && krw && eur && isFinite(krw) && isFinite(eur)) applyFx('eur', krw / eur, null);
         renderFinance();
       }).catch(function(){});
 
@@ -572,6 +586,26 @@
         if(map['KRX:KOSPI'] && isFinite(map['KRX:KOSPI'].v)) FIN.kospi = map['KRX:KOSPI'];
         if(map['KRX:KOSDAQ'] && isFinite(map['KRX:KOSDAQ'].v)) FIN.kosdaq = map['KRX:KOSDAQ'];
         if(map['NASDAQ:SOX'] && isFinite(map['NASDAQ:SOX'].v)) FIN.sox = map['NASDAQ:SOX'];
+        /* v3.35: 환율 4종 값·등락률 */
+        if(map['FX_IDC:USDKRW'] && isFinite(map['FX_IDC:USDKRW'].v)){
+          tvFx.usd = map['FX_IDC:USDKRW'].v;
+          applyFx('usd', map['FX_IDC:USDKRW'].v, map['FX_IDC:USDKRW'].chg);
+          fxKrw = map['FX_IDC:USDKRW'].v; updateGold();
+        }
+        if(map['FX_IDC:JPYKRW'] && isFinite(map['FX_IDC:JPYKRW'].v)){
+          tvFx.jpy100 = map['FX_IDC:JPYKRW'].v * 100;
+          applyFx('jpy100', tvFx.jpy100, map['FX_IDC:JPYKRW'].chg);
+        }
+        if(map['FX_IDC:CNYKRW'] && isFinite(map['FX_IDC:CNYKRW'].v)){
+          tvFx.cny = map['FX_IDC:CNYKRW'].v;
+          applyFx('cny', map['FX_IDC:CNYKRW'].v, map['FX_IDC:CNYKRW'].chg);
+        }
+        if(map['FX_IDC:EURKRW'] && isFinite(map['FX_IDC:EURKRW'].v)){
+          tvFx.eur = map['FX_IDC:EURKRW'].v;
+          applyFx('eur', map['FX_IDC:EURKRW'].v, map['FX_IDC:EURKRW'].chg);
+        }
+        /* v3.35: WTI 원유 */
+        if(map['TVC:USOIL'] && isFinite(map['TVC:USOIL'].v)) FIN.wti = {v: map['TVC:USOIL'].v, chg: map['TVC:USOIL'].chg};
         if(map['TVC:GOLD'] && isFinite(map['TVC:GOLD'].v)){
           tvGold = map['TVC:GOLD'];
           if(goldUsd){
@@ -600,15 +634,16 @@
   }
 
   /* =========================================================
-     v3.34: 화면 좌우 스와이프 페이지 순환 (허브 ↔ 뉴스 ↔ 포럼 반복)
-     - 왼쪽으로 쓸기(다음): 허브 → 뉴스 → 포럼 → 허브
-     - 오른쪽으로 쓸기(이전): 허브 → 포럼 → 뉴스 → 허브
+     v3.35: 화면 좌우 스와이프 페이지 순환 (허브 ↔ 뉴스 ↔ 포럼 반복) — 부드러운 슬라이딩
+     - 손가락을 따라 화면이 밀리고(touchmove, translateX), 놓으면 탄성 복귀하거나
+     - 임계값 통과 시 방향을 sessionStorage('rySwipeDir')에 저장하고 슬라이드 아웃 후 이동
+     - 다음 페이지는 반대쪽 35%에서 슬라이드 인(requestAnimationFrame → translateX(0))
+     - 왼쪽으로 쓸기(다음): 허브 → 뉴스 → 포럼 → 허브 / 오른쪽으로 쓸기(이전): 역순
      - 오작동 방지: 수평 이동 80px 이상 + |dx| > |dy| * 1.8,
        입력창·편집 가능 요소·가로 스크롤 영역·data-no-swipe 안에서는 발동 안 함
      ========================================================= */
   function initSwipeNav(){
     try{
-      /* 터치 이벤트는 터치 기기에서만 발생하므로 핸들러는 항상 등록(데스크톱·마우스 영향 없음) */
       var ORDER = ['/', '/news/', '/forum/'];
       function norm(p){
         var s = String(p || '/').replace(/index\.html?$/i, '');
@@ -620,8 +655,64 @@
       for(var i = 0; i < ORDER.length; i++){ if(ORDER[i] === cur){ idx = i; break; } }
       if(idx < 0) return; /* 홈777의 허브·뉴스·포럼에서만 동작 */
 
+      /* 슬라이딩 대상: body의 최상위 header·main·footer (고정 위젯은 제외해 제자리 유지) */
+      var targets = [];
+      var cand = [document.querySelector('body > header'), document.querySelector('body > main'), document.querySelector('body > footer')];
+      for(var c = 0; c < cand.length; c++){ if(cand[c]) targets.push(cand[c]); }
+      if(!targets.length) targets.push(document.body);
+
+      /* 가로 스크롤바가 슬라이딩 중 생기지 않게 */
+      try{
+        document.documentElement.style.overflowX = 'hidden';
+        document.body.style.overflowX = 'hidden';
+        document.documentElement.style.overscrollBehaviorX = 'none';
+      }catch(e){}
+
+      var EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
+      function setX(px, transition, opacity){
+        for(var i = 0; i < targets.length; i++){
+          var el = targets[i];
+          el.style.willChange = 'transform';
+          el.style.transition = transition || 'none';
+          el.style.transform = 'translate3d(' + Math.round(px) + 'px,0,0)';
+          if(opacity != null) el.style.opacity = String(opacity);
+        }
+      }
+      function snapBack(){
+        setX(0, 'transform .22s ease-out, opacity .22s ease-out', 1);
+      }
+      function viewportW(){
+        return window.innerWidth || document.documentElement.clientWidth || 360;
+      }
+
+      /* 3) 슬라이드 인: 직전 이동 방향을 읽어 반대쪽에서 이어 들어오기 */
+      var slideDir = null;
+      try{
+        slideDir = sessionStorage.getItem('rySwipeDir');
+        if(slideDir) sessionStorage.removeItem('rySwipeDir');
+      }catch(e){}
+      if(slideDir === 'next' || slideDir === 'prev'){
+        var startX = (slideDir === 'next' ? 1 : -1) * Math.round(viewportW() * 0.35);
+        setX(startX, 'none', 0.85);
+        var kick = function(){
+          requestAnimationFrame(function(){
+            requestAnimationFrame(function(){
+              setX(0, 'transform .25s ' + EASE_OUT + ', opacity .25s ease-out', 1);
+            });
+          });
+        };
+        if(document.readyState === 'complete') kick();
+        else window.addEventListener('load', kick, {once:true});
+      }else{
+        setX(0, 'none', 1);
+      }
+      /* 뒤로가기·bfcache 복귀 시 흐린 상태로 남지 않게 */
+      window.addEventListener('pageshow', function(ev){
+        if(ev && ev.persisted) setX(0, 'none', 1);
+      });
+
       var MIN_DX = 80, RATIO = 1.8;
-      var startX = 0, startY = 0, tracking = false, navigated = false;
+      var startX0 = 0, startY0 = 0, tracking = false, dragging = false, navigated = false;
 
       function ignored(el){
         while(el && el !== document.body && el !== document.documentElement){
@@ -645,25 +736,60 @@
       }
 
       document.addEventListener('touchstart', function(e){
-        navigated = false;
+        if(navigated) return;
+        dragging = false;
         if(!e.touches || e.touches.length !== 1 || e.defaultPrevented){ tracking = false; return; }
         if(ignored(e.target)){ tracking = false; return; }
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
+        startX0 = e.touches[0].clientX;
+        startY0 = e.touches[0].clientY;
         tracking = true;
       }, {passive:true});
 
-      document.addEventListener('touchcancel', function(){ tracking = false; }, {passive:true});
+      /* 1) 손가락 따라가기 */
+      document.addEventListener('touchmove', function(e){
+        if(!tracking || navigated) return;
+        if(!e.touches || e.touches.length !== 1){ tracking = false; dragging = false; snapBack(); return; }
+        var x = e.touches[0].clientX, y = e.touches[0].clientY;
+        var dx = x - startX0, dy = y - startY0;
+        var adx = Math.abs(dx), ady = Math.abs(dy);
+        if(!dragging){
+          if(adx < 10 && ady < 10) return;
+          /* 세로 스크롤 의도면 양보 */
+          if(adx <= ady * 1.2){ tracking = false; return; }
+          dragging = true;
+        }
+        var w = viewportW();
+        /* 1:1에 가까운 이동 + 화면폭 기준 완만한 감쇠(끝 저항) */
+        var damp = 1 - Math.min(adx / (w * 1.6), 0.45);
+        var moved = dx * damp;
+        setX(moved, 'none', 1 - Math.min(adx / w, 1) * 0.15);
+      }, {passive:true});
 
+      document.addEventListener('touchcancel', function(){
+        var was = dragging;
+        tracking = false; dragging = false;
+        if(was) snapBack();
+      }, {passive:true});
+
+      /* 2) 임계값 판정 → 슬라이드 아웃 후 이동 / 미달이면 탄성 복귀 */
       document.addEventListener('touchend', function(e){
         if(!tracking) return;
         tracking = false;
+        if(!dragging) return;
+        dragging = false;
+        if(navigated) return;
         var t = (e.changedTouches && e.changedTouches[0]) || null;
-        if(!t) return;
-        var dx = t.clientX - startX, dy = t.clientY - startY;
+        if(!t){ snapBack(); return; }
+        var dx = t.clientX - startX0, dy = t.clientY - startY0;
         var adx = Math.abs(dx), ady = Math.abs(dy);
-        if(adx < MIN_DX || adx <= ady * RATIO) return;
-        go(dx < 0 ? 1 : -1);
+        if(adx < MIN_DX || adx <= ady * RATIO){ snapBack(); return; }
+
+        var dir = (dx < 0) ? 'next' : 'prev';
+        try{ sessionStorage.setItem('rySwipeDir', dir); }catch(err){}
+        var w = viewportW();
+        setX(dir === 'next' ? -w : w, 'transform .2s ease-out, opacity .2s ease-out', 0.7);
+        navigated = true;
+        setTimeout(function(){ location.href = ORDER[(idx + (dir === 'next' ? 1 : -1) + ORDER.length) % ORDER.length]; }, 190);
       }, {passive:true});
     }catch(e){}
   }
