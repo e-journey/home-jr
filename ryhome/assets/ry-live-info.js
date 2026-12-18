@@ -1,4 +1,4 @@
-/* Home v3.36: 상단 타이틀부 실시간 정보 (한 줄 통합) + 전광판 아래 독립 경제지표 박스 —
+/* Home v3.37: 상단 타이틀부 실시간 정보 (한 줄 통합) + 전광판 아래 독립 경제지표 박스 —
    1) 상단 한 줄(헤더): 오늘 날짜(양력·음력·공휴일·절기) | 접속지역(위치 권한/GPS·IP·기본 부산 기장군) | 날씨·기온(🌡️)·풍속·미세먼지
    2) 전광판 아래 별도 박스(#ryLiveFinanceBox > #ryLiveFinance): 주요 지수(S&P 500·나스닥·코스피·코스닥, 정수 + 상승 빨강·하락 파랑),
       환율(🇺🇸·🇯🇵·🇨🇳·🇪🇺 국기 + 정수 + 원 + 등락률·색상), 금 1돈(3.75g) 원화 환산(정수), 필라델피아 반도체지수(SOX), WTI 원유
@@ -10,7 +10,7 @@
       — v3.36: 상단 날짜·위치·날씨를 한 줄(📅 … | 📍 … | ⛅ …)로 통합, 경제지표 11개 칩은 상단 헤더에서 빼
               전광판 카드 바로 아래 독립 박스(.ry-finance-box / #ryLiveFinanceBox)로 분리(표시 형식·등락 색상·링크·호버 유지) */
 (function(){
-  /* v3.34: 3개 페이지 공통 좌우 스와이프 내비게이션 (DOM 준비와 무관하게 먼저 등록) */
+  /* v3.37: 3개 페이지 공통 좌우 스와이프 내비게이션 (범위 고정 + 교차 문서 슬라이드) */
   initSwipeNav();
 
   var dateEl = document.getElementById('ryLiveDate');
@@ -635,13 +635,11 @@
   }
 
   /* =========================================================
-     v3.35: 화면 좌우 스와이프 페이지 순환 (허브 ↔ 뉴스 ↔ 포럼 반복) — 부드러운 슬라이딩
-     - 손가락을 따라 화면이 밀리고(touchmove, translateX), 놓으면 탄성 복귀하거나
-     - 임계값 통과 시 방향을 sessionStorage('rySwipeDir')에 저장하고 슬라이드 아웃 후 이동
-     - 다음 페이지는 반대쪽 35%에서 슬라이드 인(requestAnimationFrame → translateX(0))
-     - 왼쪽으로 쓸기(다음): 허브 → 뉴스 → 포럼 → 허브 / 오른쪽으로 쓸기(이전): 역순
-     - 오작동 방지: 수평 이동 80px 이상 + |dx| > |dy| * 1.8,
-       입력창·편집 가능 요소·가로 스크롤 영역·data-no-swipe 안에서는 발동 안 함
+     v3.37: 화면 좌우 스와이프 — 1(허브) ↔ 2(뉴스) ↔ 3(포럼) 범위 고정(무한 순환 없음)
+     - 왼쪽으로 쓸기(다음): 허브 → 뉴스 → 포럼에서 막힘 / 오른쪽으로 쓸기(이전): 포럼 → 뉴스 → 허브에서 막힘
+     - View Transition 지원 브라우저: 이전/다음 페이지 스냅샷이 흰 화면 없이 실제로 이어서 슬라이드
+     - 미지원 브라우저: JS translateX 폴백(투명도 낮춤 없음, 즉시 슬라이드 인)
+     - 오작동 방지: 수평 이동 80px 이상 + |dx| > |dy| * 1.8, 입력창·가로 스크롤·data-no-swipe 제외
      ========================================================= */
   function initSwipeNav(){
     try{
@@ -653,8 +651,12 @@
         return s;
       }
       var cur = norm(location.pathname), idx = -1;
-      for(var i = 0; i < ORDER.length; i++){ if(ORDER[i] === cur){ idx = i; break; } }
+      for(var ii = 0; ii < ORDER.length; ii++){ if(ORDER[ii] === cur){ idx = ii; break; } }
       if(idx < 0) return; /* 홈777의 허브·뉴스·포럼에서만 동작 */
+
+      /* v3.37: 교차 문서(View Transition)를 지원하면 브라우저가 이전/다음 페이지 스냅샷을
+         흰 화면 없이 실제로 이어서 슬라이드한다. 미지원 브라우저만 기존 JS 슬라이드 폴백. */
+      var vtSupported = !!(window.CSS && CSS.supports && CSS.supports('view-transition-name: root') && ('onpagereveal' in window));
 
       /* 슬라이딩 대상: body의 최상위 header·main·footer (고정 위젯은 제외해 제자리 유지) */
       var targets = [];
@@ -676,38 +678,34 @@
           el.style.willChange = 'transform';
           el.style.transition = transition || 'none';
           el.style.transform = 'translate3d(' + Math.round(px) + 'px,0,0)';
-          if(opacity != null) el.style.opacity = String(opacity);
+          el.style.opacity = String(opacity == null ? 1 : opacity);
         }
       }
-      function snapBack(){
-        setX(0, 'transform .22s ease-out, opacity .22s ease-out', 1);
-      }
+      function snapBack(){ setX(0, 'transform .22s ease-out', 1); }
       function viewportW(){
         return window.innerWidth || document.documentElement.clientWidth || 360;
       }
+      function canStep(step){
+        var n = idx + step;
+        return n >= 0 && n < ORDER.length;
+      }
 
-      /* 3) 슬라이드 인: 직전 이동 방향을 읽어 반대쪽에서 이어 들어오기 */
-      var slideDir = null;
-      try{
-        slideDir = sessionStorage.getItem('rySwipeDir');
-        if(slideDir) sessionStorage.removeItem('rySwipeDir');
-      }catch(e){}
-      if(slideDir === 'next' || slideDir === 'prev'){
+      /* 페이지 도착 시: VT 지원 브라우저는 CSS(@view-transition)가 슬라이드 인을 담당.
+         미지원 브라우저만 반대쪽 35%에서 JS로 슬라이드 인(지연 로딩 기다리지 않고 즉시 시작). */
+      var slideDir = document.documentElement.getAttribute('data-ry-swipe-dir');
+      if(!vtSupported && (slideDir === 'next' || slideDir === 'prev')){
         var startX = (slideDir === 'next' ? 1 : -1) * Math.round(viewportW() * 0.35);
-        setX(startX, 'none', 0.85);
-        /* 시작 위치를 먼저 확정(강제 리플로우)한 뒤 슬라이드 인 */
+        setX(startX, 'none', 1);
         try{ if(targets[0]) void targets[0].offsetWidth; }catch(e){}
-        var kick = function(){
+        requestAnimationFrame(function(){
           requestAnimationFrame(function(){
-            setX(0, 'transform .25s ' + EASE_OUT + ', opacity .25s ease-out', 1);
+            setX(0, 'transform .28s ' + EASE_OUT, 1);
           });
-        };
-        if(document.readyState === 'complete') kick();
-        else window.addEventListener('load', kick, {once:true});
+        });
       }else{
         setX(0, 'none', 1);
       }
-      /* 뒤로가기·bfcache 복귀 시 흐린 상태로 남지 않게 */
+      /* 뒤로가기·bfcache 복귀 시 흐린/치우친 상태로 남지 않게 */
       window.addEventListener('pageshow', function(ev){
         if(ev && ev.persisted) setX(0, 'none', 1);
       });
@@ -730,10 +728,24 @@
         return false;
       }
 
-      function go(step){
+      function navigate(step){
         if(navigated) return;
+        /* v3.37: 1(허브) ↔ 2(뉴스) ↔ 3(포럼) 범위 고정 — 양끝에서는 넘어가지 않고 제자리로 복귀 */
+        if(!canStep(step)){ snapBack(); return; }
+        var next = idx + step;
+        var dir = step > 0 ? 'next' : 'prev';
         navigated = true;
-        location.href = ORDER[(idx + step + ORDER.length) % ORDER.length];
+        try{ sessionStorage.setItem('rySwipeDir', dir); }catch(err){}
+        if(vtSupported){
+          /* 드래그 중 이동해 둔 transform을 원위치로 되돌린 뒤, 브라우저 교차 문서 슬라이드에 맡긴다 */
+          setX(0, 'none', 1);
+          try{ if(targets[0]) void targets[0].offsetWidth; }catch(e){}
+          location.href = ORDER[next];
+        }else{
+          var w = viewportW();
+          setX(step > 0 ? -w : w, 'transform .22s ease-out', 1);
+          setTimeout(function(){ location.href = ORDER[next]; }, 210);
+        }
       }
 
       document.addEventListener('touchstart', function(e){
@@ -746,7 +758,7 @@
         tracking = true;
       }, {passive:true});
 
-      /* 1) 손가락 따라가기 */
+      /* 1) 손가락 따라가기 — 투명도는 낮추지 않아 흰 화면이 비치지 않게 유지 */
       document.addEventListener('touchmove', function(e){
         if(!tracking || navigated) return;
         if(!e.touches || e.touches.length !== 1){ tracking = false; dragging = false; snapBack(); return; }
@@ -755,15 +767,19 @@
         var adx = Math.abs(dx), ady = Math.abs(dy);
         if(!dragging){
           if(adx < 10 && ady < 10) return;
-          /* 세로 스크롤 의도면 양보 */
           if(adx <= ady * 1.2){ tracking = false; return; }
           dragging = true;
         }
+        var step = dx < 0 ? 1 : -1;
+        if(!canStep(step)){
+          /* 양끝(허브 첫 페이지·포럼 마지막 페이지)은 짧게 저항하고 제자리로 돌아온다 */
+          var edge = (dx < 0 ? -1 : 1) * Math.min(adx * 0.16, 24);
+          setX(edge, 'none', 1);
+          return;
+        }
         var w = viewportW();
-        /* 1:1에 가까운 이동 + 화면폭 기준 완만한 감쇠(끝 저항) */
         var damp = 1 - Math.min(adx / (w * 1.6), 0.45);
-        var moved = dx * damp;
-        setX(moved, 'none', 1 - Math.min(adx / w, 1) * 0.15);
+        setX(dx * damp, 'none', 1);
       }, {passive:true});
 
       document.addEventListener('touchcancel', function(){
@@ -772,7 +788,7 @@
         if(was) snapBack();
       }, {passive:true});
 
-      /* 2) 임계값 판정 → 슬라이드 아웃 후 이동 / 미달이면 탄성 복귀 */
+      /* 2) 임계값 판정 — 범위 안이면 슬라이드 이동, 범위 밖이면 막힘(탄성 복귀) */
       document.addEventListener('touchend', function(e){
         if(!tracking) return;
         tracking = false;
@@ -784,13 +800,7 @@
         var dx = t.clientX - startX0, dy = t.clientY - startY0;
         var adx = Math.abs(dx), ady = Math.abs(dy);
         if(adx < MIN_DX || adx <= ady * RATIO){ snapBack(); return; }
-
-        var dir = (dx < 0) ? 'next' : 'prev';
-        try{ sessionStorage.setItem('rySwipeDir', dir); }catch(err){}
-        var w = viewportW();
-        setX(dir === 'next' ? -w : w, 'transform .2s ease-out, opacity .2s ease-out', 0.7);
-        navigated = true;
-        setTimeout(function(){ location.href = ORDER[(idx + (dir === 'next' ? 1 : -1) + ORDER.length) % ORDER.length]; }, 190);
+        navigate(dx < 0 ? 1 : -1);
       }, {passive:true});
     }catch(e){}
   }

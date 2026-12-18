@@ -1,0 +1,19 @@
+/* Home v3.37: 공통 3줄 뉴스 전광판 (허브·뉴스·포럼) */
+.billboard-view.is-news{display:flex;align-items:center;gap:8px;min-height:96px;}
+.billboard-view.is-news .bb-news-list{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px;animation:ryNewsFade .28s ease;}
+.billboard-view.is-news .billboard-item{flex:0 0 auto;width:100%;min-width:0;display:flex;align-items:center;gap:8px;padding:4px 2px;border-bottom:1px solid rgba(147,197,253,.14);font-size:14.5px;line-height:1.4;min-height:26px;}
+.billboard-view.is-news .billboard-item:last-child{border-bottom:0;}
+.billboard-view.is-news .billboard-item .bb-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.billboard-view.is-news .billboard-item .bb-tag{line-height:1.35;}
+.billboard-view.is-news .billboard-arrow{align-self:center;}
+@keyframes ryNewsFade{from{opacity:.35;transform:translateY(3px);}to{opacity:1;transform:none;}}
+@media(max-width:760px){
+  .billboard-view.is-news{min-height:88px;gap:6px;}
+  .billboard-view.is-news .bb-news-list{gap:4px;}
+  .billboard-view.is-news .billboard-item{font-size:13px;line-height:1.38;min-height:24px;padding:3px 0;gap:6px;}
+  .billboard-view.is-news .billboard-item .bb-tag{padding:1px 6px;font-size:10px;}
+  .billboard-view.is-news .billboard-arrow{width:27px!important;height:27px!important;font-size:14px!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  .billboard-view.is-news .bb-news-list{animation:none;}
+}

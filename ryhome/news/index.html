@@ -16,7 +16,24 @@
     root.dataset.effectiveTheme = 'light';
     root.style.backgroundColor = '#f4f6fa';
     try{ localStorage.removeItem('site-theme-mode'); localStorage.removeItem('site-font-scale'); }catch(e){}
+    try{
+      var sd = sessionStorage.getItem('rySwipeDir');
+      if(sd === 'next' || sd === 'prev'){
+        sessionStorage.removeItem('rySwipeDir');
+        root.dataset.rySwipeDir = sd;
+        window.__rySwipeDir = sd;
+      }
+    }catch(e){}
   }catch(e){}
+  if(window.__rySwipeDir && window.addEventListener){
+    window.addEventListener('pagereveal', function(e){
+      try{
+        if(e && e.viewTransition && e.viewTransition.types){
+          e.viewTransition.types.add(window.__rySwipeDir === 'next' ? 'ry-next' : 'ry-prev');
+        }
+      }catch(err){}
+    });
+  }
 })();
 </script>
 <style id="ry-prepaint-theme">
@@ -419,7 +436,7 @@ html.force-light .ry-titlebar{color:#0f172a!important;}
 html.force-light .brand-logo{filter:drop-shadow(0 2px 6px rgba(15,23,42,.16))!important;}
 
 </style>
-<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261218q">
+<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261218r">
 <style>
 @media(max-width:420px){
 }
@@ -675,6 +692,8 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 .ry-finance-box .ry-live-finance .fin-msg{font-weight:750;color:#64748b;}
 @media(max-width:760px){.ry-finance-box{padding:11px 13px 12px;border-radius:14px;}.ry-finance-list{gap:5px;}.ry-finance-box .fin-chip{padding:3px 7px;font-size:11px;}.ry-finance-box .fin-chip .fin-chg{font-size:10px;}}
 </style>
+<link rel="stylesheet" href="../assets/ry-news-ticker.css?v=20261218r">
+<link rel="stylesheet" href="../assets/ry-transition.css?v=20261218r">
 </head>
 <body class="page-news">
 <header>
@@ -698,9 +717,9 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 <main>
 <section class="search-card" style="display: none;">
 <div class="toolbar"><input id="q" placeholder="언론사/포럼웹 바로 검색: 예) 한겨레, 조선일보, 클리앙, BBC, 부동산"><button onclick="openAll()">전체 펼치기</button><button onclick="closeAll()">전체 접기</button></div></section>
-<section id="billboard" class="billboard" aria-label="전광판">
+<section id="billboard" class="billboard" aria-label="뉴스 전광판">
   <div class="billboard-head"><span class="billboard-title">📺 전광판</span><span class="billboard-sub" id="billboardSub">주요 뉴스</span></div>
-  <div class="billboard-view" id="billboardView" aria-live="off"></div>
+  <div class="billboard-view is-news" id="billboardView" aria-live="off"></div>
 </section>
 <section id="ryLiveFinanceBox" class="ry-finance-box" aria-label="경제지표">
   <div class="ry-finance-head"><span class="ry-finance-title">📈 경제지표</span><span class="ry-finance-sub">지수·환율·금·유가 · 클릭하면 네이버 금융 상세</span></div>
@@ -712,7 +731,7 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 <p class="site-meta" data-site-meta></p>
 
 </main>
-<script src="../assets/news-forum-data.js?v=20261218q"></script>
+<script src="../assets/news-forum-data.js?v=20261218r"></script>
 <script>
 const newsData = (window.RY_NEWS_DATA || []).slice();
 const forumData = (window.RY_FORUM_DATA || []).slice();
@@ -991,8 +1010,8 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
-<script src="../assets/site-meta.js?v=20261218q"></script>
-<script src="../assets/ry-live-info.js?v=20261218q"></script>
+<script src="../assets/site-meta.js?v=20261218r"></script>
+<script src="../assets/ry-live-info.js?v=20261218r"></script>
 
 <script src="../assets/ry-namu-controls.js?v=20261214a"></script>
 
@@ -1002,97 +1021,7 @@ function scrollToTop() {
 
 
 
-<script>
-/* Home v3.26: 전광판 — 뉴스 페이지의 주요 뉴스(국제·경제·기술 토픽 중심, 정치·정쟁 기사 필터) */
-(function(){
-  var view = document.getElementById('billboardView');
-  if(!view) return;
-  var sub = document.getElementById('billboardSub');
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-  /* v3.24: RSS·XML 주소가 클릭 링크로 새어나가지 않도록 차단 — 그럴 땐 키워드 Google 검색으로 연다 */
-  var XML_LINK = /trends\.google\.com\/trending\/rss|[?&]rss(_url)?=|\.(xml|rss)(\?|#|$)|\.rss$/i;
-  function openUrl(u, q){
-    var s2 = String(u || '');
-    if(!s2 || XML_LINK.test(s2)) return 'https://www.google.com/search?q=' + encodeURIComponent(String(q || ''));
-    return s2;
-  }
-  var NEWS_URL = 'https://news.google.com/?hl=ko&gl=KR&ceid=KR:ko';
-  var FEEDS = [
-    {tag:'🌍 국제', url:'https://news.google.com/rss/headlines/section/topic/WORLD?hl=ko&gl=KR&ceid=KR:ko'},
-    {tag:'💹 경제', url:'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ko&gl=KR&ceid=KR:ko'},
-    {tag:'🤖 기술', url:'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ko&gl=KR&ceid=KR:ko'}
-  ];
-  /* 국내 정치·정쟁 키워드 차단 (국제 피드는 외국 정상·외국 의회 기사를 살리도록 국내 정치만 차단) */
-  var DOMESTIC_POL = /국회|여야|민주당|국민의힘|조국혁신당|개혁신당|정의당|진보당|공천|대통령실|정쟁|특검|국정감사|국정조사|탄핵소추|헌법재판소|헌재|대법원장|총선|대선|지지율|당대표|원내대표|청문회|시의원|구청장|교육감|이재명|윤석열|한동훈|이준석|조국|권성동|장동혁|정청래|박찬대|김문수|안철수|오세훈|홍준표|유승민|이낙연|송언석|추경호|나경원|한준호|서영교|김영진|曺|李|尹/;
-  var GENERAL_POL = /국회|여야|민주당|국민의힘|조국혁신당|개혁신당|정의당|진보당|공천|대통령실|정쟁|특검|국정감사|국정조사|탄핵|헌법재판소|헌재|대법원장|총선|대선|지지율|당대표|원내대표|장관|차관|청문회|의원|시의원|구청장|교육감|이재명|윤석열|한동훈|이준석|조국|권성동|장동혁|정청래|박찬대|김문수|안철수|오세훈|홍준표|유승민|이낙연|송언석|추경호|나경원|한준호|서영교|김영진|曺|李|尹/;
-  function cleanTitle(t){ return String(t || '').replace(/\s+-\s+[^-]+$/, '').trim(); }
-  function normKey(t){ return String(t).replace(/\[[^\]]*\]|\([^)]*\)|“|”|"|'|‘|’|·|…|\s+/g, '').slice(0, 22); }
-  function fetchFeed(f, i){
-    return fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(f.url) + '&count=20')
-      .then(function(r){ return r.json(); })
-      .then(function(j){
-        if(!j || j.status !== 'ok' || !j.items) return [];
-        var out = [];
-        j.items.forEach(function(it){
-          var t = cleanTitle(it.title);
-          if(!t || t.length < 4) return;
-          if((i === 0 ? DOMESTIC_POL : GENERAL_POL).test(t)) return;
-          out.push({t: t, u: openUrl(it.link, t), tag: f.tag});
-        });
-        return out;
-      })
-      .catch(function(){ return []; });
-  }
-  var items = [], idx = 0, timer = null, dots = null;
-  function paint(){
-    if(!items.length){ view.innerHTML = '<span class="billboard-empty">주요 뉴스를 불러오는 중…</span>'; return; }
-    idx = (idx % items.length + items.length) % items.length;
-    var it = items[idx];
-    view.innerHTML = '<a class="billboard-item" href="'+String(it.u).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer"><span class="bb-tag">'+(it.tag||'📰 뉴스')+'</span><span class="bb-text">'+esc(it.t)+'</span></a>'
-      + '<button type="button" class="billboard-arrow" data-dir="-1" aria-label="이전 뉴스">‹</button>'
-      + '<button type="button" class="billboard-arrow" data-dir="1" aria-label="다음 뉴스">›</button>';
-    if(!dots){ dots = document.createElement('div'); dots.className='billboard-dots'; dots.id='billboardDots'; view.parentNode.insertBefore(dots, view.nextSibling); }
-    dots.innerHTML = items.map(function(_,i){ return '<button type="button" class="billboard-dot'+(i===idx?' is-active':'')+'" data-i="'+i+'" aria-label="'+(i+1)+'번 뉴스"></button>'; }).join('');
-  }
-  function next(){ idx++; paint(); }
-  function start(){ paint(); if(timer) clearInterval(timer); timer = setInterval(next, 6000); }
-  view.addEventListener('click', function(e){
-    var a = e.target.closest('button[data-dir]');
-    if(a){ idx += Number(a.getAttribute('data-dir')); paint(); }
-  });
-  document.addEventListener('click', function(e){
-    var d = e.target.closest && e.target.closest('.billboard-dot');
-    if(d && d.closest('.billboard') && d.closest('.billboard').querySelector('#billboardView')){ idx = Number(d.getAttribute('data-i'))||0; paint(); }
-  });
-  view.addEventListener('mouseenter', function(){ if(timer) clearInterval(timer); });
-  view.addEventListener('mouseleave', function(){ if(timer) clearInterval(timer); timer = setInterval(next, 6000); });
-  Promise.all(FEEDS.map(fetchFeed)).then(function(lists){
-    var merged = [], seen = {}, maxLen = 0;
-    lists.forEach(function(l){ if(l.length > maxLen) maxLen = l.length; });
-    for(var k = 0; k < maxLen; k++){
-      for(var fi = 0; fi < lists.length; fi++){
-        var it = lists[fi][k];
-        if(!it) continue;
-        var key = normKey(it.t);
-        if(!key || seen[key]) continue;
-        seen[key] = 1;
-        merged.push(it);
-      }
-    }
-    merged = merged.slice(0, 18);
-    if(!merged.length) throw new Error('empty');
-    items = merged;
-    if(sub) sub.innerHTML = '주요 뉴스 · <a href="' + NEWS_URL + '" target="_blank" rel="noopener noreferrer">Google 뉴스</a>';
-  }).catch(function(){
-    items = [
-      {t:'KBS 뉴스',u:'https://news.kbs.co.kr'},{t:'연합뉴스',u:'https://www.yna.co.kr'},
-      {t:'한겨레',u:'https://www.hani.co.kr'},{t:'매일경제',u:'https://www.mk.co.kr'},
-      {t:'조선일보',u:'https://www.chosun.com'},{t:'중앙일보',u:'https://www.joongang.co.kr'}
-    ];
-    if(sub) sub.textContent = '주요 뉴스';
-  }).then(start);
-})();
-</script>
+<script src="../assets/ry-news-ticker.js?v=20261218r"></script>
 
 </body>
 </html>

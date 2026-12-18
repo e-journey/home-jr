@@ -16,7 +16,24 @@
     root.dataset.effectiveTheme = 'light';
     root.style.backgroundColor = '#f4f6fa';
     try{ localStorage.removeItem('site-theme-mode'); localStorage.removeItem('site-font-scale'); }catch(e){}
+    try{
+      var sd = sessionStorage.getItem('rySwipeDir');
+      if(sd === 'next' || sd === 'prev'){
+        sessionStorage.removeItem('rySwipeDir');
+        root.dataset.rySwipeDir = sd;
+        window.__rySwipeDir = sd;
+      }
+    }catch(e){}
   }catch(e){}
+  if(window.__rySwipeDir && window.addEventListener){
+    window.addEventListener('pagereveal', function(e){
+      try{
+        if(e && e.viewTransition && e.viewTransition.types){
+          e.viewTransition.types.add(window.__rySwipeDir === 'next' ? 'ry-next' : 'ry-prev');
+        }
+      }catch(err){}
+    });
+  }
 })();
 </script>
 <style id="ry-prepaint-theme">
@@ -419,7 +436,7 @@ html.force-light .ry-titlebar{color:#0f172a!important;}
 html.force-light .brand-logo{filter:drop-shadow(0 2px 6px rgba(15,23,42,.16))!important;}
 
 </style>
-<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261218q">
+<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261218r">
 <style>
 @media(max-width:420px){
 }
@@ -675,6 +692,8 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 .ry-finance-box .ry-live-finance .fin-msg{font-weight:750;color:#64748b;}
 @media(max-width:760px){.ry-finance-box{padding:11px 13px 12px;border-radius:14px;}.ry-finance-list{gap:5px;}.ry-finance-box .fin-chip{padding:3px 7px;font-size:11px;}.ry-finance-box .fin-chip .fin-chg{font-size:10px;}}
 </style>
+<link rel="stylesheet" href="../assets/ry-news-ticker.css?v=20261218r">
+<link rel="stylesheet" href="../assets/ry-transition.css?v=20261218r">
 </head>
 <body class="page-forum">
 <header>
@@ -698,9 +717,9 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 <main>
 <section class="search-card" style="display: none;">
 <div class="toolbar"><input id="q" placeholder="언론사/포럼웹 바로 검색: 예) 한겨레, 조선일보, 클리앙, BBC, 부동산"><button onclick="openAll()">전체 펼치기</button><button onclick="closeAll()">전체 접기</button></div></section>
-<section id="billboard" class="billboard" aria-label="전광판">
-  <div class="billboard-head"><span class="billboard-title">📺 전광판</span><span class="billboard-sub" id="billboardSub">인기 게시판 랜덤</span></div>
-  <div class="billboard-view is-chips" id="billboardView" aria-live="off"></div>
+<section id="billboard" class="billboard" aria-label="뉴스 전광판">
+  <div class="billboard-head"><span class="billboard-title">📺 전광판</span><span class="billboard-sub" id="billboardSub">주요 뉴스</span></div>
+  <div class="billboard-view is-news" id="billboardView" aria-live="off"></div>
 </section>
 <section id="ryLiveFinanceBox" class="ry-finance-box" aria-label="경제지표">
   <div class="ry-finance-head"><span class="ry-finance-title">📈 경제지표</span><span class="ry-finance-sub">지수·환율·금·유가 · 클릭하면 네이버 금융 상세</span></div>
@@ -717,7 +736,7 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 <p class="site-meta" data-site-meta></p>
 
 </main>
-<script src="../assets/news-forum-data.js?v=20261218q"></script>
+<script src="../assets/news-forum-data.js?v=20261218r"></script>
 <script>
 const newsData = (window.RY_NEWS_DATA || []).slice();
 const forumData = (window.RY_FORUM_DATA || []).slice();
@@ -996,8 +1015,8 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
-<script src="../assets/site-meta.js?v=20261218q"></script>
-<script src="../assets/ry-live-info.js?v=20261218q"></script>
+<script src="../assets/site-meta.js?v=20261218r"></script>
+<script src="../assets/ry-live-info.js?v=20261218r"></script>
 
 <script src="../assets/ry-namu-controls.js?v=20261214a"></script>
 
@@ -1007,38 +1026,7 @@ function scrollToTop() {
 
 
 
-<script>
-/* Home v3.23: 전광판 — 포럼 페이지의 인기 게시판 랜덤 추천 */
-(function(){
-  var view = document.getElementById('billboardView');
-  if(!view) return;
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-  var pool = [];
-  try{
-    (window.RY_FORUM_DATA || []).forEach(function(d){
-      if(d && d.cat && Array.isArray(d.links)){
-        d.links.forEach(function(l){ if(l && l[0] && l[1]) pool.push({cat:d.cat, name:l[0], u:l[1]}); });
-      }
-    });
-  }catch(e){}
-  if(!pool.length){ view.innerHTML = '<span class="billboard-empty">표시할 포럼이 없습니다.</span>'; return; }
-  var emoji = window.RY_FORUM_EMOJI || {};
-  function pick(n){
-    var a = pool.slice();
-    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
-    return a.slice(0, Math.min(n, a.length));
-  }
-  function paint(){
-    view.innerHTML = pick(3).map(function(p){
-      var nm = p.name.split(' - ')[0];
-      var tg = p.name.indexOf(' - ') >= 0 ? p.name.split(' - ').slice(1).join(' - ') : '';
-      return '<a class="bb-chip" href="'+String(p.u).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer">'+(emoji[p.cat]||'💬')+' '+esc(nm)+(tg?' <small>'+esc(tg)+'</small>':'')+'</a>';
-    }).join('');
-  }
-  paint();
-  setInterval(paint, 4500);
-})();
-</script>
+<script src="../assets/ry-news-ticker.js?v=20261218r"></script>
 
 </body>
 </html>

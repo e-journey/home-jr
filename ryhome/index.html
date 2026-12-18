@@ -17,7 +17,24 @@
     root.dataset.effectiveTheme = 'light';
     root.style.backgroundColor = '#f4f6fa';
     try{ localStorage.removeItem('site-theme-mode'); localStorage.removeItem('site-font-scale'); }catch(e){}
+    try{
+      var sd = sessionStorage.getItem('rySwipeDir');
+      if(sd === 'next' || sd === 'prev'){
+        sessionStorage.removeItem('rySwipeDir');
+        root.dataset.rySwipeDir = sd;
+        window.__rySwipeDir = sd;
+      }
+    }catch(e){}
   }catch(e){}
+  if(window.__rySwipeDir && window.addEventListener){
+    window.addEventListener('pagereveal', function(e){
+      try{
+        if(e && e.viewTransition && e.viewTransition.types){
+          e.viewTransition.types.add(window.__rySwipeDir === 'next' ? 'ry-next' : 'ry-prev');
+        }
+      }catch(err){}
+    });
+  }
 })();
 </script>
 <style id="ry-prepaint-theme">
@@ -390,7 +407,7 @@ html.force-light .ry-titlebar{color:#0f172a!important;}
 html.force-light .brand-logo{filter:drop-shadow(0 2px 6px rgba(15,23,42,.16))!important;}
 
 </style>
-<link rel="stylesheet" href="assets/ry-namu-controls.css?v=20261218q">
+<link rel="stylesheet" href="assets/ry-namu-controls.css?v=20261218r">
 <style>
 @media(max-width:420px){
 }
@@ -711,6 +728,8 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 .ry-finance-box .ry-live-finance .fin-msg{font-weight:750;color:#64748b;}
 @media(max-width:760px){.ry-finance-box{padding:11px 13px 12px;border-radius:14px;}.ry-finance-list{gap:5px;}.ry-finance-box .fin-chip{padding:3px 7px;font-size:11px;}.ry-finance-box .fin-chip .fin-chg{font-size:10px;}}
 </style>
+<link rel="stylesheet" href="assets/ry-news-ticker.css?v=20261218r">
+<link rel="stylesheet" href="assets/ry-transition.css?v=20261218r">
 </head>
 <body>
 <header>
@@ -732,9 +751,9 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
   </div>
 </header>
 <main>
-  <section id="billboard" class="billboard" aria-label="전광판">
-    <div class="billboard-head"><span class="billboard-title">📺 전광판</span><span class="billboard-sub" id="billboardSub">SNS 이슈</span></div>
-    <div class="billboard-view is-group" id="billboardView" aria-live="off"></div>
+  <section id="billboard" class="billboard" aria-label="뉴스 전광판">
+    <div class="billboard-head"><span class="billboard-title">📺 전광판</span><span class="billboard-sub" id="billboardSub">주요 뉴스</span></div>
+    <div class="billboard-view is-news" id="billboardView" aria-live="off"></div>
   </section>
 <section id="ryLiveFinanceBox" class="ry-finance-box" aria-label="경제지표">
   <div class="ry-finance-head"><span class="ry-finance-title">📈 경제지표</span><span class="ry-finance-sub">지수·환율·금·유가 · 클릭하면 네이버 금융 상세</span></div>
@@ -971,8 +990,8 @@ window.addEventListener('hashchange',function(){
   if(id) highlightJumpTarget(id);
 });
 </script>
-<script src="assets/site-meta.js?v=20261218q"></script>
-<script src="assets/ry-live-info.js?v=20261218q"></script>
+<script src="assets/site-meta.js?v=20261218r"></script>
+<script src="assets/ry-live-info.js?v=20261218r"></script>
 
 <script src="assets/ry-namu-controls.js?v=20261214a"></script>
 
@@ -982,119 +1001,7 @@ window.addEventListener('hashchange',function(){
 
 
 
-<script>
-/* Home v3.26: 전광판 — 허브 페이지의 SNS 이슈(유튜브·넷플릭스·쿠플·스포티파이 제외) — 1행 다중 키워드 묶음·30초 전환 */
-(function(){
-  var view = document.getElementById('billboardView');
-  if(!view) return;
-  var sub = document.getElementById('billboardSub');
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-  var EXCLUDE = /유튜브|넷플릭스|쿠팡플레이|스포티파이|Spotify/i;
-  /* v3.24: RSS·XML 주소가 클릭 링크로 새어나가지 않도록 차단 — 그럴 땐 키워드 Google 검색으로 연다 */
-  var XML_LINK = /trends\.google\.com\/trending\/rss|[?&]rss(_url)?=|\.(xml|rss)(\?|#|$)|\.rss$/i;
-  function openUrl(u, q){
-    var s2 = String(u || '');
-    if(!s2 || XML_LINK.test(s2)) return 'https://www.google.com/search?q=' + encodeURIComponent(String(q || ''));
-    return s2;
-  }
-  var TREND_URL = 'https://trends.google.com/trending?geo=KR';
-  var TREND = {'x.com':'https://x.com/explore/tabs/trending','threads.net':'https://www.threads.com/explore','instagram.com':'https://www.instagram.com/explore/','pinterest.com':'https://www.pinterest.com/ideas/'};
-  var sns = [];
-  try{
-    bookmarkData.forEach(function(d){
-      if(d && d.cat === 'SNS/미디어' && Array.isArray(d.links)){
-        d.links.forEach(function(l){
-          if(!l || !l[0] || !l[1] || EXCLUDE.test(l[0])) return;
-          var host = ''; try{ host = new URL(l[1]).hostname.replace(/^www\./,''); }catch(e){}
-          sns.push([l[0], TREND[host] || l[1]]);
-        });
-      }
-    });
-  }catch(e){}
-  var items = [], groups = [], idx = 0, timer = null, dots = document.getElementById('billboardDots');
-  var ROTATE_MS = 30000, MAX_PER_GROUP = 4;
-  function chipHtml(it){
-    var tag = it.tag ? '<span class="bb-chip-tag">' + esc(it.tag) + '</span>' : '';
-    return '<a class="bb-chip" href="' + String(it.u).replace(/"/g,'&quot;') + '" target="_blank" rel="noopener noreferrer">' + tag + '<span class="bb-chip-text">' + esc(it.t) + '</span></a>';
-  }
-  /* 화면 너비에 맞춰 1행을 넘지 않는 선에서 최대 4개씩 묶는다 */
-  function buildGroups(){
-    groups = [];
-    if(!items.length) return;
-    var box = document.createElement('div');
-    box.className = 'billboard-view is-group';
-    box.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;height:0;overflow:hidden;';
-    var avail = Math.max(120, view.clientWidth - 60 - 16);
-    box.style.width = avail + 'px';
-    document.body.appendChild(box);
-    var GAP = 8, cur = [], curW = 0;
-    items.forEach(function(it){
-      if(cur.length >= MAX_PER_GROUP){ groups.push(cur); cur = []; curW = 0; }
-      var probe = document.createElement('div');
-      probe.innerHTML = chipHtml(it);
-      var el = probe.firstChild;
-      el.style.flex = '0 0 auto';
-      el.style.maxWidth = 'none';
-      box.appendChild(el);
-      var w = el.getBoundingClientRect().width;
-      if(cur.length && curW + GAP + w > avail){
-        groups.push(cur); cur = [it]; curW = w;
-      }else{
-        curW += (cur.length ? GAP : 0) + w; cur.push(it);
-      }
-    });
-    if(cur.length) groups.push(cur);
-    if(box.parentNode) box.parentNode.removeChild(box);
-    if(!groups.length) groups.push(items.slice(0, MAX_PER_GROUP));
-  }
-  function paint(){
-    if(!items.length){ view.innerHTML = '<span class="billboard-empty">지금 뜨는 이슈를 불러오는 중…</span>'; return; }
-    if(!groups.length) buildGroups();
-    idx = (idx % groups.length + groups.length) % groups.length;
-    var g = groups[idx] || [];
-    view.innerHTML = '<div class="bb-group">' + g.map(chipHtml).join('') + '</div>'
-      + '<button type="button" class="billboard-arrow" data-dir="-1" aria-label="이전 이슈">‹</button>'
-      + '<button type="button" class="billboard-arrow" data-dir="1" aria-label="다음 이슈">›</button>';
-    if(!dots){ dots = document.createElement('div'); dots.className='billboard-dots'; dots.id='billboardDots'; view.parentNode.insertBefore(dots, view.nextSibling); }
-    dots.innerHTML = groups.map(function(_,i){ return '<button type="button" class="billboard-dot'+(i===idx?' is-active':'')+'" data-i="'+i+'" aria-label="'+(i+1)+'번 이슈"></button>'; }).join('');
-  }
-  function next(){ idx++; paint(); }
-  function start(){ paint(); if(timer) clearInterval(timer); timer = setInterval(next, ROTATE_MS); }
-  view.addEventListener('click', function(e){
-    var a = e.target.closest('button[data-dir]');
-    if(a){ idx += Number(a.getAttribute('data-dir')); paint(); }
-  });
-  document.addEventListener('click', function(e){
-    var d = e.target.closest && e.target.closest('.billboard-dot');
-    if(d && d.closest('.billboard') && d.closest('.billboard').querySelector('#billboardView')){ idx = Number(d.getAttribute('data-i'))||0; paint(); }
-  });
-  view.addEventListener('mouseenter', function(){ if(timer) clearInterval(timer); });
-  view.addEventListener('mouseleave', function(){ if(timer) clearInterval(timer); timer = setInterval(next, ROTATE_MS); });
-  var rzTimer = null;
-  window.addEventListener('resize', function(){
-    if(!items.length) return;
-    clearTimeout(rzTimer);
-    rzTimer = setTimeout(function(){ buildGroups(); paint(); }, 150);
-  });
-  fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://trends.google.com/trending/rss?geo=KR')+'&count=12')
-    .then(function(r){ return r.json(); })
-    .then(function(j){
-      if(!j || j.status !== 'ok' || !j.items || !j.items.length) throw new Error('empty');
-      items = j.items.slice(0,12).map(function(it){
-        var t = String(it.title||'').replace(/\s+-\s+[^-]+$/,'');
-        return {t: t, u: openUrl(it.link, t)};
-      });
-      if(sub) sub.innerHTML = '실시간 인기 검색어 · <a href="' + TREND_URL + '" target="_blank" rel="noopener noreferrer">Google 트렌드</a>';
-      groups = [];
-    })
-    .catch(function(){
-      items = sns.length ? sns.map(function(x){ return {t: x[0], u: x[1]}; }) : [{t:'X 트렌드',u:'https://x.com/explore/tabs/trending'},{t:'Threads',u:'https://www.threads.com/explore'},{t:'Instagram 탐색',u:'https://www.instagram.com/explore/'},{t:'Pinterest',u:'https://www.pinterest.com/ideas/'}];
-      if(sub) sub.textContent = 'SNS 이슈';
-      groups = [];
-    })
-    .then(start);
-})();
-</script>
+<script src="assets/ry-news-ticker.js?v=20261218r"></script>
 
 </body>
 </html>
