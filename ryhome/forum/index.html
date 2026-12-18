@@ -1138,6 +1138,24 @@ html.force-dark body.page-forum .toc-title.toc-toggle .toc-toggle-icon{
 .bb-chip:hover{background:rgba(49,90,140,.72);text-decoration:none;}
 .bb-chip small{font-weight:750;color:#9fc4f0;font-size:calc(11px * var(--site-font-scale,1));}
 @media(max-width:760px){.billboard{padding:12px 13px 10px;border-radius:14px;}.billboard-item{font-size:calc(14px * var(--site-font-scale,1));}}
+
+/* ===== Home v3.26: 전광판 출처 링크·다중 키워드 묶음 + 타이틀부 실시간 정보(날짜·음력·지역·날씨) ===== */
+.billboard-sub a{color:#9fc4f0;text-decoration:underline;text-underline-offset:2px;font-weight:800;}
+.billboard-sub a:hover{color:#ffffff;}
+.billboard-view.is-group{flex-wrap:nowrap;gap:8px;}
+.billboard-view.is-group .bb-group{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow:hidden;}
+.billboard-view.is-group .bb-group .bb-chip{flex:0 1 auto;min-width:0;max-width:100%;overflow:hidden;}
+.billboard-view.is-group .bb-chip-tag{flex:0 0 auto;color:#9fc4f0;font-size:calc(11px * var(--site-font-scale,1));font-weight:800;}
+.billboard-view.is-group .bb-chip-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.billboard-item .bb-tag{flex:0 0 auto;padding:2px 8px;border-radius:999px;border:1px solid rgba(147,197,253,.3);background:rgba(30,64,110,.5);color:#9fc4f0;font-size:calc(11px * var(--site-font-scale,1));font-weight:800;white-space:nowrap;}
+.ry-titlebar .ry-live-info{flex:1 1 320px;min-width:0;margin:0 8px;padding:7px 14px;border-radius:14px;border:1px solid rgba(147,197,253,.22);background:rgba(255,255,255,.09);color:#eaf3ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:calc(12px * var(--site-font-scale,1));font-weight:750;line-height:1.4;letter-spacing:-.01em;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+.ry-titlebar .ry-live-row{max-width:100%;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;}
+.ry-titlebar .ry-live-date{color:#ffffff;font-size:calc(13px * var(--site-font-scale,1));font-weight:900;letter-spacing:-.02em;}
+.ry-titlebar .ry-live-env{color:#cfe2fb;}
+html.force-light .ry-titlebar .ry-live-info{background:rgba(255,255,255,.62);border-color:rgba(15,23,42,.12);color:#0f172a;}
+html.force-light .ry-titlebar .ry-live-date{color:#0f172a;}
+html.force-light .ry-titlebar .ry-live-env{color:#334155;}
+@media(max-width:760px){.ry-titlebar .ry-live-info{order:3;flex:1 1 100%;width:100%;margin:0;padding:6px 10px;font-size:calc(11px * var(--site-font-scale,1));}.ry-titlebar .ry-live-date{font-size:calc(12px * var(--site-font-scale,1));}}
 </style>
 </head>
 <body class="page-forum">
@@ -1148,6 +1166,10 @@ html.force-dark body.page-forum .toc-title.toc-toggle .toc-toggle-icon{
       <a href="../news/index.html">뉴스</a>
       <a class="is-active" aria-current="page" href="../forum/index.html">포럼</a>
     </nav></div>
+    <div class="ry-live-info" id="ryLiveInfo" aria-label="오늘 날짜·접속지역·날씨">
+      <div class="ry-live-row ry-live-date" id="ryLiveDate">📅 날짜 확인 중…</div>
+      <div class="ry-live-row ry-live-env" id="ryLiveEnv">📍 위치 확인 중…</div>
+    </div>
     <div class="header-actions">
       <button id="settingsBtn" onclick="toggleSettingsPopup()" aria-label="밝기설정: 시스템모드" title="밝기설정: 시스템모드">💻</button>
       <button id="fontBtn" onclick="toggleFontPopup()" aria-label="폰트크기설정: 100%" title="폰트크기설정: 100%">Aa 100%</button>
@@ -1182,7 +1204,7 @@ html.force-dark body.page-forum .toc-title.toc-toggle .toc-toggle-icon{
 <p class="site-meta" data-site-meta></p>
 
 </main>
-<script src="../assets/news-forum-data.js?v=20261218d"></script>
+<script src="../assets/news-forum-data.js?v=20261218e"></script>
 <script>
 // 화면 모드 전환 기능 구현 스크립트
 function toggleSettingsPopup() {
@@ -1511,7 +1533,8 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
-<script src="../assets/site-meta.js?v=20261218d"></script>
+<script src="../assets/site-meta.js?v=20261218e"></script>
+<script src="../assets/ry-live-info.js?v=20261218e"></script>
 
 <script>
 function toggleFontPopup(){const p=document.getElementById('fontPopup');const q=document.getElementById('settingsPopup');if(q)q.style.display='none';if(p)p.style.display=p.style.display==='block'?'none':'block';}
