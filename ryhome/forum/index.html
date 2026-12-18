@@ -437,7 +437,7 @@ html.force-light .ry-titlebar{color:#0f172a!important;}
 html.force-light .brand-logo{filter:drop-shadow(0 2px 6px rgba(15,23,42,.16))!important;}
 
 </style>
-<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261218v">
+<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261219a">
 <style>
 @media(max-width:420px){
 }
@@ -698,8 +698,8 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 .ry-titlebar .ry-top-nav a{padding:6px 14px!important;font-size:13px!important;line-height:1.45!important;}
 @media(max-width:760px){.ry-titlebar .ry-top-nav a{padding:6px 4px!important;font-size:13px!important;line-height:1.45!important;}}
 </style>
-<link rel="stylesheet" href="../assets/ry-news-ticker.css?v=20261218v">
-<link rel="stylesheet" href="../assets/ry-transition.css?v=20261218v">
+<link rel="stylesheet" href="../assets/ry-news-ticker.css?v=20261219a">
+<link rel="stylesheet" href="../assets/ry-transition.css?v=20261219a">
 </head>
 <body class="page-forum">
 <header>
@@ -742,7 +742,8 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 <p class="site-meta" data-site-meta></p>
 
 </main>
-<script src="../assets/news-forum-data.js?v=20261218v"></script>
+<script src="../assets/news-forum-data.js?v=20261219a"></script>
+<script src="../assets/ry-flags.js?v=20261219a"></script>
 <script>
 const newsData = (window.RY_NEWS_DATA || []).slice();
 const forumData = (window.RY_FORUM_DATA || []).slice();
@@ -761,11 +762,15 @@ function slug(prefix,s){return prefix+'-'+s.replace(/[^가-힣a-zA-Z0-9]+/g,'-')
 function label(cat,map){return `${map[cat] || '🔹'} ${tocDisplayName(cat)}`}
 function cleanName(name){return String(name).replace(/[📈💹🪙]$/,'').split(' - ')[0].trim()}
 function safeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function displayName(name){
+function nameParts(name){
   const raw=String(name).trim();
-  const m=raw.match(/^(.*?)\s+-\s+(\(.*\)|.*)$/);
-  if(!m) return safeHtml(raw);
-  return safeHtml(m[1]) + '<span class="feature">' + safeHtml(m[2]) + '</span>';
+  const m=raw.match(/^(.*?)\s+-\s+(.+)$/);
+  if(!m) return {name:raw, feature:''};
+  return {name:m[1].trim(), feature:m[2].trim()};
+}
+function displayName(name){
+  const t=nameParts(name);
+  return safeHtml(t.name) + (t.feature ? '<span class="ry-tag ry-tag-purple">' + safeHtml(t.feature) + '</span>' : '');
 }
 function safeAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 function summaryText(name,url,cat){
@@ -777,7 +782,18 @@ function summaryText(name,url,cat){
   if(/cafe\.naver|dcinside|fmkorea|theqoo|clien|ppomppu|ruliweb/.test(url)) return `${n}: ${c} 관련 커뮤니티/포럼. 이용자층과 게시판 문화가 강하게 반영되는 링크.`;
   return `${n}: ${c} 분야 참고 링크. 공식 사이트 기준으로 운영 주체·발행 지역·전문 분야를 확인할 수 있음.`;
 }
-function linkHtml(item,cat){const [name,url]=item;return `<a class="site-link" data-text="${safeAttr((name+' '+url+' '+cat).toLowerCase())}" href="${safeAttr(url)}" target="_blank" rel="noopener noreferrer"><strong>${displayName(name)}</strong><span class="url">${url}</span></a>`}
+function linkHtml(item,cat){
+  const name=item[0], url=item[1], pUrl=item[2]||'', mUrl=item[3]||'';
+  const t=nameParts(name);
+  const dataText=safeAttr((name+' '+url+' '+cat).toLowerCase());
+  const purple=t.feature ? '<span class="ry-tag ry-tag-purple">' + safeHtml(t.feature) + '</span>' : '';
+  const pTag=pUrl ? '<a class="ry-tag ry-tag-brown ry-tag-p" href="' + safeAttr(pUrl) + '" target="_blank" rel="noopener noreferrer" title="PressReader에서 보기">P</a>' : '';
+  const mTag=mUrl ? '<a class="ry-tag ry-tag-brown ry-tag-m" href="' + safeAttr(mUrl) + '" target="_blank" rel="noopener noreferrer" title="모아진에서 보기">M</a>' : '';
+  if(pUrl||mUrl){
+    return '<span class="site-link site-link-split" data-text="' + dataText + '"><strong><a class="site-main" data-text="' + dataText + '" href="' + safeAttr(url) + '" target="_blank" rel="noopener noreferrer">' + safeHtml(t.name) + '</a></strong>' + purple + pTag + mTag + '<span class="url">' + url + '</span></span>';
+  }
+  return '<a class="site-link" data-text="' + dataText + '" href="' + safeAttr(url) + '" target="_blank" rel="noopener noreferrer"><strong>' + displayName(name) + '</strong><span class="url">' + url + '</span></a>';
+}
 function tocDisplayName(text){
   const original = String(text || '');
   return original
@@ -885,6 +901,7 @@ function closeAll(){
 }
 document.getElementById('q').addEventListener('input', filter);
 render();
+if(window.RY_FLAG_SWAP) window.RY_FLAG_SWAP(document.querySelector('main')); // v3.41: 국기 이모지 → SVG(Windows 2글자 코드 깨짐 방지)
 
 function revealShortcutTarget(target){
   if(!target) return;
@@ -1021,19 +1038,18 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
-<script src="../assets/site-meta.js?v=20261218v"></script>
-<script src="../assets/ry-flags.js?v=20261218v"></script>
-<script src="../assets/ry-live-info.js?v=20261218v"></script>
+<script src="../assets/site-meta.js?v=20261219a"></script>
+<script src="../assets/ry-live-info.js?v=20261219a"></script>
 
-<script src="../assets/ry-namu-controls.js?v=20261218v"></script>
-
+<script src="../assets/ry-namu-controls.js?v=20261219a"></script>
 
 
 
 
 
 
-<script src="../assets/ry-news-ticker.js?v=20261218v"></script>
+
+<script src="../assets/ry-news-ticker.js?v=20261219a"></script>
 
 </body>
 </html>
