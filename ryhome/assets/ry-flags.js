@@ -1,5 +1,5 @@
 /* ============================================================================
-   Home v3.41 — 국기 이모지 Windows SVG 렌더링 헬퍼 ("국기 DB화") — v3.41 홍콩(HK)·스위스(CH) 추가
+   Home v3.42 — 국기 이모지 Windows SVG 렌더링 헬퍼 ("국기 DB화") — v3.41 홍콩(HK)·스위스(CH), v3.42 이탈리아(IT) 추가
    ----------------------------------------------------------------------------
    Windows Chrome/Edge는 국기 이모지(🇺🇸 등)를 2글자 영문 코드(US 등)로 표시한다.
    이 헬퍼는 flag-icons(4x3) SVG를 문서에 한 번만 심볼 스프라이트로 정의한 뒤,
@@ -33,6 +33,7 @@
     EU: {name: '유럽연합', svg: '<defs><g id="ryf-eu-eu-d"><g id="ryf-eu-eu-b"><path id="ryf-eu-eu-a" d="m0-1-.3 1 .5.1z"/><use xlink:href="#ryf-eu-eu-a" transform="scale(-1 1)"/></g><g id="ryf-eu-eu-c"><use xlink:href="#ryf-eu-eu-b" transform="rotate(72)"/><use xlink:href="#ryf-eu-eu-b" transform="rotate(144)"/></g><use xlink:href="#ryf-eu-eu-c" transform="scale(-1 1)"/></g></defs><path fill="#039" d="M0 0h640v480H0z"/><g fill="#fc0" transform="translate(320 242.3)scale(23.7037)"><use xlink:href="#ryf-eu-eu-d" width="100%" height="100%" y="-6"/><use xlink:href="#ryf-eu-eu-d" width="100%" height="100%" y="6"/><g id="ryf-eu-eu-e"><use xlink:href="#ryf-eu-eu-d" width="100%" height="100%" x="-6"/><use xlink:href="#ryf-eu-eu-d" width="100%" height="100%" transform="rotate(-144 -2.3 -2.1)"/><use xlink:href="#ryf-eu-eu-d" width="100%" height="100%" transform="rotate(144 -2.1 -2.3)"/><use xlink:href="#ryf-eu-eu-d" width="100%" height="100%" transform="rotate(72 -4.7 -2)"/><use xlink:href="#ryf-eu-eu-d" width="100%" height="100%" transform="rotate(72 -5 .5)"/></g><use xlink:href="#ryf-eu-eu-e" width="100%" height="100%" transform="scale(-1 1)"/></g>'},
     HK: {name: '홍콩', svg: '<path fill="#EC1B2E" d="M0 0h640v480H0"/><path id="ryf-hk-hk-a" fill="#fff" d="M346.3 103.1C267 98 230.6 201.9 305.6 240.3c-26-22.4-20.6-55.3-10.1-72.4l1.9 1.1c-13.8 23.5-11.2 52.7 11.1 71-12.7-12.3-9.5-39 12.1-48.9s23.6-39.3 16.4-49.1q-14.7-25.6 9.3-38.9M307.9 164l-4.7 7.4-1.8-8.6-8.6-2.3 7.8-4.3-.6-8.9 6.5 6.1 8.3-3.3-3.7 8.1 5.6 6.8z"/><use xlink:href="#ryf-hk-hk-a" transform="rotate(72 312.5 243.5)"/><use xlink:href="#ryf-hk-hk-a" transform="rotate(144 312.5 243.5)"/><use xlink:href="#ryf-hk-hk-a" transform="rotate(216 312.5 243.5)"/><use xlink:href="#ryf-hk-hk-a" transform="rotate(288 312.5 243.5)"/>'},
     CH: {name: '스위스', svg: '<g fill-rule="evenodd" stroke-width="1pt"><path fill="red" d="M0 0h640v480H0z"/><g fill="#fff"><path d="M170 195h300v90H170z"/><path d="M275 90h90v300h-90z"/></g></g>'},
+    IT: {name: '이탈리아', svg: '<g fill-rule="evenodd" stroke-width="1pt"><path fill="#fff" d="M0 0h640v480H0z"/><path fill="#009246" d="M0 0h213.3v480H0z"/><path fill="#ce2b37" d="M426.7 0H640v480H426.7z"/></g>'},
   };
 
   var SPRITE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">';
