@@ -437,7 +437,7 @@ html.force-light .ry-titlebar{color:#0f172a!important;}
 html.force-light .brand-logo{filter:drop-shadow(0 2px 6px rgba(15,23,42,.16))!important;}
 
 </style>
-<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261219d">
+<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261219g">
 <style>
 @media(max-width:420px){
 }
@@ -698,8 +698,8 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 .ry-titlebar .ry-top-nav a{padding:6px 14px!important;font-size:13px!important;line-height:1.45!important;}
 @media(max-width:760px){.ry-titlebar .ry-top-nav a{padding:6px 4px!important;font-size:13px!important;line-height:1.45!important;}}
 </style>
-<link rel="stylesheet" href="../assets/ry-news-ticker.css?v=20261219d">
-<link rel="stylesheet" href="../assets/ry-transition.css?v=20261219d">
+<link rel="stylesheet" href="../assets/ry-news-ticker.css?v=20261219g">
+<link rel="stylesheet" href="../assets/ry-transition.css?v=20261219g">
 </head>
 <body class="page-news">
 <header>
@@ -737,8 +737,8 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 <p class="site-meta" data-site-meta></p>
 
 </main>
-<script src="../assets/news-forum-data.js?v=20261219d"></script>
-<script src="../assets/ry-flags.js?v=20261219d"></script>
+<script src="../assets/news-forum-data.js?v=20261219g"></script>
+<script src="../assets/ry-flags.js?v=20261219g"></script>
 <script>
 const newsData = (window.RY_NEWS_DATA || []).slice();
 const forumData = (window.RY_FORUM_DATA || []).slice();
@@ -778,6 +778,52 @@ function featureTags(feature){
     return '<span class="ry-tag ' + cls + '">' + safeHtml(x) + '</span>';
   }).join('');
 }
+function ryFallbackIcon(label, host){
+  var raw = String(label || '').replace(/^[^0-9A-Za-z가-힣]+/, '').trim();
+  var ch = raw ? raw.charAt(0) : String(host || '?').replace(/^www\./, '').charAt(0).toUpperCase();
+  if(ch === '&' || ch === '<' || ch === '>') ch = '•';
+  var key = String(host || ch), hue = 0;
+  for(var i = 0; i < key.length; i++){ hue = (hue * 31 + key.charCodeAt(i)) % 6; }
+  var pal = [['#dbeafe','#1d4ed8'],['#dcfce7','#15803d'],['#f3e8ff','#7c3aed'],['#fce7f3','#be185d'],['#fef3c7','#92400e'],['#e0f2fe','#0369a1']];
+  var c = pal[hue];
+  var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='" + c[0] + "'/><text x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='" + c[1] + "'>" + ch + "</text></svg>";
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+var RY_ICON_DIRECT = {
+  'cine21.com': 'https://www.cine21.com/favicon.ico',
+  'kidi.or.kr': 'https://www.kidi.or.kr/favicon.ico',
+  'hwgeneralins.com': 'https://www.hwgeneralins.com/images/common/favi.ico',
+  'monthlyphoto.com': 'https://monthlyphoto.com/favicon.svg',
+  'autotimes.co.kr': 'https://www.google.com/s2/favicons?sz=64&domain=autotimes.co.kr'
+};
+var RY_ICON_FALLBACK = ['artminhwa.com','busan.work.go.kr','e-voucher.kosaf.go.kr','ireview.kr','jobkorea.co.kr','korea-pass.kr','library.gijang.go.kr','month.foodbank.co.kr','school.busanedu.net','svoucher.kspo.or.kr','beautynury.com','brainmedia.co.kr','efine.go.kr','essayon.co.kr','foodzip.co.kr','kofst.or.kr','mnuri.kr','prok.org','sejongvoice.com','tokyopocketguide.com','topgolfm.kr','kelc.kr','mybop.co.kr','corearoadbike.com'];
+function faviconUrl(url, label){
+  try{
+    if(!/^https?:\/\//i.test(url)) return ryFallbackIcon(label, 'app');
+    const u = new URL(url);
+    const host = u.hostname.replace(/^www\./,'');
+    if(RY_ICON_DIRECT[host]) return RY_ICON_DIRECT[host];
+    if(RY_ICON_FALLBACK.indexOf(host) >= 0) return ryFallbackIcon(label, host);
+    if(host === 'blog.naver.com' || host.endsWith('.blog.naver.com')){
+      return 'https://blog.naver.com/favicon.ico';
+    }
+    if(host === 'naver.com' || host.endsWith('.naver.com')){
+      return 'https://www.naver.com/favicon.ico';
+    }
+    if(host === 'r-sanctum.pages.dev'){
+      return 'https://r-sanctum.pages.dev/assets/favicon.png';
+    }
+    if(host === 'soyoung-archive.pages.dev'){
+      return 'https://soyoung-archive.pages.dev/assets/favicon.png';
+    }
+    if(host === 'r-hub.pages.dev'){
+      return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23fff'%3Er%3C/text%3E%3C/svg%3E";
+    }
+    return `https://www.google.com/s2/favicons?sz=64&domain_url=${encodeURIComponent(u.href)}`;
+  }catch(e){
+    return '';
+  }
+}
 function displayName(name){
   const t=nameParts(name);
   return safeHtml(t.name) + (t.feature ? featureTags(t.feature) : '');
@@ -799,10 +845,12 @@ function linkHtml(item,cat){
   const purple=featureTags(t.feature);
   const pTag=pUrl ? '<a class="ry-tag ry-tag-brown ry-tag-p" href="' + safeAttr(pUrl) + '" target="_blank" rel="noopener noreferrer" title="PressReader에서 보기">P</a>' : '';
   const mTag=mUrl ? '<a class="ry-tag ry-tag-pink ry-tag-m" href="' + safeAttr(mUrl) + '" target="_blank" rel="noopener noreferrer" title="모아진에서 보기">M</a>' : '';
+  const icon=faviconUrl(url, name);
+  const img=icon ? '<img class="site-favicon" src="' + safeAttr(icon) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.classList.add(\'is-hidden\')">' : '';
   if(pUrl||mUrl){
-    return '<span class="site-link site-link-split" data-text="' + dataText + '"><strong><a class="site-main" data-text="' + dataText + '" href="' + safeAttr(url) + '" target="_blank" rel="noopener noreferrer">' + safeHtml(t.name) + '</a></strong>' + purple + pTag + mTag + '<span class="url">' + url + '</span></span>';
+    return '<span class="site-link site-link-split" data-text="' + dataText + '"><strong><a class="site-main" data-text="' + dataText + '" href="' + safeAttr(url) + '" target="_blank" rel="noopener noreferrer">' + img + safeHtml(t.name) + '</a></strong>' + purple + pTag + mTag + '<span class="url">' + url + '</span></span>';
   }
-  return '<a class="site-link" data-text="' + dataText + '" href="' + safeAttr(url) + '" target="_blank" rel="noopener noreferrer"><strong>' + displayName(name) + '</strong><span class="url">' + url + '</span></a>';
+  return '<a class="site-link" data-text="' + dataText + '" href="' + safeAttr(url) + '" target="_blank" rel="noopener noreferrer"><strong>' + img + displayName(name) + '</strong><span class="url">' + url + '</span></a>';
 }
 function tocDisplayName(text){
   const original = String(text || '');
@@ -1044,18 +1092,18 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
-<script src="../assets/site-meta.js?v=20261219d"></script>
-<script src="../assets/ry-live-info.js?v=20261219d"></script>
+<script src="../assets/site-meta.js?v=20261219g"></script>
+<script src="../assets/ry-live-info.js?v=20261219g"></script>
 
-<script src="../assets/ry-namu-controls.js?v=20261219d"></script>
-
-
+<script src="../assets/ry-namu-controls.js?v=20261219g"></script>
 
 
 
 
 
-<script src="../assets/ry-news-ticker.js?v=20261219d"></script>
+
+
+<script src="../assets/ry-news-ticker.js?v=20261219g"></script>
 
 </body>
 </html>

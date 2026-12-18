@@ -191,3 +191,7 @@ html.force-dark .ry-tag-pink{color:#fbcfe8!important;background:#5b1a3a!importan
 .site-link-split .site-main{color:#0f4aa2;font-weight:850;text-decoration:none;}
 .site-link-split .site-main:hover{text-decoration:underline;}
 html.force-light .site-link-split .site-main{color:#0f4aa2!important;}
+
+/* Home v3.45: 뉴스·포럼 링크 파비콘 — 홈과 같은 18px 라운드 아이콘 */
+.site-favicon{display:inline-block;width:16px;height:16px;margin-right:5px;object-fit:contain;border-radius:4px;background:#fff;box-shadow:0 0 0 1px rgba(15,23,42,.08);vertical-align:-3px;}
+.site-favicon.is-hidden{display:none;}
