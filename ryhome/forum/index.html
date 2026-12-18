@@ -437,7 +437,7 @@ html.force-light .ry-titlebar{color:#0f172a!important;}
 html.force-light .brand-logo{filter:drop-shadow(0 2px 6px rgba(15,23,42,.16))!important;}
 
 </style>
-<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261218s">
+<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261218t">
 <style>
 @media(max-width:420px){
 }
@@ -627,36 +627,36 @@ html.force-light body.page-forum .toc-title.toc-toggle .toc-toggle-icon{
   .ry-titlebar .ry-top-nav{width:100%;display:flex!important;flex-wrap:nowrap!important;gap:6px!important;padding:0!important;}
   .ry-titlebar .ry-top-nav a{flex:1 1 0!important;min-width:0!important;padding:9px 4px!important;font-size:clamp(12px,3.4vw,14px)!important;white-space:nowrap!important;letter-spacing:-.03em!important;}
 }
-.billboard{margin:0 0 16px;padding:14px 16px 12px;border-radius:16px;border:1px solid rgba(120,170,255,.30);background:linear-gradient(135deg,#08182f 0%,#0d2a4d 55%,#123a63 100%);color:#eaf3ff;box-shadow:0 10px 28px rgba(6,26,52,.26), inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;}
+.billboard{margin:0 0 16px;padding:14px 16px 12px;border-radius:16px;border:1px solid var(--line,#e5e7eb);background:rgba(255,255,255,.92);color:#172033;box-shadow:0 2px 12px rgba(16,24,40,.06);overflow:hidden;}
 .billboard-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
-.billboard-title{font-weight:900;font-size:15px;letter-spacing:-.02em;color:#ffffff;}
-.billboard-sub{font-size:11px;font-weight:750;color:#9fc4f0;}
+.billboard-title{font-weight:900;font-size:15px;letter-spacing:-.02em;color:#111827;}
+.billboard-sub{font-size:11px;font-weight:750;color:#667085;}
 .billboard-view{display:flex;align-items:center;gap:8px;min-height:30px;}
 .billboard-view.is-chips{flex-wrap:wrap;gap:8px;}
-.billboard-item{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;text-decoration:none;color:#f4f9ff;font-size:15px;font-weight:850;line-height:1.35;}
-.billboard-item:hover{text-decoration:underline;color:#fff;}
+.billboard-item{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;text-decoration:none;color:#172033;font-size:15px;font-weight:850;line-height:1.35;}
+.billboard-item:hover{text-decoration:underline;color:#0f4aa2;}
 .billboard-item .bb-emoji{flex:0 0 auto;font-size:17px;}
 .billboard-item .bb-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.billboard .billboard-arrow{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px!important;border:1px solid rgba(147,197,253,.32)!important;background:rgba(30,64,110,.55)!important;color:#dbeafe!important;font-size:15px!important;font-weight:900!important;padding:0!important;cursor:pointer;line-height:1!important;}
-.billboard .billboard-arrow:hover{background:rgba(49,90,140,.75)!important;}
+.billboard .billboard-arrow{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px!important;border:1px solid rgba(15,23,42,.14)!important;background:#ffffff!important;color:#1e3a8a!important;font-size:15px!important;font-weight:900!important;padding:0!important;cursor:pointer;line-height:1!important;box-shadow:0 1px 2px rgba(15,23,42,.05)!important;}
+.billboard .billboard-arrow:hover{background:#eef4ff!important;}
 .billboard-dots{display:flex;gap:5px;justify-content:center;margin-top:8px;flex-wrap:wrap;}
-.billboard .billboard-dot{width:7px;height:7px;border-radius:50%;border:0!important;background:rgba(191,219,254,.32)!important;padding:0!important;cursor:pointer;}
-.billboard .billboard-dot.is-active{background:#93c5fd!important;}
-.billboard-empty{color:#b9d3f2;font-size:13px;font-weight:750;}
-.bb-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(147,197,253,.3);background:rgba(30,64,110,.5);color:#eaf3ff;text-decoration:none;font-size:13px;font-weight:800;}
-.bb-chip:hover{background:rgba(49,90,140,.72);text-decoration:none;}
-.bb-chip small{font-weight:750;color:#9fc4f0;font-size:11px;}
+.billboard .billboard-dot{width:7px;height:7px;border-radius:50%;border:0!important;background:rgba(15,23,42,.18)!important;padding:0!important;cursor:pointer;}
+.billboard .billboard-dot.is-active{background:#2563eb!important;}
+.billboard-empty{color:#667085;font-size:13px;font-weight:750;}
+.bb-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(15,23,42,.10);background:#ffffff;color:#172033;text-decoration:none;font-size:13px;font-weight:800;}
+.bb-chip:hover{background:#eef4ff;text-decoration:none;}
+.bb-chip small{font-weight:750;color:#667085;font-size:11px;}
 @media(max-width:760px){.billboard{padding:12px 13px 10px;border-radius:14px;}.billboard-item{font-size:14px;}}
 
 /* ===== Home v3.26: 전광판 출처 링크·다중 키워드 묶음 + 타이틀부 실시간 정보(날짜·음력·지역·날씨) ===== */
-.billboard-sub a{color:#9fc4f0;text-decoration:underline;text-underline-offset:2px;font-weight:800;}
-.billboard-sub a:hover{color:#ffffff;}
+.billboard-sub a{color:#1e40af;text-decoration:underline;text-underline-offset:2px;font-weight:800;}
+.billboard-sub a:hover{color:#0b3a70;}
 .billboard-view.is-group{flex-wrap:nowrap;gap:8px;}
 .billboard-view.is-group .bb-group{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow:hidden;}
 .billboard-view.is-group .bb-group .bb-chip{flex:0 1 auto;min-width:0;max-width:100%;overflow:hidden;}
-.billboard-view.is-group .bb-chip-tag{flex:0 0 auto;color:#9fc4f0;font-size:11px;font-weight:800;}
+.billboard-view.is-group .bb-chip-tag{flex:0 0 auto;color:#667085;font-size:11px;font-weight:800;}
 .billboard-view.is-group .bb-chip-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.billboard-item .bb-tag{flex:0 0 auto;padding:2px 8px;border-radius:999px;border:1px solid rgba(147,197,253,.3);background:rgba(30,64,110,.5);color:#9fc4f0;font-size:11px;font-weight:800;white-space:nowrap;}
+.billboard-item .bb-tag{flex:0 0 auto;padding:2px 8px;border-radius:999px;border:1px solid rgba(15,23,42,.10);background:#eef4ff;color:#1e40af;font-size:11px;font-weight:800;white-space:nowrap;}
 /* v3.36: 상단 날짜·위치·날씨 한 줄 통합 + 전광판 아래 독립 경제지표 박스 */
 .ry-titlebar .ry-live-info{flex:1 1 320px;min-width:0;margin:0 8px;padding:6px 14px;border-radius:14px;border:1px solid rgba(147,197,253,.22);background:rgba(255,255,255,.09);color:#eaf3ff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:750;line-height:1.45;letter-spacing:-.01em;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
 .ry-titlebar .ry-live-row{max-width:100%;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 9px;}
@@ -693,14 +693,19 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 .ry-finance-box .ry-live-finance .fin-msg{font-weight:750;color:#64748b;}
 @media(max-width:760px){.ry-finance-box{padding:11px 13px 12px;border-radius:14px;}.ry-finance-list{gap:5px;}.ry-finance-box .fin-chip{padding:3px 7px;font-size:11px;}.ry-finance-box .fin-chip .fin-chg{font-size:10px;}}
 </style>
-<link rel="stylesheet" href="../assets/ry-news-ticker.css?v=20261218s">
-<link rel="stylesheet" href="../assets/ry-transition.css?v=20261218s">
+<style id="ry-v338-nav-tab">
+/* v3.38: 상단 탭(홈/뉴스/포럼) 폰트·버블 높이를 옆 실시간 날짜·위치·날씨 라인과 동일하게 맞춤 (13px · line-height 1.45 · padding 6px 14px → 32.85px) */
+.ry-titlebar .ry-top-nav a{padding:6px 14px!important;font-size:13px!important;line-height:1.45!important;}
+@media(max-width:760px){.ry-titlebar .ry-top-nav a{padding:6px 4px!important;font-size:13px!important;line-height:1.45!important;}}
+</style>
+<link rel="stylesheet" href="../assets/ry-news-ticker.css?v=20261218t">
+<link rel="stylesheet" href="../assets/ry-transition.css?v=20261218t">
 </head>
 <body class="page-forum">
 <header>
   <div class="header-inner ry-titlebar">
     <div class="brand-block"><nav class="ry-top-nav" aria-label="홈777 페이지 이동">
-      <a href="../index.html">허브</a>
+      <a href="../index.html">홈</a>
       <a href="../news/index.html">뉴스</a>
       <a class="is-active" aria-current="page" href="../forum/index.html">포럼</a>
     </nav></div>
@@ -737,7 +742,7 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 <p class="site-meta" data-site-meta></p>
 
 </main>
-<script src="../assets/news-forum-data.js?v=20261218s"></script>
+<script src="../assets/news-forum-data.js?v=20261218t"></script>
 <script>
 const newsData = (window.RY_NEWS_DATA || []).slice();
 const forumData = (window.RY_FORUM_DATA || []).slice();
@@ -1016,8 +1021,8 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
-<script src="../assets/site-meta.js?v=20261218s"></script>
-<script src="../assets/ry-live-info.js?v=20261218s"></script>
+<script src="../assets/site-meta.js?v=20261218t"></script>
+<script src="../assets/ry-live-info.js?v=20261218t"></script>
 
 <script src="../assets/ry-namu-controls.js?v=20261214a"></script>
 
@@ -1027,7 +1032,7 @@ function scrollToTop() {
 
 
 
-<script src="../assets/ry-news-ticker.js?v=20261218s"></script>
+<script src="../assets/ry-news-ticker.js?v=20261218t"></script>
 
 </body>
 </html>

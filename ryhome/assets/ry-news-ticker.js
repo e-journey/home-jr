@@ -1,6 +1,6 @@
-/* Home v3.37: 허브·뉴스·포럼 공통 3줄 뉴스 전광판
+/* Home v3.38: 홈·뉴스·포럼 공통 3줄 뉴스 전광판 (밝은 낮모드 톤)
    - Google 뉴스 국제(WORLD)·경제(BUSINESS)·기술(TECHNOLOGY) RSS를 번갈아 섞어 중복 제거
-   - 한 화면에 헤드라인 3개를 3줄로 동시에 표시, 10초(기존 6초의 약 1.7배)마다 다음 3건으로 전환
+   - 한 화면에 헤드라인 3개를 3줄로 동시에 표시, 5초(기존 10초의 2배 속도)마다 다음 3건으로 전환
    - 좌우 버튼·하단 점 클릭 시 즉시 이동하며 자동 전환 타이머를 다시 시작 */
 (function(){
   var view = document.getElementById('billboardView');
@@ -43,7 +43,7 @@
       .catch(function(){ return []; });
   }
 
-  var PER_PAGE = 3, ROTATE_MS = 10000;
+  var PER_PAGE = 3, ROTATE_MS = 5000;
   var items = [], pages = [], idx = 0, timer = null, dots = null;
 
   function buildPages(){

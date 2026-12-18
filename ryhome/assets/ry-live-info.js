@@ -1,6 +1,6 @@
-/* Home v3.37: 상단 타이틀부 실시간 정보 (한 줄 통합) + 전광판 아래 독립 경제지표 박스 —
+/* Home v3.38: 상단 타이틀부 실시간 정보 (한 줄 통합) + 전광판 아래 독립 경제지표 박스 —
    1) 상단 한 줄(헤더): 오늘 날짜(양력·음력·공휴일·절기) | 접속지역(위치 권한/GPS·IP·기본 부산 기장군) | 날씨·기온(🌡️)·풍속·미세먼지
-   2) 전광판 아래 별도 박스(#ryLiveFinanceBox > #ryLiveFinance): 주요 지수(S&P 500·나스닥·코스피·코스닥, 정수 + 상승 빨강·하락 파랑),
+   2) 전광판 아래 별도 박스(#ryLiveFinanceBox > #ryLiveFinance): 맨 앞 VIX(변동성지수, 소수 2자리) + 주요 지수(S&P 500·나스닥·코스피·코스닥, 정수 + 상승 빨강·하락 파랑),
       환율(🇺🇸·🇯🇵·🇨🇳·🇪🇺 국기 + 정수 + 원 + 등락률·색상), 금 1돈(3.75g) 원화 환산(정수), 필라델피아 반도체지수(SOX), WTI 원유
       — v3.33: 각 칩을 네이버 금융 해당 상세 페이지 링크(새 탭)로 렌더링
       — v3.34: 금 이모지 🪙→🟨, 금 옆에 반도체(SOX) 지표 추가, 날짜 클릭→month2k.com, 날씨 클릭→weather.naver.com,
@@ -8,7 +8,9 @@
       — v3.35: 일출·일몰 표시 제거, 환율 4종 전일 대비 등락률 + 값 색상, 금 🟨→'금 1돈', 반도체 옆 WTI 원유 칩 추가,
               좌우 스와이프를 손가락 따라가기 → 슬라이드 아웃 → 다음 페이지 슬라이드 인(부드러운 전환)으로 개선
       — v3.36: 상단 날짜·위치·날씨를 한 줄(📅 … | 📍 … | ⛅ …)로 통합, 경제지표 11개 칩은 상단 헤더에서 빼
-              전광판 카드 바로 아래 독립 박스(.ry-finance-box / #ryLiveFinanceBox)로 분리(표시 형식·등락 색상·링크·호버 유지) */
+              전광판 카드 바로 아래 독립 박스(.ry-finance-box / #ryLiveFinanceBox)로 분리(표시 형식·등락 색상·링크·호버 유지)
+      — v3.38: 경제지표 줄 맨 앞에 VIX 추가(TradingView TVC:VIX 실시간, 값·등락률 상승 빨강·하락 파랑,
+              클릭 시 네이버 증권 VIX 변동성지수 상세 stock.naver.com/worldstock/index/.VIX/price 새 탭) */
 (function(){
   /* v3.37: 3개 페이지 공통 좌우 스와이프 내비게이션 (범위 고정 + 교차 문서 슬라이드) */
   initSwipeNav();
@@ -418,6 +420,8 @@
     /* v3.33: 각 칩 클릭 시 네이버 금융 해당 상세 페이지(새 탭)로 이동 */
     var NAVER_FIN = 'https://finance.naver.com';
     var FIN_ROWS = [
+      /* v3.38: 맨 앞에 VIX 실시간 변동성지수 — TradingView TVC:VIX, 클릭 시 네이버 증권 VIX 상세 */
+      {key:'vix', name:'VIX', digits:2, chg:true, valChg:true, title:'CBOE 변동성지수(VIX)', url:'https://stock.naver.com/worldstock/index/.VIX/price'},
       {key:'spx', name:'S&P 500', digits:0, chg:true, valChg:true, title:'미국 S&P 500 지수', url:NAVER_FIN + '/world/sise.naver?symbol=SPI@SPX'},
       {key:'ixic', name:'나스닥', digits:0, chg:true, valChg:true, title:'미국 나스닥 종합지수', url:NAVER_FIN + '/world/sise.naver?symbol=NAS@IXIC'},
       {key:'kospi', name:'코스피', digits:0, chg:true, valChg:true, title:'한국 코스피 지수', url:NAVER_FIN + '/sise/sise_index.naver?code=KOSPI'},
@@ -495,7 +499,7 @@
 
     function loadTvQuotes(retry){
       var body = JSON.stringify({
-        symbols:{tickers:['SP:SPX','NASDAQ:IXIC','KRX:KOSPI','KRX:KOSDAQ','TVC:GOLD','NASDAQ:SOX',
+        symbols:{tickers:['TVC:VIX','SP:SPX','NASDAQ:IXIC','KRX:KOSPI','KRX:KOSDAQ','TVC:GOLD','NASDAQ:SOX',
           'FX_IDC:USDKRW','FX_IDC:JPYKRW','FX_IDC:CNYKRW','FX_IDC:EURKRW','TVC:USOIL'], query:{types:[]}},
         columns:['close','change']
       });
@@ -582,6 +586,8 @@
       }).catch(function(){});
 
       loadTvQuotes(true).then(function(map){
+        /* v3.38: VIX 실시간 */
+        if(map['TVC:VIX'] && isFinite(map['TVC:VIX'].v)) FIN.vix = {v: map['TVC:VIX'].v, chg: map['TVC:VIX'].chg};
         if(map['SP:SPX'] && isFinite(map['SP:SPX'].v)) FIN.spx = map['SP:SPX'];
         if(map['NASDAQ:IXIC'] && isFinite(map['NASDAQ:IXIC'].v)) FIN.ixic = map['NASDAQ:IXIC'];
         if(map['KRX:KOSPI'] && isFinite(map['KRX:KOSPI'].v)) FIN.kospi = map['KRX:KOSPI'];
