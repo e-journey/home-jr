@@ -1,9 +1,14 @@
-/* Home v3.33: 상단 타이틀부 실시간 정보 (3줄) —
+/* Home v3.34: 상단 타이틀부 실시간 정보 (3줄) —
    1) 오늘 날짜(양력·음력·공휴일·절기) · 접속지역(위치 권한/GPS·IP·기본 부산 기장군)
    2) 날씨·기온(🌡️)·풍속·미세먼지·일출/일몰
-   3) 주요 지수(S&P 500·나스닥·코스피·코스닥, 정수 + 상승 빨강·하락 파랑), 환율(🇺🇸·🇯🇵·🇨🇳·🇪🇺 국기 + 정수 + 원), 금 1돈(3.75g) 원화 환산(정수)
-      — v3.33: 각 칩을 네이버 금융 해당 상세 페이지 링크(새 탭)로 렌더링 */
+   3) 주요 지수(S&P 500·나스닥·코스피·코스닥, 정수 + 상승 빨강·하락 파랑), 환율(🇺🇸·🇯🇵·🇨🇳·🇪🇺 국기 + 정수 + 원), 금 1돈(3.75g) 원화 환산(정수), 필라델피아 반도체지수(SOX)
+      — v3.33: 각 칩을 네이버 금융 해당 상세 페이지 링크(새 탭)로 렌더링
+      — v3.34: 금 이모지 🪙→🟨, 금 옆에 반도체(SOX) 지표 추가, 날짜 클릭→month2k.com, 날씨 클릭→weather.naver.com,
+              화면 좌우 스와이프로 허브→뉴스→포럼→허브 순환 */
 (function(){
+  /* v3.34: 3개 페이지 공통 좌우 스와이프 내비게이션 (DOM 준비와 무관하게 먼저 등록) */
+  initSwipeNav();
+
   var dateEl = document.getElementById('ryLiveDate');
   var locEl = document.getElementById('ryLiveRegion');
   var envEl = document.getElementById('ryLiveEnv');
@@ -69,7 +74,8 @@
     return '';
   }
 
-  /* 1) 오늘 날짜: 양력(요일) · 음력 · 공휴일/절기 */
+  /* 1) 오늘 날짜: 양력(요일) · 음력 · 공휴일/절기 — v3.34: 클릭하면 month2k.com(만년달력) 새 탭 */
+  var DATE_LINK = 'https://www.month2k.com/';
   function renderDate(){
     if(!dateEl) return;
     var d = new Date();
@@ -82,7 +88,7 @@
     if(HOLIDAYS[key]) special.push(HOLIDAYS[key]);
     if(TERMS[key]) special.push(TERMS[key]);
     if(special.length) line += ' · ' + special.join('·');
-    dateEl.textContent = '📅 ' + line;
+    dateEl.innerHTML = '<a class="ry-live-link" href="' + DATE_LINK + '" target="_blank" rel="noopener noreferrer" title="눌러서 month2k 만년달력 열기">📅 ' + esc(line) + '</a>';
   }
   renderDate();
   /* 날짜가 바뀌면 갱신 */
@@ -208,8 +214,9 @@
       if(state.wind) wp.push(esc(state.wind));
       if(state.dust) wp.push(esc(state.dust));
       if(state.sun) wp.push(esc(state.sun));
-      if(wp.length) envEl.innerHTML = wp.join(' · ');
-      else envEl.innerHTML = state.failed ? '날씨 정보 없음' : '⛅ 날씨 확인 중…';
+      /* v3.34: 날씨 부분 클릭 → 네이버 날씨(새 탭) */
+      var wtext = wp.length ? wp.join(' · ') : (state.failed ? '날씨 정보 없음' : '⛅ 날씨 확인 중…');
+      envEl.innerHTML = '<a class="ry-live-link ry-live-weather" href="https://weather.naver.com/" target="_blank" rel="noopener noreferrer" title="눌러서 네이버 날씨 열기">' + wtext + '</a>';
 
       var tips = [];
       if(state.pm10 != null) tips.push('PM10 ' + Math.round(state.pm10) + '㎍/㎥');
@@ -421,7 +428,9 @@
       {key:'jpy100', name:'🇯🇵', digits:0, suffix:'원', title:'엔(JPY) 원화 환율 — 100엔당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_JPYKRW'},
       {key:'cny', name:'🇨🇳', digits:0, suffix:'원', title:'위안(CNY) 원화 환율 — 1위안당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_CNYKRW'},
       {key:'eur', name:'🇪🇺', digits:0, suffix:'원', title:'유로(EUR) 원화 환율 — 1유로당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_EURKRW'},
-      {key:'gold', name:'🪙 1돈', digits:0, suffix:'원', chg:true, title:'국제 금 시세 기반 1돈(3.75g) 원화 환산', url:NAVER_FIN + '/marketindex/goldDetail.naver'}
+      {key:'gold', name:'🟨 1돈', digits:0, suffix:'원', chg:true, title:'국제 금 시세 기반 1돈(3.75g) 원화 환산', url:NAVER_FIN + '/marketindex/goldDetail.naver'},
+      /* v3.34: 금 옆에 반도체 지표 — 미국 필라델피아 반도체지수(SOX) */
+      {key:'sox', name:'반도체', digits:0, chg:true, valChg:true, title:'미국 필라델피아 반도체지수(SOX)', url:NAVER_FIN + '/world/sise.naver?symbol=NAS@SOX'}
     ];
 
     /* 금 1돈 환산: (국제시세 USD/트로이온스 ÷ 31.1034768g) × 3.75g × USD/KRW */
@@ -485,7 +494,7 @@
 
     function loadTvQuotes(retry){
       var body = JSON.stringify({
-        symbols:{tickers:['SP:SPX','NASDAQ:IXIC','KRX:KOSPI','KRX:KOSDAQ','TVC:GOLD'], query:{types:[]}},
+        symbols:{tickers:['SP:SPX','NASDAQ:IXIC','KRX:KOSPI','KRX:KOSDAQ','TVC:GOLD','NASDAQ:SOX'], query:{types:[]}},
         columns:['close','change']
       });
       return fetchJson('https://scanner.tradingview.com/global/scan', 8000, {
@@ -562,6 +571,7 @@
         if(map['NASDAQ:IXIC'] && isFinite(map['NASDAQ:IXIC'].v)) FIN.ixic = map['NASDAQ:IXIC'];
         if(map['KRX:KOSPI'] && isFinite(map['KRX:KOSPI'].v)) FIN.kospi = map['KRX:KOSPI'];
         if(map['KRX:KOSDAQ'] && isFinite(map['KRX:KOSDAQ'].v)) FIN.kosdaq = map['KRX:KOSDAQ'];
+        if(map['NASDAQ:SOX'] && isFinite(map['NASDAQ:SOX'].v)) FIN.sox = map['NASDAQ:SOX'];
         if(map['TVC:GOLD'] && isFinite(map['TVC:GOLD'].v)){
           tvGold = map['TVC:GOLD'];
           if(goldUsd){
@@ -587,5 +597,74 @@
 
     /* 지수·환율·금값 5분마다 갱신 */
     setInterval(refreshFinance, 5 * 60 * 1000);
+  }
+
+  /* =========================================================
+     v3.34: 화면 좌우 스와이프 페이지 순환 (허브 ↔ 뉴스 ↔ 포럼 반복)
+     - 왼쪽으로 쓸기(다음): 허브 → 뉴스 → 포럼 → 허브
+     - 오른쪽으로 쓸기(이전): 허브 → 포럼 → 뉴스 → 허브
+     - 오작동 방지: 수평 이동 80px 이상 + |dx| > |dy| * 1.8,
+       입력창·편집 가능 요소·가로 스크롤 영역·data-no-swipe 안에서는 발동 안 함
+     ========================================================= */
+  function initSwipeNav(){
+    try{
+      /* 터치 이벤트는 터치 기기에서만 발생하므로 핸들러는 항상 등록(데스크톱·마우스 영향 없음) */
+      var ORDER = ['/', '/news/', '/forum/'];
+      function norm(p){
+        var s = String(p || '/').replace(/index\.html?$/i, '');
+        if(s.charAt(0) !== '/') s = '/' + s;
+        if(s.charAt(s.length - 1) !== '/') s += '/';
+        return s;
+      }
+      var cur = norm(location.pathname), idx = -1;
+      for(var i = 0; i < ORDER.length; i++){ if(ORDER[i] === cur){ idx = i; break; } }
+      if(idx < 0) return; /* 홈777의 허브·뉴스·포럼에서만 동작 */
+
+      var MIN_DX = 80, RATIO = 1.8;
+      var startX = 0, startY = 0, tracking = false, navigated = false;
+
+      function ignored(el){
+        while(el && el !== document.body && el !== document.documentElement){
+          var tag = (el.tagName || '').toLowerCase();
+          if(tag === 'input' || tag === 'textarea' || tag === 'select') return true;
+          if(el.isContentEditable) return true;
+          if(el.getAttribute && el.getAttribute('data-no-swipe') != null) return true;
+          try{
+            var ox = window.getComputedStyle(el).overflowX;
+            if((ox === 'auto' || ox === 'scroll') && (el.scrollWidth - el.clientWidth > 8)) return true;
+          }catch(e){}
+          el = el.parentElement;
+        }
+        return false;
+      }
+
+      function go(step){
+        if(navigated) return;
+        navigated = true;
+        location.href = ORDER[(idx + step + ORDER.length) % ORDER.length];
+      }
+
+      document.addEventListener('touchstart', function(e){
+        navigated = false;
+        if(!e.touches || e.touches.length !== 1 || e.defaultPrevented){ tracking = false; return; }
+        if(ignored(e.target)){ tracking = false; return; }
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, {passive:true});
+
+      document.addEventListener('touchcancel', function(){ tracking = false; }, {passive:true});
+
+      document.addEventListener('touchend', function(e){
+        if(!tracking) return;
+        tracking = false;
+        var t = (e.changedTouches && e.changedTouches[0]) || null;
+        if(!t) return;
+        var dx = t.clientX - startX, dy = t.clientY - startY;
+        var adx = Math.abs(dx), ady = Math.abs(dy);
+        if(adx < MIN_DX || adx <= ady * RATIO) return;
+        go(dx < 0 ? 1 : -1);
+      }, {passive:true});
+    }catch(e){}
   }
 })();

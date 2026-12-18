@@ -419,7 +419,7 @@ html.force-light .ry-titlebar{color:#0f172a!important;}
 html.force-light .brand-logo{filter:drop-shadow(0 2px 6px rgba(15,23,42,.16))!important;}
 
 </style>
-<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261218n">
+<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261218o">
 <style>
 @media(max-width:420px){
 }
@@ -667,6 +667,11 @@ html.force-light .ry-titlebar .ry-live-date #ryLiveRegion{color:#334155;}
 .ry-titlebar a.fin-chip:active{background:rgba(37,99,235,.16);border-color:rgba(37,99,235,.52);}
 .ry-titlebar .ry-live-finance.is-clickable{cursor:pointer;}
 .ry-titlebar .ry-live-finance .fin-msg{font-weight:750;color:#64748b;}
+/* v3.34: 날짜→month2k 만년달력, 날씨→네이버 날씨 새 탭 링크 (밑줄 없이, 글자색은 기존 유지) */
+.ry-titlebar a.ry-live-link{color:inherit;text-decoration:none;cursor:pointer;border-radius:6px;-webkit-tap-highlight-color:rgba(37,99,235,.15);transition:background-color .15s ease,box-shadow .15s ease;}
+.ry-titlebar .ry-live-date a.ry-live-link:hover,.ry-titlebar .ry-live-date a.ry-live-link:focus-visible{background:rgba(147,197,253,.20);box-shadow:0 0 0 2px rgba(147,197,253,.20);}
+.ry-titlebar .ry-live-env a.ry-live-link:hover,.ry-titlebar .ry-live-env a.ry-live-link:focus-visible{text-decoration:underline;text-underline-offset:2px;}
+html.force-light .ry-titlebar .ry-live-date a.ry-live-link:hover,html.force-light .ry-titlebar .ry-live-date a.ry-live-link:focus-visible{background:rgba(37,99,235,.10);box-shadow:0 0 0 2px rgba(37,99,235,.10);}
 @media(max-width:760px){.ry-titlebar .ry-live-finance{gap:3px 4px;}.ry-titlebar .fin-chip{padding:2px 6px;}}
 </style>
 </head>
@@ -698,7 +703,7 @@ html.force-light .ry-titlebar .ry-live-date #ryLiveRegion{color:#334155;}
 <p class="site-meta" data-site-meta></p>
 
 </main>
-<script src="../assets/news-forum-data.js?v=20261218n"></script>
+<script src="../assets/news-forum-data.js?v=20261218o"></script>
 <script>
 const newsData = (window.RY_NEWS_DATA || []).slice();
 const forumData = (window.RY_FORUM_DATA || []).slice();
@@ -977,8 +982,8 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
-<script src="../assets/site-meta.js?v=20261218n"></script>
-<script src="../assets/ry-live-info.js?v=20261218n"></script>
+<script src="../assets/site-meta.js?v=20261218o"></script>
+<script src="../assets/ry-live-info.js?v=20261218o"></script>
 
 <script src="../assets/ry-namu-controls.js?v=20261214a"></script>
 
