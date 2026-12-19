@@ -196,11 +196,12 @@ html.force-light .site-link-split .site-main{color:#0f4aa2!important;}
 .site-favicon{display:inline-block;width:16px;height:16px;margin-right:5px;object-fit:contain;border-radius:4px;background:#fff;box-shadow:0 0 0 1px rgba(15,23,42,.08);vertical-align:-3px;}
 .site-favicon.is-hidden{display:none;}
 
-/* Home v3.48: 경제지표 간단히/펼치기 토글 — 기본 간단히(코스피까지), 펼치기 시 나머지 지표·미 국채 표시 */
+/* Home v3.48: 경제지표 간단히/펼치기 토글 — 기본 간단히(2줄), 펼치기 시 나머지 지표·미 국채 표시 */
 .ry-finance-box .ry-finance-head{align-items:center;}
-.ry-finance-box .ry-finance-toggle{display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:3px 11px!important;border-radius:999px!important;border:1px solid rgba(37,99,235,.28)!important;background:#eef4ff!important;color:#1e40af!important;font-size:11px!important;font-weight:850!important;line-height:1.35!important;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(15,23,42,.04)!important;-webkit-tap-highlight-color:rgba(37,99,235,.15);}
-.ry-finance-box .ry-finance-toggle:hover,.ry-finance-box .ry-finance-toggle:focus-visible{background:#dbeafe!important;border-color:rgba(37,99,235,.45)!important;}
-.ry-finance-box .ry-finance-toggle:active{background:#c7ddfd!important;}
+/* Home v3.54: 상단 제목줄·버튼 제거 → 경제지표 마지막 항목 오른쪽 인라인 끝자리에 카테고리 화살표 크기의 작은 글씨 '간단히 ▼'(펼침 시 '접기 ▲') */
+.ry-finance-box .ry-finance-toggle{display:inline-flex;align-items:center;gap:2px;margin:0 0 0 1px;padding:1px 4px!important;border:0!important;border-radius:6px!important;background:transparent!important;background-color:transparent!important;color:#64748b!important;font-size:11px!important;font-weight:750!important;line-height:1.25!important;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;box-shadow:none!important;-webkit-tap-highlight-color:rgba(37,99,235,.15);}
+.ry-finance-box .ry-finance-toggle:hover,.ry-finance-box .ry-finance-toggle:focus-visible{background:rgba(37,99,235,.08)!important;background-color:rgba(37,99,235,.08)!important;color:#1e40af!important;}
+.ry-finance-box .ry-finance-toggle:active{background:rgba(37,99,235,.14)!important;background-color:rgba(37,99,235,.14)!important;}
 /* Home v3.50: 간단히(2줄) 자동 맞춤 — JS가 14개 칩의 줄 위치를 측정해 3번째 줄부터 .fin-fit-hidden 부여 */
 .ry-finance-box:not(.is-expanded) .fin-chip.fin-fit-hidden{display:none!important;}
 .ry-finance-box.is-expanded .fin-chip.fin-extra{display:inline-flex!important;}
