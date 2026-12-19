@@ -37,3 +37,4 @@ Home v3.13: 기본홈/뉴스/포럼 통합 사이트. 나무위키식 목차/맨
 
 2026-12-19 (v3.51): 가족 홈피 R-Hub 링크 파비콘을 r-hub 새 블루 심볼(선명한 블루 세로 둥근 배경 + 흰색 블루투스/룬)로 교체 — assets/favicons/sites/r-hub.pages.dev.svg 및 index.html 인라인 폴백 갱신·캐시버스터 ?v=20261219n, site-meta v3.51, 캐시버스터 20261219n.
 2026-12-19 (v3.52): 가족 홈피 R-Hub 링크 파비콘을 r-hub 새 블루 `r.` 로고(둥근 정사각 블루 그라데이션 #0A84FF→#0066FF + 흰색 굵은 r. · viewBox 0 0 48 48 · 블루투스 룬 제거)로 교체 — assets/favicons/sites/r-hub.pages.dev.svg 및 index.html 인라인 폴백 갱신·ry-favicons.js 맵 캐시버스터 ?v=20261219n, site-meta v3.52, 캐시버스터 20261219n.
+2026-12-19 (v3.53): 가족 홈피 R-Hub 링크 파비콘을 r-hub 새 대문자 `R.` 로고(둥근 정사각 블루 그라데이션 #0A84FF→#0066FF + 흰색 굵은 대문자 R + 점 · Pretendard ExtraBold 글리프 외곽선 · viewBox 0 0 48 48)로 교체 — assets/favicons/sites/r-hub.pages.dev.svg 및 index.html 인라인 폴백 갱신·ry-favicons.js 맵 캐시버스터 ?v=20261219o, site-meta v3.53, 캐시버스터 20261219o.

@@ -1,1 +1,13 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><defs><linearGradient id='rhubBlue' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#0A84FF'/><stop offset='1' stop-color='#0066FF'/></linearGradient></defs><rect width='48' height='48' rx='14' fill='url(#rhubBlue)'/><g transform='translate(-1.2 -1.2)'><g fill='none' stroke='#fff' stroke-width='6.8' stroke-linecap='round' stroke-linejoin='round'><path d='M15 34.5V16'/><path d='M15 22.5C15 17.8 18.3 15.6 22.8 15.6C25.2 15.6 27.2 16.1 28.8 17.1'/></g><circle cx='35.2' cy='32' r='3.7' fill='#fff'/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="R-hub">
+  <defs>
+    <linearGradient id="rhubBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A84FF"/>
+      <stop offset="1" stop-color="#0066FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="14" fill="url(#rhubBlue)"/>
+  <g fill="#fff">
+    <path transform="translate(6.753 36.963) scale(0.018155 -0.018155)" d="M110 0H450V498H640L906 0H1280L978 554C1137 626 1228 769 1228 968C1228 1264 1028 1448 702 1448H110ZM450 770V1172H630C790 1172 876 1104 876 968C876 832 790 770 630 770Z"/>
+    <path transform="translate(30.536 36.963) scale(0.018155 -0.018155)" d="M298 -20C394 -20 478 60 480 162C478 260 394 340 298 340C198 340 116 260 118 162C116 60 198 -20 298 -20Z"/>
+  </g>
+</svg>
