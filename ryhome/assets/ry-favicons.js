@@ -306,7 +306,7 @@ window.RY_FAVICON_MAP = {
   "pw.org": "pw.org.png",
   "quasarzone.com": "quasarzone.com.png",
   "quora.com": "quora.com.png",
-  "r-hub.pages.dev": "r-hub.pages.dev.svg?v=20261219m",
+  "r-hub.pages.dev": "r-hub.pages.dev.svg?v=20261219n",
   "r-sanctum.pages.dev": "r-sanctum.pages.dev.png",
   "rakuten.co.jp": "rakuten.co.jp.png",
   "readersnews.com": "readersnews.com.png",
