@@ -437,7 +437,7 @@ html.force-light .ry-titlebar{color:#0f172a!important;}
 html.force-light .brand-logo{filter:drop-shadow(0 2px 6px rgba(15,23,42,.16))!important;}
 
 </style>
-<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261219p">
+<link rel="stylesheet" href="../assets/ry-namu-controls.css?v=20261219q">
 <style>
 @media(max-width:420px){
 }
@@ -671,7 +671,7 @@ html.force-light .ry-titlebar .ry-live-env{color:#334155;}
 html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 @media(max-width:760px){.ry-titlebar .ry-live-info{order:3;flex:1 1 100%;width:100%;margin:0;padding:6px 10px;font-size:11px;}.ry-titlebar .ry-live-date{font-size:12px;}.ry-titlebar .ry-live-row{gap:1px 8px;}.ry-titlebar .ry-live-sep{display:none;}.ry-titlebar .ry-live-env{flex:1 1 100%;white-space:normal;}}
 /* v3.36: 전광판 아래 독립 경제지표 박스 (11개 칩) */
-.ry-finance-box{margin:0 0 16px;padding:12px 16px 13px;border-radius:16px;border:1px solid var(--line,#e5e7eb);background:rgba(255,255,255,.92);box-shadow:0 2px 12px rgba(16,24,40,.06);}
+.ry-finance-box{margin:0 0 2px;padding:12px 16px 13px;border-radius:16px;border:1px solid var(--line,#e5e7eb);background:rgba(255,255,255,.92);box-shadow:0 2px 12px rgba(16,24,40,.06);}
 .ry-finance-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
 .ry-finance-title{font-weight:900;font-size:14px;letter-spacing:-.02em;color:#111827;}
 .ry-finance-sub{font-size:11px;font-weight:750;color:#667085;}
@@ -698,8 +698,8 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 .ry-titlebar .ry-top-nav a{padding:6px 14px!important;font-size:13px!important;line-height:1.45!important;}
 @media(max-width:760px){.ry-titlebar .ry-top-nav a{padding:6px 4px!important;font-size:13px!important;line-height:1.45!important;}}
 </style>
-<link rel="stylesheet" href="../assets/ry-news-ticker.css?v=20261219p">
-<link rel="stylesheet" href="../assets/ry-transition.css?v=20261219p">
+<link rel="stylesheet" href="../assets/ry-news-ticker.css?v=20261219q">
+<link rel="stylesheet" href="../assets/ry-transition.css?v=20261219q">
 </head>
 <body class="page-forum">
 <header>
@@ -728,8 +728,9 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
   <div class="billboard-view is-news" id="billboardView" aria-live="off"></div>
 </section>
 <section id="ryLiveFinanceBox" class="ry-finance-box" aria-label="경제지표">
-  <div class="ry-finance-list ry-live-finance" id="ryLiveFinance" aria-label="주요 지수·환율·금값·유가·국채">📈 지수·환율 확인 중…<button type="button" id="ryFinanceToggle" class="ry-finance-toggle" aria-controls="ryLiveFinance" aria-expanded="false" title="전체 지표와 미국 국채까지 펼치기">간단히 ▼</button></div>
+  <div class="ry-finance-list ry-live-finance" id="ryLiveFinance" aria-label="주요 지수·환율·금값·유가·국채">📈 지수·환율 확인 중…</div>
 </section>
+<div class="ry-finance-foot"><button type="button" id="ryFinanceToggle" class="ry-finance-toggle" aria-controls="ryLiveFinance" aria-expanded="false" title="전체 지표와 미국 국채까지 펼치기">펼치기 ▼</button></div>
 <div class="section-divider news-divider" id="news-start"><span>📰 포털/속보</span></div>
 <section class="quick-row">
   <section id="portal" class="quick-card search-block" data-section="news" data-text="포털뉴스"><h2>🌐 포털뉴스</h2><div id="portalLinks" class="quick-links"></div></section>
@@ -741,9 +742,9 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 <p class="site-meta" data-site-meta></p>
 
 </main>
-<script src="../assets/news-forum-data.js?v=20261219p"></script>
-<script src="../assets/ry-favicons.js?v=20261219p"></script>
-<script src="../assets/ry-flags.js?v=20261219p"></script>
+<script src="../assets/news-forum-data.js?v=20261219q"></script>
+<script src="../assets/ry-favicons.js?v=20261219q"></script>
+<script src="../assets/ry-flags.js?v=20261219q"></script>
 <script>
 const newsData = (window.RY_NEWS_DATA || []).slice();
 const forumData = (window.RY_FORUM_DATA || []).slice();
@@ -1112,18 +1113,18 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
-<script src="../assets/site-meta.js?v=20261219p"></script>
-<script src="../assets/ry-live-info.js?v=20261219p"></script>
+<script src="../assets/site-meta.js?v=20261219q"></script>
+<script src="../assets/ry-live-info.js?v=20261219q"></script>
 
-<script src="../assets/ry-namu-controls.js?v=20261219p"></script>
-
-
+<script src="../assets/ry-namu-controls.js?v=20261219q"></script>
 
 
 
 
 
-<script src="../assets/ry-news-ticker.js?v=20261219p"></script>
+
+
+<script src="../assets/ry-news-ticker.js?v=20261219q"></script>
 
 </body>
 </html>

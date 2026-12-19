@@ -20,7 +20,9 @@
               줄 위치(offsetTop)를 측정해 1~2번째 줄 칩만 표시하고 3번째 줄부터 숨김(390px 4개, 430px 5개, 와이드 2줄 가득),
               resize·orientationchange·폰트 로드·시세 갱신 시 재계산, 펼치기는 기존처럼 14개 전체
       — v3.54: '📈 경제지표' 제목줄 삭제, 토글 버튼을 마지막 지표 오른쪽 인라인 끝자리로 이동 — 작은 글씨
-              '간단히 ▼'(펼침 시 '접기 ▲'), renderFinance 재렌더 때도 버튼이 맨 끝에 유지되도록 재부착 */
+              '간단히 ▼'(펼침 시 '접기 ▲'), renderFinance 재렌더 때도 버튼이 맨 끝에 유지되도록 재부착
+      — v3.55: 토글 버튼을 경제지표 박스 바깥 우측 아래(.ry-finance-foot)로 이동 — 접힘 '펼치기 ▼' · 펼침 '접기 ▲'
+              (박스 바깥이라 renderFinance 재렌더에도 버튼이 지워지지 않아 재부착 불필요) */
 (function(){
   /* v3.37: 3개 페이지 공통 좌우 스와이프 내비게이션 (범위 고정 + 교차 문서 슬라이드) */
   initSwipeNav();
@@ -467,9 +469,9 @@
       if(finBoxEl) finBoxEl.classList.toggle('is-expanded', !!expanded);
       if(finToggleEl){
         finToggleEl.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-        /* v3.54: 간단히 보기 = '간단히 ▼', 펼친 상태 = '접기 ▲' (작은 글씨 인라인 토글) */
-        finToggleEl.textContent = expanded ? '접기 ▲' : '간단히 ▼';
-        finToggleEl.title = expanded ? '경제지표를 간단히 접기' : '전체 지표와 미국 국채까지 펼치기';
+        /* v3.55: 접힘 = '펼치기 ▼', 펼친 상태 = '접기 ▲' (경제지표 박스 바깥 우측 아래 작은 글씨 토글) */
+        finToggleEl.textContent = expanded ? '접기 ▲' : '펼치기 ▼';
+        finToggleEl.title = expanded ? '경제지표 접기' : '전체 지표와 미국 국채까지 펼치기';
       }
       applySimpleFit(); /* v3.50: 간단히로 돌리면 2줄 자동 맞춤 재계산 */
     }
@@ -593,8 +595,7 @@
         }
       }
       finEl.innerHTML = html;
-      /* v3.54: 내부 HTML을 다시 그릴 때 토글 버튼을 목록 맨 끝(마지막 지표 오른쪽)으로 다시 붙인다 */
-      if(finToggleEl) finEl.appendChild(finToggleEl);
+      /* v3.55: 토글 버튼은 경제지표 박스 바깥(.ry-finance-foot)에 있어 이 재렌더로 지워지지 않는다 */
       /* v3.40: 환율 국기 이모지(🇺🇸🇯🇵🇨🇳🇪🇺)도 SVG로 렌더링(Windows 2글자 코드 깨짐 방지) */
       if(window.RY_FLAG_SWAP) window.RY_FLAG_SWAP(finEl);
       applySimpleFit(); /* v3.50: 시세 값이 바뀌어 칩 너비가 달라지면 2줄 맞춤 재계산 */
