@@ -10,7 +10,10 @@
       — v3.36: 상단 날짜·위치·날씨를 한 줄(📅 … | 📍 … | ⛅ …)로 통합, 경제지표 11개 칩은 상단 헤더에서 빼
               전광판 카드 바로 아래 독립 박스(.ry-finance-box / #ryLiveFinanceBox)로 분리(표시 형식·등락 색상·링크·호버 유지)
       — v3.38: 경제지표 줄 맨 앞에 VIX 추가(TradingView TVC:VIX 실시간, 값·등락률 상승 빨강·하락 파랑,
-              클릭 시 네이버 증권 VIX 변동성지수 상세 stock.naver.com/worldstock/index/.VIX/price 새 탭) */
+              클릭 시 네이버 증권 VIX 변동성지수 상세 stock.naver.com/worldstock/index/.VIX/price 새 탭)
+      — v3.48: 경제지표 간단히/펼치기 토글(기본 간단히=코스피까지, 펼치기=나머지+미 국채),
+              WTI 뒤에 미국 10년물(미 10년물)·2년물(미 2년물) 국채 금리 추가
+              (TradingView TVC:US10Y·TVC:US02Y, 금리 % + 전일 대비 %p 등락, 클릭 시 네이버 증권 채권 상세) */
 (function(){
   /* v3.37: 3개 페이지 공통 좌우 스와이프 내비게이션 (범위 고정 + 교차 문서 슬라이드) */
   initSwipeNav();
@@ -425,18 +428,38 @@
       {key:'spx', name:'S&P 500', digits:0, chg:true, valChg:true, title:'미국 S&P 500 지수', url:NAVER_FIN + '/world/sise.naver?symbol=SPI@SPX'},
       {key:'ixic', name:'나스닥', digits:0, chg:true, valChg:true, title:'미국 나스닥 종합지수', url:NAVER_FIN + '/world/sise.naver?symbol=NAS@IXIC'},
       {key:'kospi', name:'코스피', digits:0, chg:true, valChg:true, title:'한국 코스피 지수', url:NAVER_FIN + '/sise/sise_index.naver?code=KOSPI'},
-      {key:'kosdaq', name:'코스닥', digits:0, chg:true, valChg:true, title:'한국 코스닥 지수', url:NAVER_FIN + '/sise/sise_index.naver?code=KOSDAQ'},
-      {key:'usd', name:'🇺🇸', digits:0, suffix:'원', chg:true, valChg:true, title:'달러(USD) 원화 환율 — 1달러당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_USDKRW'},
-      {key:'jpy100', name:'🇯🇵', digits:0, suffix:'원', chg:true, valChg:true, title:'엔(JPY) 원화 환율 — 100엔당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_JPYKRW'},
-      {key:'cny', name:'🇨🇳', digits:0, suffix:'원', chg:true, valChg:true, title:'위안(CNY) 원화 환율 — 1위안당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_CNYKRW'},
-      {key:'eur', name:'🇪🇺', digits:0, suffix:'원', chg:true, valChg:true, title:'유로(EUR) 원화 환율 — 1유로당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_EURKRW'},
+      /* v3.48: 여기(코스피)까지가 기본 '간단히' 표시 — 아래 extra 항목은 '펼치기' 시 표시 */
+      {key:'kosdaq', name:'코스닥', digits:0, chg:true, valChg:true, extra:true, title:'한국 코스닥 지수', url:NAVER_FIN + '/sise/sise_index.naver?code=KOSDAQ'},
+      {key:'usd', name:'🇺🇸', digits:0, suffix:'원', chg:true, valChg:true, extra:true, title:'달러(USD) 원화 환율 — 1달러당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_USDKRW'},
+      {key:'jpy100', name:'🇯🇵', digits:0, suffix:'원', chg:true, valChg:true, extra:true, title:'엔(JPY) 원화 환율 — 100엔당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_JPYKRW'},
+      {key:'cny', name:'🇨🇳', digits:0, suffix:'원', chg:true, valChg:true, extra:true, title:'위안(CNY) 원화 환율 — 1위안당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_CNYKRW'},
+      {key:'eur', name:'🇪🇺', digits:0, suffix:'원', chg:true, valChg:true, extra:true, title:'유로(EUR) 원화 환율 — 1유로당 원화', url:NAVER_FIN + '/marketindex/exchangeDetail.naver?marketindexCd=FX_EURKRW'},
       /* v3.35: 금 이모지 제거 → '금 1돈', 값·등락률 색상 동기화 */
-      {key:'gold', name:'금 1돈', digits:0, suffix:'원', chg:true, valChg:true, title:'국제 금 시세 기반 1돈(3.75g) 원화 환산', url:NAVER_FIN + '/marketindex/goldDetail.naver'},
+      {key:'gold', name:'금 1돈', digits:0, suffix:'원', chg:true, valChg:true, extra:true, title:'국제 금 시세 기반 1돈(3.75g) 원화 환산', url:NAVER_FIN + '/marketindex/goldDetail.naver'},
       /* v3.34: 금 옆에 반도체 지표 — 미국 필라델피아 반도체지수(SOX) */
-      {key:'sox', name:'반도체', digits:0, chg:true, valChg:true, title:'미국 필라델피아 반도체지수(SOX)', url:NAVER_FIN + '/world/sise.naver?symbol=NAS@SOX'},
+      {key:'sox', name:'반도체', digits:0, chg:true, valChg:true, extra:true, title:'미국 필라델피아 반도체지수(SOX)', url:NAVER_FIN + '/world/sise.naver?symbol=NAS@SOX'},
       /* v3.35: 반도체 옆에 WTI 원유 — TradingView TVC:USOIL, 클릭 시 네이버 금융 WTI 원유 상세 */
-      {key:'wti', name:'WTI', digits:1, prefix:'$', chg:true, valChg:true, title:'WTI 원유(서부 텍사스 중질유) 선물 가격', url:NAVER_FIN + '/marketindex/worldOilDetail.naver?marketindexCd=OIL_CL'}
+      {key:'wti', name:'WTI', digits:1, prefix:'$', chg:true, valChg:true, extra:true, title:'WTI 원유(서부 텍사스 중질유) 선물 가격', url:NAVER_FIN + '/marketindex/worldOilDetail.naver?marketindexCd=OIL_CL'},
+      /* v3.48: WTI 뒤에 미국 국채 금리 2종 — TradingView TVC:US10Y·TVC:US02Y (값 %, 등락 %p) */
+      {key:'us10y', name:'미 10년물', digits:3, suffix:'%', chg:true, chgMode:'pp', chgDigits:3, valChg:true, extra:true, title:'미국 10년물 국채 금리', url:'https://m.stock.naver.com/marketindex/bond/US10YT=RR'},
+      {key:'us02y', name:'미 2년물', digits:3, suffix:'%', chg:true, chgMode:'pp', chgDigits:3, valChg:true, extra:true, title:'미국 2년물 국채 금리', url:'https://m.stock.naver.com/marketindex/bond/US2YT=RR'}
     ];
+
+    /* v3.48: 경제지표 간단히/펼치기 토글 — 기본은 간단히(코스피까지), 펼치기 시 나머지 지표 + 미 국채 표시 */
+    var finBoxEl = (finEl.closest ? finEl.closest('.ry-finance-box') : null) || document.getElementById('ryLiveFinanceBox');
+    var finToggleEl = document.getElementById('ryFinanceToggle');
+    function setFinExpanded(expanded){
+      if(finBoxEl) finBoxEl.classList.toggle('is-expanded', !!expanded);
+      if(finToggleEl){
+        finToggleEl.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        finToggleEl.textContent = expanded ? '간단히' : '펼치기';
+        finToggleEl.title = expanded ? '지표를 코스피까지 간단히 표시' : '코스피 이후 지표와 미국 국채까지 펼치기';
+      }
+    }
+    if(finToggleEl) finToggleEl.addEventListener('click', function(){
+      setFinExpanded(!(finBoxEl && finBoxEl.classList.contains('is-expanded')));
+    });
+    setFinExpanded(false);
 
     /* 금 1돈 환산: (국제시세 USD/트로이온스 ÷ 31.1034768g) × 3.75g × USD/KRW */
     var TROY_OZ_GRAM = 31.1034768, DON_GRAM = 3.75;
@@ -469,16 +492,32 @@
       return ' <span class="fin-chg ' + cls + '">' + arrow + rounded.toFixed(1) + '%</span>';
     }
 
+    /* v3.48: 국채 금리 등락 — 퍼센트포인트(%p) 단위(소수 셋째 자리) */
+    function ppDirClass(chg){
+      if(chg == null || !isFinite(Number(chg))) return '';
+      var v = Number(chg);
+      if(Number(Math.abs(v).toFixed(3)) === 0) return 'flat';
+      return v > 0 ? 'up' : 'down';
+    }
+    function chgPpHtml(chg){
+      var cls = ppDirClass(chg);
+      if(!cls) return '';
+      var v = Number(chg);
+      var arrow = (cls === 'flat') ? '–' : (v > 0 ? '▲' : '▼');
+      return ' <span class="fin-chg ' + cls + '">' + arrow + Math.abs(v).toFixed(3) + '%p</span>';
+    }
+
     function renderFinance(){
       var html = '';
       for(var i = 0; i < FIN_ROWS.length; i++){
         var row = FIN_ROWS[i];
         var item = FIN[row.key];
         var title = esc(item && item.title ? item.title : (row.title || row.name));
+        var chipCls = 'fin-chip' + (row.extra ? ' fin-extra' : '');
         /* v3.33: url이 있으면 <a target="_blank"> 새 탭 링크, 없으면 기존 span */
         var open = row.url
-          ? '<a class="fin-chip" href="' + esc(row.url) + '" target="_blank" rel="noopener noreferrer" title="' + title + ' · 클릭하면 네이버 금융 상세 열기">'
-          : '<span class="fin-chip" title="' + title + '">';
+          ? '<a class="' + chipCls + '" href="' + esc(row.url) + '" target="_blank" rel="noopener noreferrer" title="' + title + ' · 클릭하면 네이버 금융 상세 열기">'
+          : '<span class="' + chipCls + '" title="' + title + '">';
         var close = row.url ? '</a>' : '</span>';
         if(!item || item.v == null){
           html += open + '<span class="fin-name">' + esc(row.name) + '</span> <span class="fin-val">—</span>' + close;
@@ -487,10 +526,11 @@
           /* v3.31: 지수값도 등락 방향 색상(상승 빨강·하락 파랑, 보합은 기본색) */
           var vcls = '';
           if(row.valChg){
-            var d = dirClass(item.chg);
+            var d = (row.chgMode === 'pp') ? ppDirClass(item.chg) : dirClass(item.chg);
             if(d === 'up' || d === 'down') vcls = ' ' + d;
           }
-          html += open + '<span class="fin-name">' + esc(row.name) + '</span> <span class="fin-val' + vcls + '">' + esc(val) + '</span>' + (row.chg ? chgHtml(item.chg) : '') + close;
+          var chgHtmlOut = row.chg ? (row.chgMode === 'pp' ? chgPpHtml(item.chg) : chgHtml(item.chg)) : '';
+          html += open + '<span class="fin-name">' + esc(row.name) + '</span> <span class="fin-val' + vcls + '">' + esc(val) + '</span>' + chgHtmlOut + close;
         }
       }
       finEl.innerHTML = html;
@@ -502,8 +542,8 @@
     function loadTvQuotes(retry){
       var body = JSON.stringify({
         symbols:{tickers:['TVC:VIX','SP:SPX','NASDAQ:IXIC','KRX:KOSPI','KRX:KOSDAQ','TVC:GOLD','NASDAQ:SOX',
-          'FX_IDC:USDKRW','FX_IDC:JPYKRW','FX_IDC:CNYKRW','FX_IDC:EURKRW','TVC:USOIL'], query:{types:[]}},
-        columns:['close','change']
+          'FX_IDC:USDKRW','FX_IDC:JPYKRW','FX_IDC:CNYKRW','FX_IDC:EURKRW','TVC:USOIL','TVC:US10Y','TVC:US02Y'], query:{types:[]}},
+        columns:['close','change','change_abs']
       });
       return fetchJson('https://scanner.tradingview.com/global/scan', 8000, {
         method:'POST',
@@ -514,7 +554,7 @@
         var map = {};
         j.data.forEach(function(r){
           if(!r || !r.s || !Array.isArray(r.d)) return;
-          map[r.s] = {v: Number(r.d[0]), chg: (r.d[1] == null ? null : Number(r.d[1]))};
+          map[r.s] = {v: Number(r.d[0]), chg: (r.d[1] == null ? null : Number(r.d[1])), chgAbs: (r.d[2] == null ? null : Number(r.d[2]))};
         });
         return map;
       }).catch(function(e){
@@ -615,6 +655,9 @@
         }
         /* v3.35: WTI 원유 */
         if(map['TVC:USOIL'] && isFinite(map['TVC:USOIL'].v)) FIN.wti = {v: map['TVC:USOIL'].v, chg: map['TVC:USOIL'].chg};
+        /* v3.48: 미국 10년물·2년물 국채 금리 — 값은 %, 등락은 전일 대비 퍼센트포인트(change_abs) */
+        if(map['TVC:US10Y'] && isFinite(map['TVC:US10Y'].v)) FIN.us10y = {v: map['TVC:US10Y'].v, chg: map['TVC:US10Y'].chgAbs};
+        if(map['TVC:US02Y'] && isFinite(map['TVC:US02Y'].v)) FIN.us02y = {v: map['TVC:US02Y'].v, chg: map['TVC:US02Y'].chgAbs};
         if(map['TVC:GOLD'] && isFinite(map['TVC:GOLD'].v)){
           tvGold = map['TVC:GOLD'];
           if(goldUsd){

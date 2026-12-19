@@ -408,7 +408,7 @@ html.force-light .ry-titlebar{color:#0f172a!important;}
 html.force-light .brand-logo{filter:drop-shadow(0 2px 6px rgba(15,23,42,.16))!important;}
 
 </style>
-<link rel="stylesheet" href="assets/ry-namu-controls.css?v=20261219i">
+<link rel="stylesheet" href="assets/ry-namu-controls.css?v=20261219j">
 <style>
 @media(max-width:420px){
 }
@@ -734,8 +734,8 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 .ry-titlebar .ry-top-nav a{padding:6px 14px!important;font-size:13px!important;line-height:1.45!important;}
 @media(max-width:760px){.ry-titlebar .ry-top-nav a{padding:6px 4px!important;font-size:13px!important;line-height:1.45!important;}}
 </style>
-<link rel="stylesheet" href="assets/ry-news-ticker.css?v=20261219i">
-<link rel="stylesheet" href="assets/ry-transition.css?v=20261219i">
+<link rel="stylesheet" href="assets/ry-news-ticker.css?v=20261219j">
+<link rel="stylesheet" href="assets/ry-transition.css?v=20261219j">
 </head>
 <body>
 <header>
@@ -758,12 +758,12 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
 </header>
 <main>
   <section id="billboard" class="billboard" aria-label="뉴스 전광판">
-    <div class="billboard-head"><span class="billboard-title">📺 전광판</span><span class="billboard-sub" id="billboardSub">주요 뉴스</span></div>
+    <div class="billboard-head"><span class="billboard-title">📺 전광판</span><span class="billboard-sub" id="billboardSub"></span></div>
     <div class="billboard-view is-news" id="billboardView" aria-live="off"></div>
   </section>
 <section id="ryLiveFinanceBox" class="ry-finance-box" aria-label="경제지표">
-  <div class="ry-finance-head"><span class="ry-finance-title">📈 경제지표</span><span class="ry-finance-sub">지수·환율·금·유가 · 클릭하면 네이버 금융 상세</span></div>
-  <div class="ry-finance-list ry-live-finance" id="ryLiveFinance" aria-label="주요 지수·환율·금값">📈 지수·환율 확인 중…</div>
+  <div class="ry-finance-head"><span class="ry-finance-title">📈 경제지표</span><button type="button" id="ryFinanceToggle" class="ry-finance-toggle" aria-controls="ryLiveFinance" aria-expanded="false" title="코스피 이후 지표와 미국 국채까지 펼치기">펼치기</button></div>
+  <div class="ry-finance-list ry-live-finance" id="ryLiveFinance" aria-label="주요 지수·환율·금값·유가·국채">📈 지수·환율 확인 중…</div>
 </section>
 
   <section id="bookmarkTree" class="grid"></section>
@@ -771,8 +771,9 @@ html.force-light .ry-titlebar .ry-live-sep{color:rgba(15,23,42,.28);}
   <p class="site-meta" data-site-meta></p>
 </main>
 
-<script src="assets/ry-flags.js?v=20261219i"></script>
-<script src="assets/ry-tags.js?v=20261219i"></script>
+<script src="assets/ry-favicons.js?v=20261219j"></script>
+<script src="assets/ry-flags.js?v=20261219j"></script>
+<script src="assets/ry-tags.js?v=20261219j"></script>
 <script>
 const bookmarkData = [
   {"type": "divider", "title": "워크도구"},
@@ -826,6 +827,7 @@ function ryFallbackIcon(label, host){
   var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='" + c[0] + "'/><text x='32' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='" + c[1] + "'>" + ch + "</text></svg>";
   return 'data:image/svg+xml,' + encodeURIComponent(svg);
 }
+var RY_ICON_LOCAL_BASE = 'assets/favicons/sites/';
 var RY_ICON_DIRECT = {
   'cine21.com': 'https://www.cine21.com/favicon.ico',
   'kidi.or.kr': 'https://www.kidi.or.kr/favicon.ico',
@@ -836,9 +838,17 @@ var RY_ICON_DIRECT = {
 var RY_ICON_FALLBACK = ['artminhwa.com','busan.work.go.kr','e-voucher.kosaf.go.kr','ireview.kr','jobkorea.co.kr','korea-pass.kr','library.gijang.go.kr','month.foodbank.co.kr','school.busanedu.net','svoucher.kspo.or.kr','beautynury.com','brainmedia.co.kr','efine.go.kr','essayon.co.kr','foodzip.co.kr','kofst.or.kr','mnuri.kr','prok.org','sejongvoice.com','tokyopocketguide.com','topgolfm.kr','kelc.kr','mybop.co.kr','corearoadbike.com'];
 function faviconUrl(url, label){
   try{
-    if(!/^https?:\/\//i.test(url)) return ryFallbackIcon(label, 'app');
+    if(!/^https?:\/\//i.test(url)){
+      /* v3.48: 비http 앱 링크 아이콘도 로컬 파일(~app-첫글자) 우선 */
+      var fraw = String(label || '').replace(/^[^0-9A-Za-z가-힣]+/, '').trim();
+      var fkey = '~app-' + (fraw ? fraw.charAt(0) : '?');
+      if(window.RY_FAVICON_MAP && window.RY_FAVICON_MAP[fkey]) return RY_ICON_LOCAL_BASE + window.RY_FAVICON_MAP[fkey];
+      return ryFallbackIcon(label, 'app');
+    }
     const u = new URL(url);
     const host = u.hostname.replace(/^www\./,'');
+    /* v3.48: 로컬 보존 파비콘(assets/favicons/sites) 우선 참조 */
+    if(window.RY_FAVICON_MAP && window.RY_FAVICON_MAP[host]) return RY_ICON_LOCAL_BASE + window.RY_FAVICON_MAP[host];
     if(RY_ICON_DIRECT[host]) return RY_ICON_DIRECT[host];
     if(RY_ICON_FALLBACK.indexOf(host) >= 0) return ryFallbackIcon(label, host);
     if(host === 'blog.naver.com' || host.endsWith('.blog.naver.com')){
@@ -1028,18 +1038,18 @@ window.addEventListener('hashchange',function(){
   if(id) highlightJumpTarget(id);
 });
 </script>
-<script src="assets/site-meta.js?v=20261219i"></script>
-<script src="assets/ry-live-info.js?v=20261219i"></script>
+<script src="assets/site-meta.js?v=20261219j"></script>
+<script src="assets/ry-live-info.js?v=20261219j"></script>
 
-<script src="assets/ry-namu-controls.js?v=20261219i"></script>
-
-
+<script src="assets/ry-namu-controls.js?v=20261219j"></script>
 
 
 
 
 
-<script src="assets/ry-news-ticker.js?v=20261219i"></script>
+
+
+<script src="assets/ry-news-ticker.js?v=20261219j"></script>
 
 </body>
 </html>

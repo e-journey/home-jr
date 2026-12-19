@@ -57,7 +57,7 @@
   }
   function paint(){
     if(!pages.length){
-      view.innerHTML = '<span class="billboard-empty">주요 뉴스를 불러오는 중…</span>';
+      view.innerHTML = '<span class="billboard-empty">뉴스를 불러오는 중…</span>';
       return;
     }
     idx = ((idx % pages.length) + pages.length) % pages.length;
@@ -116,7 +116,7 @@
     merged = merged.slice(0, Math.floor(Math.min(18, merged.length) / PER_PAGE) * PER_PAGE);
     if(merged.length < PER_PAGE) throw new Error('empty');
     items = merged;
-    if(sub) sub.innerHTML = '주요 뉴스 · <a href="' + NEWS_URL + '" target="_blank" rel="noopener noreferrer">Google 뉴스</a>';
+    if(sub) sub.innerHTML = '<a href="' + NEWS_URL + '" target="_blank" rel="noopener noreferrer">Google 뉴스</a>';
   }).catch(function(){
     items = [
       {t:'KBS 뉴스',u:'https://news.kbs.co.kr',tag:'📰 뉴스'},
@@ -126,6 +126,6 @@
       {t:'조선일보',u:'https://www.chosun.com',tag:'📰 뉴스'},
       {t:'중앙일보',u:'https://www.joongang.co.kr',tag:'📰 뉴스'}
     ];
-    if(sub) sub.textContent = '주요 뉴스';
+    if(sub) sub.textContent = '';
   }).then(start);
 })();

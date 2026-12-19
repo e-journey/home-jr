@@ -195,3 +195,14 @@ html.force-light .site-link-split .site-main{color:#0f4aa2!important;}
 /* Home v3.45: 뉴스·포럼 링크 파비콘 — 홈과 같은 18px 라운드 아이콘 */
 .site-favicon{display:inline-block;width:16px;height:16px;margin-right:5px;object-fit:contain;border-radius:4px;background:#fff;box-shadow:0 0 0 1px rgba(15,23,42,.08);vertical-align:-3px;}
 .site-favicon.is-hidden{display:none;}
+
+/* Home v3.48: 경제지표 간단히/펼치기 토글 — 기본 간단히(코스피까지), 펼치기 시 나머지 지표·미 국채 표시 */
+.ry-finance-box .ry-finance-head{align-items:center;}
+.ry-finance-box .ry-finance-toggle{display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:3px 11px!important;border-radius:999px!important;border:1px solid rgba(37,99,235,.28)!important;background:#eef4ff!important;color:#1e40af!important;font-size:11px!important;font-weight:850!important;line-height:1.35!important;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(15,23,42,.04)!important;-webkit-tap-highlight-color:rgba(37,99,235,.15);}
+.ry-finance-box .ry-finance-toggle:hover,.ry-finance-box .ry-finance-toggle:focus-visible{background:#dbeafe!important;border-color:rgba(37,99,235,.45)!important;}
+.ry-finance-box .ry-finance-toggle:active{background:#c7ddfd!important;}
+.ry-finance-box:not(.is-expanded) .fin-chip.fin-extra{display:none!important;}
+.ry-finance-box.is-expanded .fin-chip.fin-extra{display:inline-flex!important;}
+/* Home v3.48: 📕 잡지 카테고리만 국기 → 파비콘 → 매체명 순 (국기와 파비콘 사이 간격 보정) */
+.site-main.mag-lead > .ry-flag,strong.mag-lead > .ry-flag{margin-right:4px;}
+.site-main.mag-lead > .site-favicon,strong.mag-lead > .site-favicon{margin-right:4px;}

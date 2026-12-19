@@ -1,5 +1,5 @@
 /* ============================================================================
-   Home v3.42 — 국기 이모지 Windows SVG 렌더링 헬퍼 ("국기 DB화") — v3.41 홍콩(HK)·스위스(CH), v3.42 이탈리아(IT) 추가
+   Home v3.42 — 국기 이모지 Windows SVG 렌더링 헬퍼 ("국기 DB화") — v3.41 홍콩(HK)·스위스(CH), v3.42 이탈리아(IT) 추가, v3.48 북한(KP) 추가
    ----------------------------------------------------------------------------
    Windows Chrome/Edge는 국기 이모지(🇺🇸 등)를 2글자 영문 코드(US 등)로 표시한다.
    이 헬퍼는 flag-icons(4x3) SVG를 문서에 한 번만 심볼 스프라이트로 정의한 뒤,
@@ -34,6 +34,7 @@
     HK: {name: '홍콩', svg: '<path fill="#EC1B2E" d="M0 0h640v480H0"/><path id="ryf-hk-hk-a" fill="#fff" d="M346.3 103.1C267 98 230.6 201.9 305.6 240.3c-26-22.4-20.6-55.3-10.1-72.4l1.9 1.1c-13.8 23.5-11.2 52.7 11.1 71-12.7-12.3-9.5-39 12.1-48.9s23.6-39.3 16.4-49.1q-14.7-25.6 9.3-38.9M307.9 164l-4.7 7.4-1.8-8.6-8.6-2.3 7.8-4.3-.6-8.9 6.5 6.1 8.3-3.3-3.7 8.1 5.6 6.8z"/><use xlink:href="#ryf-hk-hk-a" transform="rotate(72 312.5 243.5)"/><use xlink:href="#ryf-hk-hk-a" transform="rotate(144 312.5 243.5)"/><use xlink:href="#ryf-hk-hk-a" transform="rotate(216 312.5 243.5)"/><use xlink:href="#ryf-hk-hk-a" transform="rotate(288 312.5 243.5)"/>'},
     CH: {name: '스위스', svg: '<g fill-rule="evenodd" stroke-width="1pt"><path fill="red" d="M0 0h640v480H0z"/><g fill="#fff"><path d="M170 195h300v90H170z"/><path d="M275 90h90v300h-90z"/></g></g>'},
     IT: {name: '이탈리아', svg: '<g fill-rule="evenodd" stroke-width="1pt"><path fill="#fff" d="M0 0h640v480H0z"/><path fill="#009246" d="M0 0h213.3v480H0z"/><path fill="#ce2b37" d="M426.7 0H640v480H426.7z"/></g>'},
+    KP: {name: '북한', svg: '<defs><clipPath id="ryf-kp-kp-a"><path fill-opacity=".7" d="M5 .1h682.6V512H5.1z"/></clipPath></defs><g fill-rule="evenodd" clip-path="url(#ryf-kp-kp-a)" transform="translate(-4.8 -.1)scale(.93768)"><path fill="#fff" stroke="#000" d="M776 511.5H-76V.5h852z"/><path fill="#3e5698" d="M776 419H-76v92.5h852z"/><path fill="#c60000" d="M776 397.6H-76V114.4h852z"/><path fill="#3e5698" d="M776 .6H-76V93h852z"/><path fill="#fff" d="M328.5 256c0 63.5-53 115-118.6 115S91.3 319.5 91.3 256s53-114.8 118.6-114.8c65.5 0 118.6 51.4 118.6 114.9z"/><path fill="#c40000" d="m175.8 270.6-57-40.7 71-.2 22.7-66.4 21.1 66.1 71-.4-57.9 41.2 21.3 66.1-57-40.7-58 41.3z"/></g>'},
   };
 
   var SPRITE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">';
