@@ -13,7 +13,9 @@
               클릭 시 네이버 증권 VIX 변동성지수 상세 stock.naver.com/worldstock/index/.VIX/price 새 탭)
       — v3.48: 경제지표 간단히/펼치기 토글(기본 간단히=코스피까지, 펼치기=나머지+미 국채),
               WTI 뒤에 미국 10년물(미 10년물)·2년물(미 2년물) 국채 금리 추가
-              (TradingView TVC:US10Y·TVC:US02Y, 금리 % + 전일 대비 %p 등락, 클릭 시 네이버 증권 채권 상세) */
+              (TradingView TVC:US10Y·TVC:US02Y, 금리 % + 전일 대비 %p 등락, 클릭 시 네이버 증권 채권 상세)
+      — v3.49: 경제지표 간단히/펼치기 선택 상태를 단말기 localStorage(ry_finance_expanded='1'/'0')에 유지,
+              페이지 로드 시 저장값 복원(최초 미설정 단말기는 기본 간단히=코스피까지) */
 (function(){
   /* v3.37: 3개 페이지 공통 좌우 스와이프 내비게이션 (범위 고정 + 교차 문서 슬라이드) */
   initSwipeNav();
@@ -448,6 +450,14 @@
     /* v3.48: 경제지표 간단히/펼치기 토글 — 기본은 간단히(코스피까지), 펼치기 시 나머지 지표 + 미 국채 표시 */
     var finBoxEl = (finEl.closest ? finEl.closest('.ry-finance-box') : null) || document.getElementById('ryLiveFinanceBox');
     var finToggleEl = document.getElementById('ryFinanceToggle');
+    /* v3.49: 선택 상태를 해당 단말기(localStorage)에 저장·복원 — 최초 미설정 단말기는 기본 간단히 */
+    var FIN_EXPANDED_KEY = 'ry_finance_expanded';
+    function readFinExpanded(){
+      try{ return localStorage.getItem(FIN_EXPANDED_KEY) === '1'; }catch(e){ return false; }
+    }
+    function saveFinExpanded(expanded){
+      try{ localStorage.setItem(FIN_EXPANDED_KEY, expanded ? '1' : '0'); }catch(e){}
+    }
     function setFinExpanded(expanded){
       if(finBoxEl) finBoxEl.classList.toggle('is-expanded', !!expanded);
       if(finToggleEl){
@@ -457,9 +467,11 @@
       }
     }
     if(finToggleEl) finToggleEl.addEventListener('click', function(){
-      setFinExpanded(!(finBoxEl && finBoxEl.classList.contains('is-expanded')));
+      var next = !(finBoxEl && finBoxEl.classList.contains('is-expanded'));
+      setFinExpanded(next);
+      saveFinExpanded(next);
     });
-    setFinExpanded(false);
+    setFinExpanded(readFinExpanded());
 
     /* 금 1돈 환산: (국제시세 USD/트로이온스 ÷ 31.1034768g) × 3.75g × USD/KRW */
     var TROY_OZ_GRAM = 31.1034768, DON_GRAM = 3.75;
