@@ -4,7 +4,7 @@
    홈·뉴스·포럼 링크 파비콘을 외부(Google s2·원본 사이트)에서 매번 불러오지 않고
    저장소에 내려받아 둔 로컬 정적 파일로 우선 참조한다(원본 링크 변경·외부 장애에도 유지).
    사용법: window.RY_FAVICON_MAP[host] → 파일명 (각 페이지의 RY_ICON_LOCAL_BASE 앞에 붙임)
-   대상: 415개 호스트(키) · 411개 파일 — 이미지 385 + 글자 폴백 24 + r-hub + 비http 앱 아이콘 1
+   대상: 420개 호스트(키) · 416개 파일 — 이미지 390 + 글자 폴백 24 + r-hub + 비http 앱 아이콘 1
    ========================================================================== */
 window.RY_FAVICON_MAP = {
   "0db.co.kr": "0db.co.kr.png",
@@ -38,6 +38,7 @@ window.RY_FAVICON_MAP = {
   "baidu.com": "baidu.com.png",
   "bangkokpost.com": "bangkokpost.com.png",
   "baptistnews.co.kr": "baptistnews.co.kr.png",
+  "barrons.com": "barrons.com.jpg",
   "bbc.com": "bbc.com.png",
   "bbcgoodfood.com": "bbcgoodfood.com.png",
   "bbcscience.kr": "bbcscience.kr.png",
@@ -116,9 +117,11 @@ window.RY_FAVICON_MAP = {
   "extmovie.com": "extmovie.com.jpg",
   "facebook.com": "facebook.com.png",
   "farfetch.com": "farfetch.com.png",
+  "fastcompany.com": "fastcompany.com.jpg",
   "faz.net": "faz.net.png",
   "finance.naver.com": "naver.com.ico",
   "foodzip.co.kr": "foodzip.co.kr.svg",
+  "forbes.com": "forbes.com.png",
   "forbeskorea.co.kr": "forbeskorea.co.kr.png",
   "foreignaffairs.com": "foreignaffairs.com.png",
   "fortunekorea.co.kr": "fortunekorea.co.kr.png",
@@ -164,6 +167,7 @@ window.RY_FAVICON_MAP = {
   "imaeil.com": "imaeil.com.png",
   "imagazinekorea.com": "imagazinekorea.com.png",
   "imnews.imbc.com": "imnews.imbc.com.png",
+  "inc.com": "inc.com.png",
   "incheonilbo.com": "incheonilbo.com.png",
   "incruit.com": "incruit.com.png",
   "independent.co.uk": "independent.co.uk.png",
@@ -198,6 +202,7 @@ window.RY_FAVICON_MAP = {
   "kidok.com": "kidok.com.png",
   "kihasungnews.com": "kihasungnews.com.png",
   "kihoilbo.co.kr": "kihoilbo.co.kr.png",
+  "kiplinger.com": "kiplinger.com.png",
   "kiss.kstudy.com": "kiss.kstudy.com.png",
   "kmctimes.com": "kmctimes.com.png",
   "knnews.co.kr": "knnews.co.kr.png",
@@ -306,7 +311,7 @@ window.RY_FAVICON_MAP = {
   "pw.org": "pw.org.png",
   "quasarzone.com": "quasarzone.com.png",
   "quora.com": "quora.com.png",
-  "r-hub.pages.dev": "r-hub.pages.dev.svg?v=20261219q",
+  "r-hub.pages.dev": "r-hub.pages.dev.svg?v=20261219r",
   "r-sanctum.pages.dev": "r-sanctum.pages.dev.png",
   "rakuten.co.jp": "rakuten.co.jp.png",
   "readersnews.com": "readersnews.com.png",
