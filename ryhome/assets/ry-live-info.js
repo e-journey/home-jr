@@ -15,7 +15,10 @@
               WTI 뒤에 미국 10년물(미 10년물)·2년물(미 2년물) 국채 금리 추가
               (TradingView TVC:US10Y·TVC:US02Y, 금리 % + 전일 대비 %p 등락, 클릭 시 네이버 증권 채권 상세)
       — v3.49: 경제지표 간단히/펼치기 선택 상태를 단말기 localStorage(ry_finance_expanded='1'/'0')에 유지,
-              페이지 로드 시 저장값 복원(최초 미설정 단말기는 기본 간단히=코스피까지) */
+              페이지 로드 시 저장값 복원(최초 미설정 단말기는 기본 간단히=코스피까지)
+      — v3.50: 간단히 보기를 화면 너비에 맞춰 항상 2줄이 꽉 차게 자동 계산 — 14개 칩을 모두 배치한 상태에서
+              줄 위치(offsetTop)를 측정해 1~2번째 줄 칩만 표시하고 3번째 줄부터 숨김(390px 4개, 430px 5개, 와이드 2줄 가득),
+              resize·orientationchange·폰트 로드·시세 갱신 시 재계산, 펼치기는 기존처럼 14개 전체 */
 (function(){
   /* v3.37: 3개 페이지 공통 좌우 스와이프 내비게이션 (범위 고정 + 교차 문서 슬라이드) */
   initSwipeNav();
@@ -463,8 +466,49 @@
       if(finToggleEl){
         finToggleEl.setAttribute('aria-expanded', expanded ? 'true' : 'false');
         finToggleEl.textContent = expanded ? '간단히' : '펼치기';
-        finToggleEl.title = expanded ? '지표를 코스피까지 간단히 표시' : '코스피 이후 지표와 미국 국채까지 펼치기';
+        finToggleEl.title = expanded ? '지표를 2줄로 간단히 표시' : '전체 지표와 미국 국채까지 펼치기';
       }
+      applySimpleFit(); /* v3.50: 간단히로 돌리면 2줄 자동 맞춤 재계산 */
+    }
+
+    /* v3.50: 간단히(2줄) 자동 맞춤 — 14개 칩을 모두 배치한 상태에서 실제 줄 위치(offsetTop)를 측정해
+       1~2번째 줄에 들어가는 칩은 모두 표시, 3번째 줄로 넘어가는 칩부터 .fin-fit-hidden 으로 숨김.
+       펼치기(is-expanded) 상태에서는 전체 14개를 그대로 표시하고, 화면 크기·폰트·시세 갱신 시 다시 계산한다. */
+    var finFitTimer = null;
+    function applySimpleFit(){
+      if(!finEl || !finBoxEl) return;
+      var chips = finEl.querySelectorAll('.fin-chip');
+      var i;
+      for(i = 0; i < chips.length; i++) chips[i].classList.remove('fin-fit-hidden');
+      if(!chips.length) return;
+      if(finBoxEl.classList.contains('is-expanded')) return; /* 펼치기: 14개 전체 표시 */
+      finBoxEl.classList.add('is-measuring'); /* 측정 중에만 14개 전부 배치 */
+      var tops = [], topOf = [];
+      for(i = 0; i < chips.length; i++){
+        var t = Math.round(chips[i].offsetTop);
+        topOf.push(t);
+        var seen = false;
+        for(var j = 0; j < tops.length; j++){
+          if(Math.abs(tops[j] - t) <= 4){ seen = true; break; }
+        }
+        if(!seen) tops.push(t);
+      }
+      finBoxEl.classList.remove('is-measuring');
+      if(tops.length <= 2) return; /* 2줄 안에 14개가 다 들어감 */
+      tops.sort(function(a, b){ return a - b; });
+      var cut = tops[2]; /* 3번째 줄의 시작 위치 */
+      for(i = 0; i < chips.length; i++){
+        if(topOf[i] >= cut - 4) chips[i].classList.add('fin-fit-hidden');
+      }
+    }
+    function scheduleSimpleFit(){
+      if(finFitTimer) clearTimeout(finFitTimer);
+      finFitTimer = setTimeout(function(){ finFitTimer = null; applySimpleFit(); }, 80);
+    }
+    window.addEventListener('resize', scheduleSimpleFit);
+    window.addEventListener('orientationchange', scheduleSimpleFit);
+    if(document.fonts && document.fonts.ready && document.fonts.ready.then){
+      document.fonts.ready.then(function(){ applySimpleFit(); }).catch(function(){});
     }
     if(finToggleEl) finToggleEl.addEventListener('click', function(){
       var next = !(finBoxEl && finBoxEl.classList.contains('is-expanded'));
@@ -548,6 +592,7 @@
       finEl.innerHTML = html;
       /* v3.40: 환율 국기 이모지(🇺🇸🇯🇵🇨🇳🇪🇺)도 SVG로 렌더링(Windows 2글자 코드 깨짐 방지) */
       if(window.RY_FLAG_SWAP) window.RY_FLAG_SWAP(finEl);
+      applySimpleFit(); /* v3.50: 시세 값이 바뀌어 칩 너비가 달라지면 2줄 맞춤 재계산 */
     }
     renderFinance();
 
